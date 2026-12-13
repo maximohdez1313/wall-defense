@@ -17,7 +17,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .chip b{color:#ffd54a}
 .chip.gold{color:#ffd54a;font-size:14px}
 .spacer{flex:1}
-#hud button{pointer-events:auto;background:rgba(10,14,18,.8);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+#hud button{pointer-events:auto;min-height:38px;background:rgba(10,14,18,.8);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:800;letter-spacing:.5px;cursor:pointer}
 #hud button.on{background:#c0392b;border-color:#ff8a7a}
 #wallbar{position:relative;margin-top:5px;height:16px;border-radius:8px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);overflow:hidden}
 #wallfill{height:100%;width:100%;background:linear-gradient(#7bd36a,#3f9a3a);transition:width .15s}
@@ -59,6 +59,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .panel .err{color:#ff8a7a;font-weight:800;font-size:14px;margin-top:8px}
 .panel .okmsg{color:#9bf5a8;font-weight:800;font-size:14px;margin-top:8px}
 .panel button.warn{background:#8a2a22;border-color:#ff8a7a}
+.panel button.lv{display:block;width:100%;min-height:58px;margin-top:8px;padding:10px 12px;font-size:15px;text-align:left;background:#2c6e3a;border:2px solid #7be28f;letter-spacing:.5px}
+.panel button.lv small{display:block;margin-top:3px;font-size:11px;font-weight:600;color:#d6ffe0}
+.panel button.lv.cur{background:#7a6a1a;border-color:#ffd54a}
+.panel button.lv.locked{background:#2b2f37;border-color:#444;color:#8a93a0;cursor:default}
+.panel button.lv.locked small{color:#7b8492}
+.panel .note{color:#cfd6df;font-size:13px;margin:6px 0}
 </style>
 <div id="toast">Saved</div>
 </head>
@@ -102,11 +108,11 @@ var THEMES=[
 var LEVELS=[{waves:3},{waves:3},{waves:4},{waves:4},{waves:4}];
 var WEAPONS=[
  {id:'m4',name:'M4A1',full:'M4A1 Assault Rifle',price:0,dmg:14,rate:11,spd:1500,spread:.025,kb:140,life:1.3,col:'#ffe9a0',sfx:'rifle',shake:.7,len:40,br:3,up:60,fs:1},
- {id:'m870',name:'M870',full:'M870 Shotgun',price:800,dmg:10,rate:1.5,pellets:8,spread:.2,spd:1300,kb:380,life:.5,col:'#ffd27a',sfx:'shotgun',shake:5,len:42,br:4,up:90,fs:2.2,brass:'#c0392b'},
- {id:'m134',name:'M134',full:'M134 Minigun',price:2800,dmg:9,rate:38,spread:.07,spd:1700,kb:110,life:1.1,col:'#ffb04a',sfx:'minigun',shake:.9,len:50,br:3,up:140,fs:1.4},
- {id:'barrett',name:'BARRETT .50',full:'Barrett M82 .50 Cal',price:4800,dmg:160,rate:1.2,spread:.004,spd:3800,pierce:99,fall:.94,kb:700,life:1.1,col:'#bfe6ff',sfx:'barrett',shake:7,len:58,br:6,up:150,fs:2.4,brass:'#e8c04a'},
- {id:'flame',name:'M2 FLAME',full:'M2 Flamethrower',price:1500,dmg:9,rate:45,spread:.24,spd:560,pierce:99,kb:25,life:.52,col:'#ff8a2a',sfx:'flame',shake:.5,len:46,br:20,up:110,fs:1.2},
- {id:'rpg',name:'RPG-7',full:'RPG-7 Rocket Launcher',price:7500,dmg:260,rate:.9,spd:650,spread:.01,kb:1400,life:3,col:'#ffcf70',sfx:'rpg',shake:6,len:50,br:8,up:220,fs:2,radius:150}
+ {id:'m870',name:'M870',full:'M870 Shotgun',price:800,dmg:8,rate:1.5,pellets:11,spread:0.15,spd:1300,kb:380,life:0.62,pierce:2,col:'#ffd27a',sfx:'shotgun',shake:5,len:42,br:4,up:90,fs:2.2,brass:'#c0392b'},
+ {id:'m134',name:'M134',full:'M134 Minigun',price:2800,dmg:10,rate:40,spread:.07,spd:1700,kb:110,life:1.1,pierce:2,fall:0.9,col:'#ffb04a',sfx:'minigun',shake:.9,len:50,br:3,up:140,fs:1.4},
+ {id:'barrett',name:'BARRETT .50',full:'Barrett M82 .50 Cal',price:4800,dmg:172,rate:1.2,spread:.004,spd:3800,pierce:99,fall:0.84,kb:700,life:1.1,col:'#bfe6ff',sfx:'barrett',shake:7,len:58,br:6,up:150,fs:2.4,brass:'#e8c04a'},
+ {id:'flame',name:'M2 FLAME',full:'M2 Flamethrower',price:1500,dmg:1.2,rate:45,spread:.24,spd:560,pierce:5,kb:25,life:.52,col:'#ff8a2a',sfx:'flame',shake:.5,len:46,br:20,up:110,fs:1.2},
+ {id:'rpg',name:'RPG-7',full:'RPG-7 Rocket Launcher',price:7500,dmg:102,rate:1,spd:650,spread:.01,kb:1400,life:3,col:'#ffcf70',sfx:'rpg',shake:6,len:50,br:8,up:220,fs:2,radius:150}
 ];
 var ET={
  runner:{hp:30,sp:70,r:13,dmg:3,cash:2,armor:0,col:'#6b8f3a',hc:'#4d6b28',mass:1},
@@ -119,6 +125,7 @@ var ET={
 };
 var MAXUP=12,XMAX=8,WALLMAX=10,TURMAX=10,WALL_T=54,TUR_X=[.18,.82,.5],TUR_COST=[2000,3200,4600];
 var FT_X=[.34,.66,.5],FT_COST=[1500,2400,3600],DUAL_COST=10000,DUAL_OFF=15,BURN_TIME=4.5,FLAME_AOE=34,FLAME_TUR_RANGE=640;
+var FLAME_BURN=10,ROCKET_BURN=20,DIRECT_HIT=2.2;
 var COMBOS=[[10,'MOWDOWN!'],[25,'MASSACRE!'],[50,'ANNIHILATION!'],[100,'UNSTOPPABLE!'],[200,'LEGENDARY!']];
 
 /* ================= AUDIO ================= */
@@ -175,7 +182,7 @@ function sfx(n){
 /* ================= STATE ================= */
 var G={mode:'menu',prevMode:'play',level:1,wave:0,endless:false,cash:0,kills:0,cur:0,
  owned:[true,false,false,false,false,false],dl:[0,0,0,0,0,0],rl:[0,0,0,0,0,0],xl:[0,0,0,0,0,0],turD:0,turR:0,ftD:0,ftR:0,
- wallMax:600,wallHp:600,wallUp:0,turrets:0,tur:[],ftur:0,ft:[],dual:false,combo:0,comboT:0,bestCombo:0,
+ wallMax:600,wallHp:600,wallUp:0,turrets:0,tur:[],ftur:0,ft:[],dual:false,combo:0,comboT:0,bestCombo:0,best:0,keepSnap:false,readyMsg:'',
  time:0,shake:0,flash:0,recoil:0,fireCd:0,spin:0,gx:360,gy:0,ang:-PI/2,wallFlash:0,
  spawns:[],si:0,wt:0,interT:0,dieT:0,auto:false,snap:null,lvEff:1,wvEff:0,cashMul:1,boss:false,frame:0,uiT:0,total:0,waveCash:0};
 var W=760,H=1400,S=1,DPR=1,wallY=H-96,gotLayout=false;
@@ -187,17 +194,21 @@ function resetRun(){
  G.level=1;G.wave=0;G.endless=false;G.cash=0;G.kills=0;G.cur=0;
  G.owned=[true,false,false,false,false,false];G.dl=[0,0,0,0,0,0];G.rl=[0,0,0,0,0,0];G.xl=[0,0,0,0,0,0];G.turD=0;G.turR=0;G.ftD=0;G.ftR=0;
  G.wallMax=600;G.wallHp=600;G.wallUp=0;G.turrets=0;G.tur=[];G.ftur=0;G.ft=[];G.dual=false;G.combo=0;G.comboT=0;G.bestCombo=0;G.spin=0;
+ G.best=0;G.snap=null;G.keepSnap=false;G.readyMsg='';
 }
 function themeIdx(){return G.endless?Math.floor(G.wave/5)%5:clamp(G.level-1,0,4);}
 function theme(){return THEMES[themeIdx()];}
-function wDmg(i){return WEAPONS[i].dmg*Math.pow(1.25,G.dl[i]);}
+function wDmg(i){var id=WEAPONS[i].id;return WEAPONS[i].dmg*Math.pow(1.25,G.dl[i])*((id==='barrett'||id==='rpg')?1+(id==='rpg'?.09:.05)*G.xl[i]:1);}
 function wRate(i){return WEAPONS[i].rate*(1+.15*G.rl[i]);}
 function xLvl(i){return G.xl[i];}
 function wSpread(i){var w=WEAPONS[i];return w.spread*(w.id==='m870'?Math.pow(.94,G.xl[i]):Math.pow(.92,G.xl[i]));}
-function wPierce(i){var id=WEAPONS[i].id;if(id==='m4')return Math.floor(G.xl[i]/3);if(id==='m134')return Math.floor(G.xl[i]/4);if(id==='m870')return Math.floor(G.xl[i]/4);if(id==='barrett')return 99;return 0;}
+function wPierce(i){var id=WEAPONS[i].id;if(id==='m4')return Math.floor(G.xl[i]/3);if(id==='m134')return Math.floor(G.xl[i]/4);if(id==='m870')return Math.floor(G.xl[i]/6);if(id==='barrett')return 99;if(id==='flame')return Math.floor(G.xl[i]*.75);return 0;}
+function wFall(i){var w=WEAPONS[i];return w.id==='barrett'?Math.min(.97,w.fall+.008*G.xl[i]):(w.fall||1);}
 function wPellets(i){return (WEAPONS[i].pellets||1)+(WEAPONS[i].id==='m870'?Math.floor(G.xl[i]/2):0);}
 function wRadius(){return WEAPONS[5].radius*(1+.08*G.xl[5]);}
 function wFlameLife(i){return WEAPONS[i].life*(1+.07*G.xl[i]);}
+function ignite(e,t,dps){if(e.burn<t)e.burn=t;if(dps>(e.bd||0))e.bd=dps;}
+function flameBurn(i){return FLAME_BURN*Math.pow(1.25,G.dl[i])*(1+.12*G.xl[i]);}
 function round5(v){return Math.max(5,Math.round(v/5)*5);}
 var UPBASE=[14,20,34,44,24,58];
 function upCost(i,l){return round5(UPBASE[i]*Math.pow(1.38,l));}
@@ -329,14 +340,41 @@ function boomFx(x,y,r){
 
 /* ================= WAVES ================= */
 function clearField(){enemies.length=0;bullets.length=0;parts.length=0;floats.length=0;rings.length=0;banners.length=0;}
-function takeSnap(){G.snap=JSON.stringify({cash:G.cash,owned:G.owned,dl:G.dl,rl:G.rl,xl:G.xl,turD:G.turD,turR:G.turR,ftD:G.ftD,ftR:G.ftR,wallMax:G.wallMax,wallUp:G.wallUp,turrets:G.turrets,ftur:G.ftur,dual:G.dual,kills:G.kills,cur:G.cur,level:G.level,wave:G.wave,endless:G.endless});}
-function restoreSnap(){if(!G.snap)return;var s=JSON.parse(G.snap);for(var k in s)G[k]=s[k];G.wallHp=G.wallMax;G.tur=[];G.ft=[];}
-function startLevel(lv){
- G.level=lv;G.wave=0;G.endless=false;clearField();marks.length=0;buildTerrain();
- G.wallHp=Math.min(G.wallMax,Math.max(G.wallHp,1));G.combo=0;takeSnap();
- hideScreen();startWave();
+function takeSnap(){G.snap=JSON.stringify({cash:G.cash,owned:G.owned,dl:G.dl,rl:G.rl,xl:G.xl,turD:G.turD,turR:G.turR,ftD:G.ftD,ftR:G.ftR,wallMax:G.wallMax,wallHp:G.wallHp,wallUp:G.wallUp,turrets:G.turrets,ftur:G.ftur,dual:G.dual,kills:G.kills,cur:G.cur,level:G.level,wave:G.wave,endless:G.endless});}
+function restoreSnap(){
+ if(!G.snap)return false;
+ var s=JSON.parse(G.snap);for(var k in s)G[k]=s[k];
+ G.wallHp=clamp(typeof s.wallHp==='number'?s.wallHp:G.wallMax,1,G.wallMax);
+ G.tur=[];G.ft=[];G.combo=0;G.comboT=0;return true;
+}
+/* A level is "ready" until the player taps START LEVEL: nothing spawns, the Armory and level chooser stay reachable. */
+function enterReady(lv,endless,wave,msg){
+ clearField();marks.length=0;G.spawns=[];G.si=0;G.wt=0;G.total=0;G.combo=0;G.comboT=0;firing=false;touchId=null;
+ G.level=lv;G.endless=!!endless;G.wave=wave||0;G.keepSnap=false;G.readyMsg=msg||'';
+ G.wallHp=clamp(G.wallHp,1,G.wallMax);
+ G.mode='ready';buildTerrain();updateHUD();showReady();
+}
+function beginPlay(){
+ if(G.mode!=='ready')return;
+ hideScreen();clearField();G.combo=0;
+ if(G.endless){
+  if(G.wave===0)G.wallHp=G.wallMax;
+  startWave();saveGame();
+  addBanner('ENDLESS MODE','WAVE '+(G.wave+1),'#ffffff',2.2);
+ }else{
+  if(!G.keepSnap)takeSnap();
+  var w=G.wave;
+  startWave();saveGame();
+  if(w===0)addBanner('LEVEL '+G.level,THEMES[G.level-1].name.toUpperCase(),'#ffffff',2.4);
+  else addBanner('LEVEL '+G.level+' · WAVE '+(w+1),'CONTINUED','#ffffff',2);
+ }
+ G.keepSnap=false;
+}
+/* Wall destroyed: put money, guns, upgrades and wall back to how they were when the level began, then wait for START LEVEL. */
+function restartLevel(){
+ if(!restoreSnap())G.wallHp=G.wallMax;
+ enterReady(G.level,G.endless,G.wave,'Wall breached — restarting level.');
  saveGame();
- addBanner('LEVEL '+lv,THEMES[lv-1].name.toUpperCase(),'#ffffff',2.4);
 }
 function makeWave(){
  var end=G.endless,w=G.wave;
@@ -388,7 +426,7 @@ function spawnEnemy(s){
  var T=ET[s.type],hm=1+.38*(G.lvEff-1)+.08*G.wvEff;if(T.boss)hm=1+.5*(hm-1);
  var e={id:++eid,type:s.type,x:s.x,y:-T.r-8-(s.yo||rnd(0,40)),hp:T.hp*hm,hpMax:T.hp*hm,sh:T.shield?T.shield*hm:0,shMax:T.shield?T.shield*hm:0,
   sp:T.sp*(1+.04*(G.lvEff-1))*rnd(.9,1.1),r:T.r,armor:T.armor,mass:T.mass,cash:T.cash,dmg:T.dmg*(1+.1*(G.lvEff-1)),col:T.col,hc:T.hc,boss:T.boss||0,
-  kx:0,ky:0,flash:0,burn:0,t:rnd(0,9),wf:rnd(1,2.5),ph:rnd(0,6),wa:rnd(3,10),dead:false,att:false};
+  kx:0,ky:0,flash:0,burn:0,bd:0,t:rnd(0,9),wf:rnd(1,2.5),ph:rnd(0,6),wa:rnd(3,10),dead:false,att:false};
  enemies.push(e);
  if(T.boss===2)addBanner('JUGGERNAUT','BOSS INCOMING','#ff5a4a',2.4);
 }
@@ -396,6 +434,7 @@ function waveClear(){
  var bonus=(40+25*G.lvEff+10*G.wvEff)*.4;bonus=Math.round(bonus);G.cash+=bonus;sfx('level');
  var nW=G.endless?999:LEVELS[G.level-1].waves;
  if(!G.endless&&G.wave>=nW-1){
+  G.best=Math.max(G.best,G.level);
   addBanner('LEVEL CLEAR','+$'+bonus,'#7be28f',2.4);
   G.wallHp=Math.min(G.wallMax,G.wallHp+G.wallMax*.3);
   if(G.level>=5){G.mode='victory';setTimeout(function(){if(G.mode==='victory')showVictory();},900);}
@@ -408,9 +447,9 @@ function waveClear(){
  saveGame();
 }
 function gameOver(){
- G.mode='dying';G.dieT=1.4;G.combo=0;
+ G.mode='dying';G.dieT=2.4;G.combo=0;firing=false;touchId=null;
  for(var i=0;i<6;i++)boomFx(rnd(60,W-60),wallY+rnd(0,40),rnd(80,150));
- addBanner('WALL BREACHED','','#ff5a4a',1.6);
+ addBanner('WALL BREACHED','Restarting level…','#ff5a4a',2.3);
 }
 
 /* ================= COMBAT ================= */
@@ -441,13 +480,13 @@ function killEnemy(e){
  uiDirty();
 }
 function rpgR(){return wRadius();}
-function explode(x,y,radius,dmg,force){
+function explode(x,y,radius,dmg,force,direct){
  boomFx(x,y,radius);
  for(var i=0;i<enemies.length;i++){var e=enemies[i];if(e.dead)continue;
   var dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy)-e.r;if(d>=radius)continue;
   var f=1-clamp(d/radius,0,1)*.65,L=Math.hypot(dx,dy)||1;
-  if(e.burn<2)e.burn=2;
-  dmgEnemy(e,dmg*f,dx/L*force*f,dy/L*force*f-force*.15*f,true);}
+  ignite(e,2,ROCKET_BURN);
+  dmgEnemy(e,dmg*f*(e===direct?DIRECT_HIT:1),dx/L*force*f,dy/L*force*f-force*.15*f,true);}
 }
 function segT(ax,ay,bx,by,cx,cy,r){
  var dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy,t=l2>0?((cx-ax)*dx+(cy-ay)*dy)/l2:0;t=t<0?0:t>1?1:t;
@@ -456,11 +495,11 @@ function segT(ax,ay,bx,by,cx,cy,r){
 function bulletHit(b,e,x,y){
  var L=Math.hypot(b.vx,b.vy)||1;
  dmgEnemy(e,b.dmg,b.vx/L*b.kb,b.vy/L*b.kb,false,b.kind==='flame');
- if(b.kind==='flame'){if(e.burn<BURN_TIME)e.burn=BURN_TIME;if(Math.random()<.3)stamp('burn',e.x,e.y,rnd(8,16));
+ if(b.kind==='flame'){ignite(e,BURN_TIME,b.bd);if(Math.random()<.3)stamp('burn',e.x,e.y,rnd(8,16));
   var R=FLAME_AOE*(b.r>12?1.25:1);
   for(var q=0;q<enemies.length;q++){var o=enemies[q];if(o.dead||o===e)continue;
    var dx=o.x-e.x,dy=o.y-e.y;if(dx*dx+dy*dy>(R+o.r)*(R+o.r))continue;
-   if(o.burn<BURN_TIME*.8)o.burn=BURN_TIME*.8;if(Math.random()<.5){dmgEnemy(o,b.dmg*.25,0,0,false,true);}}
+   ignite(o,BURN_TIME*.8,b.bd);if(b.tur&&Math.random()<.5){dmgEnemy(o,b.dmg*.25,0,0,false,true);}}
  }
  else{
   var n=b.kind==='barrett'?10:b.kind==='m870'?2:3;
@@ -488,7 +527,7 @@ function updBullets(dt){
   }
   if(!rm&&best){
    var hx=b.px+(b.x-b.px)*bt,hy=b.py+(b.y-b.py)*bt;
-   if(b.kind==='rocket'){explode(hx,hy,rpgR(),b.dmg,1400);}else bulletHit(b,best,hx,hy);
+   if(b.kind==='rocket'){explode(hx,hy,rpgR(),b.dmg,1400,best);}else bulletHit(b,best,hx,hy);
    rm=true;
   }
   if(!rm&&b.kind==='rocket'&&(b.dist<=0)){explode(b.x,b.y,rpgR(),b.dmg,1400);rm=true;}
@@ -516,7 +555,7 @@ function fireBarrel(i,w,a,off){
   for(k=0;k<n;k++){
    var sp=w.id==='m870'?(Math.random()+Math.random()-1)*wSpreadV*1.4:(Math.random()-.5)*2*wSpreadV;
    var aa=a+sp,spd=w.spd*(w.id==='flame'?rnd(.7,1.1):w.id==='m870'?rnd(.8,1.05):1);
-   bullets.push({kind:w.id,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:dmg,life:(w.id==='flame'?wFlameLife(i):w.life)*(w.id==='m870'?rnd(.8,1):1),pierce:(w.pierce||0)+wPc,hit:(w.pierce||wPc)?new Set():null,fall:w.fall||1,kb:w.kb,br:w.br,r:6,col:w.col});
+   bullets.push({kind:w.id,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:dmg,life:(w.id==='flame'?wFlameLife(i):w.life)*(w.id==='m870'?rnd(.8,1):1),pierce:(w.pierce||0)+wPc,hit:(w.pierce||wPc)?new Set():null,fall:wFall(i),kb:w.kb,br:w.br,r:6,col:w.col,bd:w.id==='flame'?flameBurn(i):0});
   }
  }
  if(w.id!=='flame'&&w.id!=='rpg'){brass(G.gx+ca*14+px,G.gy+sa*14+py,a,w.brass);}
@@ -553,7 +592,7 @@ function updFlameTurrets(dt){
    t.cd-=dt;var g=0;
    while(t.cd<=0&&g<4){t.cd+=1/(40*(1+.1*G.ftR));g++;t.on=.1;
     var aa=t.ang+rnd(-.22,.22),spd=540*rnd(.75,1.15),mx=tx+Math.cos(t.ang)*40,my=ty+Math.sin(t.ang)*40;
-    bullets.push({kind:'flame',tur:1,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:(5+1.2*G.lvEff)*(1+.25*G.ftD),life:.62*(1+.06*G.ftR)*rnd(.85,1.1),pierce:99,hit:new Set(),fall:1,kb:20,br:18,r:7,col:'#ff8a2a'});}
+    bullets.push({kind:'flame',tur:1,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:(5+1.2*G.lvEff)*(1+.25*G.ftD),life:.62*(1+.06*G.ftR)*rnd(.85,1.1),pierce:99,hit:new Set(),fall:1,kb:20,br:18,r:7,col:'#ff8a2a',bd:(30+6*G.dl[4])*(1+.1*G.ftD)});}
    sfx('flame');
   }
  }
@@ -589,9 +628,10 @@ function updEnemies(dt){
  for(i=0;i<enemies.length;i++){
   var e=enemies[i];if(e.dead)continue;
   e.t+=dt;if(e.flash>0)e.flash-=dt;
-  if(e.burn>0){e.burn-=dt;var bd=(30+6*G.dl[4])*(1+.1*G.ftD)*dt*(e.boss?.5:1);if(e.sh>0)e.sh-=bd;else e.hp-=bd;
+  if(e.burn>0){e.burn-=dt;var bd=(e.bd||30)*dt*(e.boss?.5:1);if(e.sh>0)e.sh-=bd;else e.hp-=bd;
    if(Math.random()<dt*14)fire(e.x+rnd(-e.r,e.r),e.y+rnd(-e.r,e.r*.5),rnd(-20,20),rnd(-60,-20),rnd(.2,.4),rnd(4,8));
-   if(e.hp<=0){killEnemy(e);continue;}}
+   if(e.hp<=0){killEnemy(e);continue;}
+   if(e.burn<=0)e.bd=0;}
   var f=Math.exp(-5*dt);e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=f;e.ky*=f;
   var wy=wallY-e.r;
   if(e.y<wy-1){var slow=1-clamp(Math.abs(e.ky)/500,0,.9);e.y+=e.sp*dt*slow;e.x+=Math.sin(e.t*e.wf+e.ph)*e.wa*dt;e.att=false;}
@@ -618,7 +658,7 @@ function updFx(dt){
 }
 function update(dt){
  G.frame++;
- if(G.mode==='dying'){G.dieT-=dt;updFx(dt);if(G.dieT<=0){G.mode='over';showOver();}return;}
+ if(G.mode==='dying'){G.dieT-=dt;updFx(dt);if(G.dieT<=0)restartLevel();return;}
  if(G.mode!=='play'&&G.mode!=='inter'){updFx(dt);return;}
  G.time+=dt;
  updPlayer(dt);
@@ -780,7 +820,7 @@ function render(){
   var sz=Math.min(72,W*.9/Math.max(6,bn.t.length)*1.65)*pop;
   drawText(c,bn.t,W/2,H*.26+i*0+ (banners.length-1-i)*0,sz,bn.col,al);
   if(bn.sub)drawText(c,bn.sub,W/2,H*.26+sz*.75,Math.min(28,sz*.45),'#ffffff',al);}
- if(G.mode==='dying'){c.fillStyle='rgba(120,0,0,'+(.4*(1-G.dieT/1.4))+')';c.fillRect(0,0,W,H);}
+ if(G.mode==='dying'){c.fillStyle='rgba(120,0,0,'+(.4*clamp(1-G.dieT/2.4,0,1))+')';c.fillRect(0,0,W,H);}
 }
 
 /* ================= UI ================= */
@@ -791,7 +831,7 @@ function updateHUD(){
  var nW=G.endless?0:LEVELS[G.level-1].waves;
  var lv=G.endless?('ENDLESS · WAVE '+(G.wave+1)):('LEVEL '+G.level+' · WAVE '+Math.min(G.wave+1,nW)+'/'+nW);
  setT('hLevel',lv);
- var left=Math.max(0,G.spawns.length-G.si)+enemies.length;if(G.mode==='inter'||G.mode==='levelup'||G.mode==='victory')left=0;
+ var left=Math.max(0,G.spawns.length-G.si)+enemies.length;if(G.mode==='inter'||G.mode==='levelup'||G.mode==='victory'||G.mode==='ready')left=0;
  setT('hEn',''+left);setT('hCash',''+Math.floor(G.cash));setT('hKills',''+G.kills);
  var pct=Math.max(0,G.wallHp/G.wallMax*100);
  var wf=$('wallfill');var ws=pct.toFixed(0)+'%';if(lastHud.wf!==ws){lastHud.wf=ws;wf.style.width=ws;wf.style.background=pct>55?'linear-gradient(#7bd36a,#3f9a3a)':pct>25?'linear-gradient(#f0c24a,#c8901a)':'linear-gradient(#ff6a5a,#b8261a)';}
@@ -829,11 +869,14 @@ function buildSave(){
  var phase=savePhase(),lv=G.level,wv=G.wave;
  // level complete -> resume at the start of the next level
  if(phase==='levelup'){lv=G.level+1;wv=0;phase='wave';}
- return {v:1,phase:phase,level:lv,wave:wv,endless:!!G.endless,cash:G.cash,kills:G.kills,bestCombo:G.bestCombo,cur:G.cur,
-  owned:G.owned.slice(),dl:G.dl.slice(),rl:G.rl.slice(),xl:G.xl.slice(),wallMax:G.wallMax,wallHp:G.wallHp,wallUp:G.wallUp,
+ var o={v:1,phase:phase,level:lv,wave:wv,endless:!!G.endless,best:G.best,cash:G.cash,kills:G.kills,bestCombo:G.bestCombo,cur:G.cur,
+  owned:G.owned.slice(),dl:G.dl.slice(),rl:G.rl.slice(),xl:G.xl.slice(),wallMax:G.wallMax,wallHp:Math.max(1,G.wallHp),wallUp:G.wallUp,
   turrets:G.turrets,ftur:G.ftur,turD:G.turD,turR:G.turR,ftD:G.ftD,ftR:G.ftR,dual:!!G.dual,savedAt:Date.now()};
-}
-function num(v,d,lo,hi){v=typeof v==='number'&&isFinite(v)?v:d;return Math.max(lo,Math.min(hi,v));}
+ // mid-level save: also keep the level-start snapshot, so dying after Continue still restarts the level from wave 1 with the right money
+ if(phase==='wave'&&wv>0&&G.snap){var sn=null;try{sn=JSON.parse(G.snap);}catch(e){sn=null;}
+  if(sn&&sn.level===lv&&sn.wave===0&&!sn.endless)o.lvs=sn;}
+ return o;
+}function num(v,d,lo,hi){v=typeof v==='number'&&isFinite(v)?v:d;return Math.max(lo,Math.min(hi,v));}
 function arr6(a,d,lo,hi,bool){var o=[],i;for(i=0;i<6;i++){var v=a&&typeof a.length==='number'?a[i]:undefined;if(bool)o.push(i===0?true:v===true);else o.push(Math.round(num(v,d,lo,hi)));}return o;}
 function validateSave(o){
  if(!o||typeof o!=='object'||Array.isArray(o))return null;
@@ -844,7 +887,11 @@ function validateSave(o){
  s.endless=o.endless===true||s.phase==='endless';
  s.level=Math.round(num(o.level,1,1,5));s.wave=Math.round(num(o.wave,0,0,100000));
  if(!s.endless)s.wave=Math.min(s.wave,LEVELS[s.level-1].waves-1);
- s.cash=num(o.cash,0,0,1e12);s.kills=Math.round(num(o.kills,0,0,1e12));s.bestCombo=Math.round(num(o.bestCombo,0,0,1e9));
+ // highest level beaten: older saves have no "best", so work it out from where the save is
+ var inferred=(s.endless||s.phase==='victory')?5:s.level-1;
+ s.best=typeof o.best==='number'&&isFinite(o.best)?Math.round(num(o.best,0,0,5)):inferred;
+ if(s.best<inferred)s.best=inferred;
+  s.cash=num(o.cash,0,0,1e12);s.kills=Math.round(num(o.kills,0,0,1e12));s.bestCombo=Math.round(num(o.bestCombo,0,0,1e9));
  s.owned=arr6(o.owned,0,0,1,true);s.cur=Math.round(num(o.cur,0,0,5));if(!s.owned[s.cur])s.cur=0;
  s.dl=arr6(o.dl,0,0,MAXUP);s.rl=arr6(o.rl,0,0,MAXUP);s.xl=arr6(o.xl,0,0,XMAX);
  s.wallUp=Math.round(num(o.wallUp,0,0,WALLMAX));s.wallMax=600+120*s.wallUp;
@@ -852,6 +899,11 @@ function validateSave(o){
  s.turrets=Math.round(num(o.turrets,0,0,3));s.ftur=Math.round(num(o.ftur,0,0,3));
  s.turD=Math.round(num(o.turD,0,0,TURMAX));s.turR=Math.round(num(o.turR,0,0,TURMAX));s.ftD=Math.round(num(o.ftD,0,0,TURMAX));s.ftR=Math.round(num(o.ftR,0,0,TURMAX));
  s.dual=o.dual===true;
+ s.lvs=null;
+ if(!s.endless&&s.phase==='wave'&&s.wave>0&&o.lvs&&typeof o.lvs==='object'&&!Array.isArray(o.lvs)){
+  var l=validateSave(Object.assign({},o.lvs,{v:1,phase:'wave',endless:false,level:s.level,wave:0,lvs:null,best:s.best}));
+  if(l)s.lvs=l;
+ }
  return s;
 }
 function writeSave(data){
@@ -860,7 +912,7 @@ function writeSave(data){
  try{st.setItem(SAVE_KEY,json);return true;}catch(e){return false;}
 }
 function saveGame(){
- if(G.mode==='menu')return;
+ if(G.mode==='menu'||G.mode==='dying')return;
  var ok=writeSave(buildSave());
  showToast(ok?'Saved':'Saved for this session only');
 }
@@ -877,21 +929,25 @@ function saveLabel(sv){
  if(sv.endless||sv.phase==='endless')return 'ENDLESS, WAVE '+(sv.wave+1);
  return 'LEVEL '+sv.level+', WAVE '+(sv.wave+1);
 }
-function applySave(sv){
+function snapOfSave(l){return JSON.stringify({cash:l.cash,owned:l.owned,dl:l.dl,rl:l.rl,xl:l.xl,turD:l.turD,turR:l.turR,ftD:l.ftD,ftR:l.ftR,wallMax:l.wallMax,wallHp:l.wallHp,wallUp:l.wallUp,turrets:l.turrets,ftur:l.ftur,dual:l.dual,kills:l.kills,cur:l.cur,level:l.level,wave:0,endless:false});}
+function loadEconomy(sv){
  resetRun();clearField();marks.length=0;
- G.cash=sv.cash;G.kills=sv.kills;G.bestCombo=sv.bestCombo;G.cur=sv.cur;
+ G.cash=sv.cash;G.kills=sv.kills;G.bestCombo=sv.bestCombo;G.cur=sv.cur;G.best=sv.best;
  G.owned=sv.owned.slice();G.dl=sv.dl.slice();G.rl=sv.rl.slice();G.xl=sv.xl.slice();
  G.wallUp=sv.wallUp;G.wallMax=sv.wallMax;G.wallHp=sv.wallHp;
  G.turrets=sv.turrets;G.ftur=sv.ftur;G.turD=sv.turD;G.turR=sv.turR;G.ftD=sv.ftD;G.ftR=sv.ftR;G.dual=sv.dual;
- G.tur=[];G.ft=[];hideScreen();
- if(sv.phase==='victory'){G.level=5;G.wave=LEVELS[4].waves-1;buildTerrain();G.mode='victory';showVictory();updateHUD();return;}
- if(sv.endless){G.endless=true;G.level=5;G.wave=sv.wave;buildTerrain();startWave();addBanner('ENDLESS MODE','WAVE '+(G.wave+1),'#ffffff',2);return;}
- G.endless=false;G.level=sv.level;G.wave=sv.wave;buildTerrain();G.combo=0;
- G.spawns=makeWave();G.si=0;G.wt=0;G.total=G.spawns.length;G.mode='play';G.waveCash=0;takeSnap();
- addBanner('LEVEL '+G.level+' · WAVE '+(G.wave+1),'CONTINUED','#ffffff',2);
- uiDirty();
+ G.tur=[];G.ft=[];
 }
-/* export / import codes: WD1.<base64 JSON>.<checksum> */
+function applySave(sv){
+ loadEconomy(sv);hideScreen();
+ if(sv.phase==='victory'){G.level=5;G.wave=LEVELS[4].waves-1;buildTerrain();G.mode='victory';showVictory();updateHUD();return;}
+ if(sv.endless){enterReady(5,true,sv.wave);return;}
+ enterReady(sv.level,false,sv.wave);
+ if(sv.wave>0){ // resuming mid-level: remember how the level began (older saves: use the state we are loading)
+  if(sv.lvs)G.snap=snapOfSave(sv.lvs);else takeSnap();
+  G.keepSnap=true;
+ }
+}/* export / import codes: WD1.<base64 JSON>.<checksum> */
 function checksum(str){var h=5381,i;for(i=0;i<str.length;i++)h=((h*33)^str.charCodeAt(i))>>>0;return ('0000000'+h.toString(36)).slice(-7);}
 function b64enc(str){var u=encodeURIComponent(str).replace(/%([0-9A-F]{2})/g,function(m,p){return String.fromCharCode(parseInt(p,16));});return btoa(u);}
 function b64dec(b){var u=atob(b),p='';for(var i=0;i<u.length;i++)p+='%'+('0'+u.charCodeAt(i).toString(16)).slice(-2);return decodeURIComponent(p);}
@@ -920,7 +976,7 @@ function hideScreen(){$('screen').classList.add('hide');}
 function showMenu(){
  G.mode='menu';
  var sv=readSave(),h='<h1>WALL DEFENSE</h1><p>Hold the wall. Mow them down.</p>';
- if(sv)h+='<button class="big" data-a="continue">CONTINUE ('+saveLabel(sv)+')</button><button class="big2" data-a="newconfirm">NEW GAME</button>';
+ if(sv)h+='<button class="big" data-a="continue">CONTINUE ('+saveLabel(sv)+')</button><button class="big2" data-a="levels">CHOOSE LEVEL</button><button class="big2" data-a="newconfirm">NEW GAME</button>';
  else h+='<button class="big" data-a="start">START MISSION</button>';
  h+='<button class="big2" data-a="import">IMPORT SAVE</button>';
  h+='<p><b>Controls</b><br>Touch &amp; drag anywhere on the field to aim your gunner. Hold to fire. Mouse: move to aim, hold click to fire.<br>Keys: 1-6 weapons, R repair, P armory, Space fire.</p>'+
@@ -946,22 +1002,50 @@ function copyExport(){
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(okc,fallback);done=true;}}catch(e){}
  if(!done)fallback();
 }
-function showOver(){
- showScreen('<h2 style="color:#ff5a4a">WALL BREACHED</h2><div class="stats">'+(G.endless?'Endless wave <b>'+(G.wave+1)+'</b>':'Level <b>'+G.level+'</b> · Wave <b>'+(G.wave+1)+'</b>')+'<br>Kills <b>'+G.kills+'</b> · Best combo <b>'+G.bestCombo+'x</b></div>'+
- '<button class="big" data-a="retry">RETRY LEVEL</button><button class="big2" data-a="newgame">NEW GAME</button>');
+function showReady(){
+ var title=G.endless?'ENDLESS MODE':'LEVEL '+G.level;
+ var sub=G.endless?'Wave '+(G.wave+1):THEMES[G.level-1].name+' · '+LEVELS[G.level-1].waves+' waves'+(G.wave>0?' · resuming at wave '+(G.wave+1):'');
+ var h='<h2>'+title+'</h2><p><b>'+sub+'</b></p>';
+ if(G.readyMsg)h+='<div class="err">'+G.readyMsg+'</div><p class="note">Your cash, guns, upgrades and wall are back to how they were when the level began.</p>';
+ h+='<div class="cash">CASH <b>$'+Math.floor(G.cash)+'</b> &nbsp;·&nbsp; WALL <b>'+Math.ceil(G.wallHp)+'/'+G.wallMax+'</b></div>';
+ h+='<button class="big" data-a="startlevel">START LEVEL ▶</button>';
+ h+='<button class="big2" data-a="armory">ARMORY (GUNS &amp; UPGRADES)</button>';
+ h+='<button class="big2" data-a="levels">CHOOSE LEVEL</button>';
+ h+='<button class="big2" data-a="menu">MAIN MENU</button>';
+ showScreen(h);
 }
-function showVictory(){
+function levelUnlocked(n,best){return n===6?best>=5:(n>=1&&n<=5&&n<=best+1);}
+function chooserBest(){if(G.mode==='menu'){var sv=readSave();return sv?sv.best:0;}return G.best;}
+function showLevels(){
+ var best=chooserBest(),inGame=G.mode!=='menu',h='<h2>CHOOSE LEVEL</h2><p>Pick a level to play. Your cash and upgrades come with you.</p>';
+ for(var n=1;n<=6;n++){
+  var un=levelUnlocked(n,best),isCur=inGame&&((n===6&&G.endless)||(n<6&&!G.endless&&G.level===n));
+  var name=n===6?'ENDLESS MODE':'LEVEL '+n+' · '+THEMES[n-1].name.toUpperCase();
+  var info=n===6?(un?'How long can you hold? (starts at wave 1)':'Locked · beat Level 5 to unlock'):(un?LEVELS[n-1].waves+' waves · '+(n<=best?'beaten ✔':'not beaten yet'):'Locked · beat Level '+(n-1)+' to unlock');
+  h+='<button class="lv'+(un?'':' locked')+(isCur?' cur':'')+'"'+(un?' data-a="pick" data-b="'+n+'"':'')+'>'+(un?'':'🔒 ')+name+'<small>'+info+(isCur?' · current':'')+'</small></button>';
+ }
+ h+='<button class="big2" data-a="levelsback">BACK</button>';
+ showScreen(h);
+}
+function levelsBack(){
+ if(G.mode==='ready')showReady();else if(G.mode==='levelup')showShop();else if(G.mode==='victory')showVictory();else showMenu();
+}
+function pickLevel(n){
+ if(!levelUnlocked(n,chooserBest())){sfx('deny');showLevels();return;}
+ if(G.mode==='menu'){var sv=readSave();if(sv)loadEconomy(sv);else resetRun();}
+ enterReady(n===6?5:n,n===6,0);
+}function showVictory(){
  showScreen('<h1>VICTORY!</h1><p>The final stand held. The wall is safe.</p><div class="stats">Kills <b>'+G.kills+'</b> · Best combo <b>'+G.bestCombo+'x</b> · Cash <b>$'+Math.floor(G.cash)+'</b></div>'+
- '<button class="big" data-a="endless">ENDLESS MODE ▶</button><button class="big2" data-a="newgame">PLAY AGAIN</button>');
+ '<button class="big" data-a="endless">ENDLESS MODE ▶</button><button class="big2" data-a="levels">CHOOSE LEVEL</button><button class="big2" data-a="newgame">PLAY AGAIN</button>');
 }
 function showShop(){
  var h='<h2>'+(G.mode==='levelup'?'LEVEL '+G.level+' COMPLETE':'ARMORY')+'</h2>';
  h+='<div class="cash">CASH <b>$'+Math.floor(G.cash)+'</b> &nbsp;·&nbsp; WALL <b>'+Math.ceil(G.wallHp)+'/'+G.wallMax+'</b></div><div class="sec">WEAPONS</div>';
  WEAPONS.forEach(function(w,i){
   var o=G.owned[i];
-  var xn={m4:'PIERCE',m870:'PELLETS',m134:'ACCURACY',barrett:'FOCUS',flame:'RANGE',rpg:'BLAST'}[w.id];
-  var xd={m4:'Pierce +1 every 3 Lv, tighter spread',m870:'+1 pellet every 2 Lv, tighter spread',m134:'Tighter spread, pierce +1 every 4 Lv',barrett:'Tighter aim',flame:'Longer reach & wider burn',rpg:'Bigger blast radius'}[w.id];
-  h+='<div class="row" style="flex-wrap:wrap"><div class="info"><b>'+w.full+'</b><small>DMG '+Math.round(wDmg(i))+(wPellets(i)>1?' x'+wPellets(i):'')+' · '+wRate(i).toFixed(1)+'/s'+(wPierce(i)&&w.id!=='barrett'?' · Pierce '+wPierce(i):'')+(w.id==='rpg'?' · Blast '+Math.round(wRadius()):'')+'</small></div><div class="btns">';
+  var xn={m4:'PIERCE',m870:'PELLETS',m134:'ACCURACY',barrett:'FOCUS',flame:'REACH',rpg:'BLAST'}[w.id];
+  var xd={m4:'Pierce +1 every 3 Lv, tighter spread',m870:'+1 pellet every 2 Lv, tighter spread',m134:'Tighter spread, pierce +1 every 4 Lv',barrett:'Tighter aim, +5% damage, keeps power through packs',flame:'Longer reach, burns more enemies, hotter fire',rpg:'Bigger blast, +9% damage'}[w.id];
+  h+='<div class="row" style="flex-wrap:wrap"><div class="info"><b>'+w.full+'</b><small>DMG '+(wDmg(i)<10?wDmg(i).toFixed(1):Math.round(wDmg(i)))+(wPellets(i)>1?' x'+wPellets(i):'')+' · '+wRate(i).toFixed(1)+'/s'+(w.id!=='barrett'&&w.id!=='flame'&&(w.pierce||0)+wPierce(i)>0?' · Pierce '+((w.pierce||0)+wPierce(i)):'')+(w.id==='rpg'?' · Blast '+Math.round(wRadius()):'')+'</small></div><div class="btns">';
   if(!o)h+='<button data-a="buy" data-b="'+i+'" class="'+(G.cash>=w.price?'':'dis')+'">UNLOCK $'+w.price+'</button>';
   else{
    h+='<button data-a="equip" data-b="'+i+'" class="'+(G.cur===i?'eq':'')+'">'+(G.cur===i?'EQUIPPED':'EQUIP')+'</button>';
@@ -986,12 +1070,12 @@ function showShop(){
  h+='</div></div>';
  h+='<div class="sec">SPECIAL UPGRADES</div>';
  h+='<div class="row"><div class="info"><b>Dual Wield — Hold &amp; fire 2 of any gun at once!</b><small>Two guns, double the bullets, pellets, .50 cal rounds, flames and rockets.</small></div><div class="btns">'+(G.dual?'<button class="eq">UNLOCKED</button>':'<button data-a="dual" class="'+(G.cash>=DUAL_COST?'':'dis')+'">$'+DUAL_COST+'</button>')+'</div></div>';
- h+=G.mode==='levelup'?'<button class="big" data-a="next">NEXT LEVEL ▶</button>':'<button class="big" data-a="resume">RESUME ▶</button>';
+ h+=G.mode==='levelup'?'<button class="big" data-a="next">NEXT LEVEL ▶</button><button class="big2" data-a="levels">CHOOSE LEVEL</button>':'<button class="big" data-a="resume">'+(G.prevMode==='ready'?'BACK ◀':'RESUME ▶')+'</button>';
  h+='<button class="big2" data-a="export">EXPORT SAVE CODE</button>';
  showScreen(h);
 }
 function openShop(){
- if(G.mode==='play'||G.mode==='inter'){G.prevMode=G.mode;G.mode='shop';firing=false;touchId=null;}
+ if(G.mode==='play'||G.mode==='inter'||G.mode==='ready'){G.prevMode=G.mode;G.mode='shop';firing=false;touchId=null;}
  if(G.mode==='shop'||G.mode==='levelup')showShop();
 }
 function toast(t){addBanner(t,'','#ffb0a0',1);sfx('deny');}
@@ -1007,10 +1091,10 @@ function quickRepair(){
 function act(a,b){
  var i=b!==undefined?parseInt(b,10):0;
  switch(a){
-  case 'start':initAudio();clearSave();resetRun();startLevel(1);break;
+  case 'start':initAudio();clearSave();resetRun();enterReady(1,false,0);saveGame();break;
   case 'continue':{initAudio();var sv=readSave();if(sv)applySave(sv);else showMenu();break;}
-  case 'newconfirm':if(readSave())showNewConfirm();else{clearSave();resetRun();startLevel(1);}break;
-  case 'newwipe':clearSave();resetRun();startLevel(1);break;
+  case 'newconfirm':if(readSave())showNewConfirm();else{clearSave();resetRun();enterReady(1,false,0);saveGame();}break;
+  case 'newwipe':clearSave();resetRun();enterReady(1,false,0);saveGame();break;
   case 'import':showImport('');break;
   case 'importgo':{var tx=$('impTxt'),code=tx?tx.value:'';var res=decodeCode(code);
    if(!res.ok){var keep=code;showImport(res.err);var t2=$('impTxt');if(t2)t2.value=keep;break;}
@@ -1018,11 +1102,15 @@ function act(a,b){
   case 'export':showExport();break;
   case 'copyexp':copyExport();break;
   case 'expback':if(G.mode==='shop'||G.mode==='levelup')showShop();else showMenu();break;
-  case 'next':G.level++;startLevel(G.level);break;
-  case 'resume':if(G.mode==='shop'){G.mode=G.prevMode;hideScreen();}break;
-  case 'retry':restoreSnap();hideScreen();clearField();if(G.endless)startWave();else startLevel(G.level);break;
+  case 'next':if(G.mode==='levelup')enterReady(G.level+1,false,0);break;
+  case 'startlevel':beginPlay();break;
+  case 'armory':openShop();break;
+  case 'levels':showLevels();break;
+  case 'levelsback':levelsBack();break;
+  case 'pick':pickLevel(i);break;
+  case 'resume':if(G.mode==='shop'){G.mode=G.prevMode;if(G.mode==='ready')showReady();else hideScreen();}break;
   case 'newgame':case 'menu':resetRun();clearField();marks.length=0;buildTerrain();showMenu();break;
-  case 'endless':G.endless=true;G.wave=0;G.wallHp=G.wallMax;clearField();marks.length=0;hideScreen();startWave();saveGame();addBanner('ENDLESS MODE','HOW LONG CAN YOU HOLD?','#ffffff',2.4);break;
+  case 'endless':if(levelUnlocked(6,G.best))enterReady(5,true,0);break;
   case 'buy':buyWeapon(i);sfx('click');break;
   case 'equip':if(G.owned[i])G.cur=i;sfx('click');break;
   case 'dmg':case 'rate':{var arr=a==='dmg'?G.dl:G.rl,cst=upCost(i,arr[i]);
@@ -1037,7 +1125,7 @@ function act(a,b){
   case 'dual':if(!G.dual&&G.cash>=DUAL_COST){G.cash-=DUAL_COST;G.dual=true;sfx('level');addBanner('DUAL WIELD!','2 GUNS AT ONCE','#ffd54a',1.8);}else sfx('deny');break;
  }
  barSig='';updateHUD();
- if(G.mode==='shop'||G.mode==='levelup'){if(a!=='resume'&&a!=='next'&&a!=='export'&&a!=='copyexp')showShop();}
+ if(G.mode==='shop'||G.mode==='levelup'){if(a!=='resume'&&a!=='next'&&a!=='export'&&a!=='copyexp'&&a!=='levels'&&a!=='pick'&&a!=='levelsback'&&a!=='startlevel')showShop();}
  if(SAVE_ACTS[a]&&G.mode!=='menu')saveGame();
 }
 function toggleMute(){muted=!muted;if(master)master.gain.value=muted?0:.55;updateHUD();}
@@ -1063,6 +1151,7 @@ window.addEventListener('keydown',function(e){
  if(k==='r'||k==='R'){var hpK=G.wallHp;quickRepair();if(G.wallHp>hpK&&G.mode!=='menu')saveGame();updateHUD();return;}
  if(k==='p'||k==='P'||k==='Escape'){if(G.mode==='shop')act('resume');else openShop();return;}
  if(k==='m'||k==='M'){toggleMute();return;}
+ if(k==='Enter'&&G.mode==='ready'){act('startlevel');return;}
  if(k===' '){firing=true;e.preventDefault&&e.preventDefault();return;}
  keysDown[k]=true;
 });
@@ -1102,7 +1191,7 @@ function loop(ts){
 layout();showMenu();
 window.__wd={G:G,enemies:enemies,bullets:bullets,act:act,update:update,render:render,setAim:setAim,aim:aim,
  setFiring:function(v){firing=v;},layout:layout,parts:parts,marks:marks,ET:ET,spawnEnemy:spawnEnemy,makeWave:makeWave,startWave:startWave,sfx:sfx,
- W:function(){return W;},wallY:function(){return wallY;},buyWeapon:buyWeapon,THEMES:THEMES,LEVELS:LEVELS,WEAPONS:WEAPONS,readSave:readSave,exportCode:exportCode,decodeCode:decodeCode,saveGame:saveGame,SAVE_KEY:SAVE_KEY,toggleMute:toggleMute,openShop:openShop,quickRepair:quickRepair};
+ W:function(){return W;},wallY:function(){return wallY;},buyWeapon:buyWeapon,THEMES:THEMES,LEVELS:LEVELS,WEAPONS:WEAPONS,readSave:readSave,exportCode:exportCode,decodeCode:decodeCode,saveGame:saveGame,SAVE_KEY:SAVE_KEY,toggleMute:toggleMute,openShop:openShop,quickRepair:quickRepair,restartLevel:restartLevel,levelUnlocked:levelUnlocked};
 requestAnimationFrame(loop);
 })();
 </script>
