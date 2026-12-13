@@ -186,6 +186,13 @@ var G={mode:'menu',prevMode:'play',level:1,wave:0,endless:false,cash:0,kills:0,c
  time:0,shake:0,flash:0,recoil:0,fireCd:0,spin:0,gx:360,gy:0,ang:-PI/2,wallFlash:0,
  spawns:[],si:0,wt:0,interT:0,dieT:0,auto:false,snap:null,lvEff:1,wvEff:0,cashMul:1,boss:false,frame:0,uiT:0,total:0,waveCash:0};
 var W=760,H=1400,S=1,DPR=1,wallY=H-96,gotLayout=false;
+/* The gunner stands well back in the courtyard behind the wall (was 10 below the wall's top edge, right on top of it),
+   so shots start behind the wall and have a clear lane onto enemies pressed against it. */
+var WALL_BACK=96,GUN_BACK=10,BACK_ADD=120;
+function placeWall(){
+ var base=H-96,extra=Math.max(0,Math.min(BACK_ADD,base*.5-150));
+ WALL_BACK=96+extra;GUN_BACK=10+extra;wallY=H-WALL_BACK;
+}
 var enemies=[],bullets=[],parts=[],floats=[],rings=[],banners=[],marks=[],cracks=[];
 var terrain=null,marksC=null,mctx=null;
 var aim={x:380,y:600},firing=false,touchId=null,hasPointer=false,eid=0;
@@ -225,7 +232,7 @@ function layout(){
  var s=ah/1300,w=aw/s,h=1300;
  if(w<720){s=aw/720;w=720;h=ah/s;}else if(w>2400){s=aw/2400;w=2400;h=ah/s;}
  var oW=W,oWall=wallY;
- S=s;W=w;H=h;DPR=dpr;wallY=H-96;
+ S=s;W=w;H=h;DPR=dpr;placeWall();
  canvas.width=Math.max(1,Math.floor(aw*dpr));canvas.height=Math.max(1,Math.floor(ah*dpr));
  if(gotLayout){
   var sx=W/oW,dy=wallY-oWall,i;
@@ -234,7 +241,7 @@ function layout(){
   G.gx*=sx;aim.x*=sx;aim.y+=dy;bullets.length=0;parts.length=0;rings.length=0;
   for(i=0;i<G.spawns.length;i++)G.spawns[i].x=clamp(G.spawns[i].x*sx,20,W-20);
  }else{G.gx=W/2;aim.x=W/2;aim.y=wallY-420;}
- gotLayout=true;G.gy=wallY+10;
+ gotLayout=true;G.gy=wallY+GUN_BACK;
  buildTerrain();
 }
 function circ(c,x,y,r){c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
@@ -542,6 +549,9 @@ function shoot(){
  for(var oi=0;oi<offs.length;oi++)fireBarrel(i,w,a,offs[oi]);
  sfx(w.sfx);addShake(w.shake*.5*(offs.length>1?1.3:1));
 }
+/* Dual wield: each barrel points at the spot being aimed at, so the two streams meet on the target
+   instead of running parallel 30 apart (which straddled a single enemy). */
+function dualAim(mx,my,a){var dx=aim.x-mx,dy=aim.y-my;if(dy>=-1||Math.hypot(dx,dy)<40)return a;var aa=Math.atan2(dy,dx);return clamp(aa,-PI+.12,-.12);}
 function fireBarrel(i,w,a,off){
  var ca=Math.cos(a),sa=Math.sin(a),px=-sa*off,py=ca*off;
  var mx=G.gx+ca*w.len+px,my=G.gy+sa*w.len+py,dmg=wDmg(i),n=wPellets(i),k;
@@ -549,12 +559,14 @@ function fireBarrel(i,w,a,off){
  G.recoil=1;G.flash=.06;
  if(w.id==='rpg'){
   var tx=aim.x-mx,ty=aim.y-my,dist=Math.hypot(tx,ty);if(aim.y>G.gy||dist<150)dist=Math.max(450,dist);
-  bullets.push({kind:'rocket',x:mx,y:my,px:mx,py:my,vx:ca*300,vy:sa*300,sp:300,dist:dist,dmg:dmg,life:w.life,pierce:0,hit:null,kb:0,br:w.br,col:w.col});
+  var ra=off?dualAim(mx,my,a):a;
+  bullets.push({kind:'rocket',x:mx,y:my,px:mx,py:my,vx:Math.cos(ra)*300,vy:Math.sin(ra)*300,sp:300,dist:dist,dmg:dmg,life:w.life,pierce:0,hit:null,kb:0,br:w.br,col:w.col});
   for(k=0;k<10;k++)smoke(G.gx+ca*20,G.gy+sa*20+14,rnd(-60,60),rnd(20,140),rnd(.4,.9),rnd(8,16),.4);
  }else{
   for(k=0;k<n;k++){
    var sp=w.id==='m870'?(Math.random()+Math.random()-1)*wSpreadV*1.4:(Math.random()-.5)*2*wSpreadV;
-   var aa=a+sp,spd=w.spd*(w.id==='flame'?rnd(.7,1.1):w.id==='m870'?rnd(.8,1.05):1);
+   var aa=(off?dualAim(mx,my,a):a)+sp;
+   var spd=w.spd*(w.id==='flame'?rnd(.7,1.1):w.id==='m870'?rnd(.8,1.05):1);
    bullets.push({kind:w.id,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:dmg,life:(w.id==='flame'?wFlameLife(i):w.life)*(w.id==='m870'?rnd(.8,1):1),pierce:(w.pierce||0)+wPc,hit:(w.pierce||wPc)?new Set():null,fall:wFall(i),kb:w.kb,br:w.br,r:6,col:w.col,bd:w.id==='flame'?flameBurn(i):0});
   }
  }
@@ -1191,7 +1203,7 @@ function loop(ts){
 layout();showMenu();
 window.__wd={G:G,enemies:enemies,bullets:bullets,act:act,update:update,render:render,setAim:setAim,aim:aim,
  setFiring:function(v){firing=v;},layout:layout,parts:parts,marks:marks,ET:ET,spawnEnemy:spawnEnemy,makeWave:makeWave,startWave:startWave,sfx:sfx,
- W:function(){return W;},wallY:function(){return wallY;},buyWeapon:buyWeapon,THEMES:THEMES,LEVELS:LEVELS,WEAPONS:WEAPONS,readSave:readSave,exportCode:exportCode,decodeCode:decodeCode,saveGame:saveGame,SAVE_KEY:SAVE_KEY,toggleMute:toggleMute,openShop:openShop,quickRepair:quickRepair,restartLevel:restartLevel,levelUnlocked:levelUnlocked};
+ W:function(){return W;},H:function(){return H;},wallY:function(){return wallY;},buyWeapon:buyWeapon,THEMES:THEMES,LEVELS:LEVELS,WEAPONS:WEAPONS,readSave:readSave,exportCode:exportCode,decodeCode:decodeCode,saveGame:saveGame,SAVE_KEY:SAVE_KEY,toggleMute:toggleMute,openShop:openShop,quickRepair:quickRepair,restartLevel:restartLevel,levelUnlocked:levelUnlocked};
 requestAnimationFrame(loop);
 })();
 </script>
