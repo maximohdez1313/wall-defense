@@ -97,6 +97,46 @@ body.lefty #fpsbox{left:auto;right:8px}
 @keyframes rpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,213,74,.7)}50%{box-shadow:0 0 0 9px rgba(255,213,74,0)}}
 @media (max-height:520px){#hud #bRally{bottom:auto;top:96px;width:76px;height:76px;right:6px;font-size:13px}}
 
+
+#rankpop{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 150px);transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:60;display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#1d2a1a,#2e3d1e);border:2px solid #ffd54a;border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.6);transition:all .35s;max-width:92vw;color:#fff}
+#rankpop.show{opacity:1;transform:translate(-50%,0)}
+#rankpop .rptxt{display:flex;flex-direction:column}#rankpop b{color:#ffd54a;font-size:16px;letter-spacing:1px}#rankpop span{font-size:13px;font-weight:800}#rankpop small{font-size:11px;color:#cfe8c0}
+.rpicon{font-size:30px}
+#rankchip{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 104px);z-index:5;pointer-events:none;display:none;align-items:center;gap:6px;background:rgba(10,14,18,.7);border:1px solid rgba(255,213,74,.5);border-radius:8px;padding:3px 7px;color:#ffd54a;font-size:10px;font-weight:800}
+#rankchip .xpbar{width:54px}
+body.lefty #rankchip{left:auto;right:8px}
+.badge{position:relative;width:46px;height:46px;flex:none;border-radius:10px;background:linear-gradient(160deg,var(--bc),#1a1f16);border:2px solid var(--pc);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;font-weight:900}
+.badge em{font-style:normal;font-size:15px;color:#fff;text-shadow:0 1px 2px #000}.badge .chev{display:flex;gap:1px}.badge .chev i{width:6px;height:4px;background:#ffd54a;clip-path:polygon(0 0,50% 100%,100% 0,100% 40%,50% 100%,0 40%)}
+.badge u{position:absolute;bottom:-8px;right:-8px;text-decoration:none;background:#111;color:var(--pc);border-radius:8px;padding:0 4px;font-size:10px}
+.badge.big{width:54px;height:54px}
+.prof{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 10px;margin-bottom:8px;text-align:left}
+.pinfo{flex:1;min-width:0}.pinfo b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpbar{position:relative;display:block;height:14px;background:#111;border-radius:7px;overflow:hidden;margin-top:4px;border:1px solid #3a4350}
+.xpbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3f9a5a,#7be28f)}.xpbar span{position:relative;font-size:9px;font-weight:800;display:block;text-align:center;line-height:14px;color:#fff}
+.xpbar.sm{height:6px;margin:0}
+.curr{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:800;text-align:right}.curr .gold{color:#ffd54a}.curr .pp{color:#9fd0ff}
+.logo{margin:6px 0 10px;font-size:30px;letter-spacing:3px;background:linear-gradient(180deg,#fff3a0,#ff9a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel button.big.play{background:linear-gradient(180deg,#59d36b,#2c8a3a);border:2px solid #b6f5c0;font-size:17px;box-shadow:0 4px 0 #1a5a24}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.panel button.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;font-size:13px;background:linear-gradient(180deg,#2d3a48,#1d2530);border:2px solid #4a5a6e;border-radius:12px;box-shadow:0 3px 0 #10151b;position:relative}
+.panel button.tile span{font-size:22px}.panel button.tile.glow{border-color:#ffd54a}.panel button.tile em{position:absolute;top:4px;right:6px;font-style:normal;background:#ff5a4a;border-radius:9px;padding:0 6px;font-size:11px}
+.mrow{display:flex;gap:8px}.mrow button{flex:1}
+.small{font-size:11px;opacity:.8}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.panel button.slot{display:flex;flex-direction:column;align-items:center;background:#222831;border:2px solid #3a4350;padding:6px 2px}.panel button.slot.sel{border-color:#ffd54a;background:#3a3517}
+.slot .k{font-size:9px;color:#8a95a3}.slot i{font-style:normal;font-size:10px;color:#ffd54a}
+.gcard,.perk{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px;margin:6px 0;text-align:left}
+.gcard.locked,.perk.locked{opacity:.55}.perk.cap{border-color:#ffd54a55}
+.ginfo{flex:1;min-width:0}.ginfo b{font-size:13px;display:block}.ginfo small{display:block;font-size:10.5px;opacity:.85}
+.gact{flex:none}.req{font-size:11px;color:#ff9a8a;font-weight:800}.eq{font-size:11px;color:#7be28f;font-weight:800}
+.panel button.goldb{background:#6a5310;border-color:#ffd54a}
+.mast{display:flex;align-items:center;gap:6px;font-size:10px;margin-top:3px}.mast .xpbar{flex:1}
+.camos{display:flex;gap:4px;align-items:center;margin-top:4px}.panel button.camo{width:22px;height:22px;padding:0;border-radius:6px;border:2px solid #555}.panel button.camo.sel{border-color:#fff}.panel button.camo.dis{opacity:.3}.cn{font-size:10px;opacity:.8}
+.skins{display:flex;flex-wrap:wrap;gap:6px}.panel button.skin{display:flex;align-items:center;gap:5px;background:#222831;border:2px solid #3a4350}.panel button.skin.sel{border-color:#ffd54a}.skin i{width:14px;height:14px;border-radius:50%;border:3px solid}
+.tabs{display:flex;gap:4px;margin:6px 0}.tabs button{flex:1;background:#222831!important;border:2px solid #3a4350!important}.tabs button.sel{border-color:#ffd54a!important;background:#3a3517!important}
+.pips{display:flex;gap:2px;margin-top:4px}.pips i{width:10px;height:6px;border-radius:2px;background:#333}.pips i.on{background:#7be28f}
+.panel button.dis{opacity:.45}
+.kept{font-size:12px;text-align:left;background:rgba(123,226,143,.08);border:1px solid #3f9a5a;border-radius:8px;padding:6px 10px}
 </style>
 <div id="toast">Saved</div>
 </head>
@@ -118,6 +158,7 @@ body.lefty #fpsbox{left:auto;right:8px}
   <button id="bRally" data-h="rally">RALLY</button>
 </div>
 <div id="bar"></div>
+<div id="rankchip"></div><div id="rankpop"></div>
 <div id="fpsbox"></div>
 <div id="screen" class="hide"><div class="panel" id="panel"></div></div>
 <script>
@@ -141,13 +182,26 @@ var THEMES=[
 ];
 var LEVELS=[{waves:3},{waves:3},{waves:4},{waves:4},{waves:4}];
 var WEAPONS=[
- {id:'m4',name:'M4A1',full:'M4A1 Assault Rifle',price:0,dmg:14,rate:11,spd:1500,spread:.025,kb:140,life:1.3,col:'#ffe9a0',sfx:'rifle',shake:.7,len:40,br:3,up:60,fs:1},
- {id:'m870',name:'M870',full:'M870 Shotgun',price:800,dmg:8,rate:1.5,pellets:11,spread:0.15,spd:1300,kb:380,life:0.62,pierce:2,col:'#ffd27a',sfx:'shotgun',shake:5,len:42,br:4,up:90,fs:2.2,brass:'#c0392b'},
- {id:'m134',name:'M134',full:'M134 Minigun',price:2800,dmg:10,rate:40,spread:.07,spd:1700,kb:110,life:1.1,pierce:2,fall:0.9,col:'#ffb04a',sfx:'minigun',shake:.9,len:50,br:3,up:140,fs:1.4},
- {id:'barrett',name:'BARRETT .50',full:'Barrett M82 .50 Cal',price:4800,dmg:172,rate:1.2,spread:.004,spd:3800,pierce:99,fall:0.84,kb:700,life:1.1,col:'#bfe6ff',sfx:'barrett',shake:7,len:58,br:6,up:150,fs:2.4,brass:'#e8c04a'},
- {id:'flame',name:'M2 FLAME',full:'M2 Flamethrower',price:1500,dmg:1.2,rate:45,spread:.24,spd:560,pierce:5,kb:25,life:.52,col:'#ff8a2a',sfx:'flame',shake:.5,len:46,br:20,up:110,fs:1.2},
- {id:'rpg',name:'RPG-7',full:'RPG-7 Rocket Launcher',price:7500,dmg:116,rate:1,spd:650,spread:.01,kb:1400,life:3,col:'#ffcf70',sfx:'rpg',shake:6,len:50,br:8,up:220,fs:2,radius:150}
+ {id:'m4',name:'M4A1',full:'M4A1 Assault Rifle',tier:1,rank:1,gold:0,price:0,dmg:14,rate:11,spd:1500,spread:.025,kb:140,life:1.3,col:'#ffe9a0',sfx:'rifle',shake:.7,len:40,br:3,up:60,fs:1,ub:14,role:'Accurate all-rounder'},
+ {id:'m870',name:'M870',full:'M870 Shotgun',tier:2,rank:1,gold:0,price:800,dmg:8,rate:1.5,pellets:11,spread:0.15,spd:1300,kb:380,life:0.62,pierce:2,col:'#ffd27a',sfx:'shotgun',shake:5,len:42,br:4,up:90,fs:2.2,brass:'#c0392b',ub:20,role:'Close-range pellet blast'},
+ {id:'m134',name:'M134',full:'M134 Minigun',tier:4,rank:1,gold:0,price:2800,dmg:10,rate:40,spread:.07,spd:1700,kb:110,life:1.1,pierce:2,fall:0.9,col:'#ffb04a',sfx:'minigun',shake:.9,len:50,br:3,up:140,fs:1.4,ub:34,role:'Spins up into a bullet hose'},
+ {id:'barrett',name:'BARRETT .50',full:'Barrett M82 .50 Cal',tier:5,rank:1,gold:0,price:4800,dmg:172,rate:1.2,spread:.004,spd:3800,pierce:99,fall:0.84,kb:700,life:1.1,col:'#bfe6ff',sfx:'barrett',shake:7,len:58,br:6,up:150,fs:2.4,brass:'#e8c04a',ub:44,role:'Punches through whole lines'},
+ {id:'flame',name:'M2 FLAME',full:'M2 Flamethrower',tier:3,rank:1,gold:0,price:1500,dmg:1.2,rate:45,spread:.24,spd:560,pierce:5,kb:25,life:.52,col:'#ff8a2a',sfx:'flame',shake:.5,len:46,br:20,up:110,fs:1.2,ub:24,role:'Sets packs on fire'},
+ {id:'rpg',name:'RPG-7',full:'RPG-7 Rocket Launcher',tier:6,rank:1,gold:0,price:7500,dmg:116,rate:1,spd:650,spread:.01,kb:1400,life:3,col:'#ffcf70',sfx:'rpg',shake:6,len:50,br:8,up:220,fs:2,radius:150,ub:58,role:'Big rocket blast'},
+ {id:'ak47',base:'m4',name:'AK-47',full:'AK-47 Assault Rifle',tier:1,rank:3,gold:0,price:450,dmg:24,rate:6.8,spd:1400,spread:.035,kb:220,life:1.3,col:'#ffd890',sfx:'ak',shake:1,len:42,br:3,up:60,fs:1.1,ub:16,role:'Hard-hitting, slower rifle',look:{body:'#3a2a1a',acc:'#8a5a2a'}},
+ {id:'vector',base:'m4',name:'VECTOR',full:'KRISS Vector SMG',tier:2,rank:8,gold:0,price:1000,dmg:12,rate:24,spd:1450,spread:.05,kb:90,life:1,col:'#ffe9a0',sfx:'smg',shake:.6,len:34,br:3,up:60,fs:.9,ub:22,role:'Blistering fire rate',look:{body:'#222',acc:'#555'}},
+ {id:'aa12',base:'m870',name:'AA-12',full:'AA-12 Auto Shotgun',tier:3,rank:12,gold:350,price:1700,dmg:8,rate:3.3,pellets:9,spread:0.14,spd:1300,kb:300,life:0.6,pierce:2,col:'#ffd27a',sfx:'shotgun',shake:3.5,len:44,br:4,up:90,fs:2,brass:'#c0392b',ub:26,role:'Full-auto buckshot',look:{body:'#2a2f2a',acc:'#556b2f'}},
+ {id:'scarh',base:'m4',name:'SCAR-H',full:'FN SCAR-H Battle Rifle',tier:3,rank:16,gold:0,price:2000,dmg:37,rate:5.2,pierce:3,fall:.85,spd:1800,spread:.018,kb:260,life:1.3,col:'#fff0b0',sfx:'ak',shake:1.4,len:46,br:3,up:60,fs:1.2,ub:28,role:'7.62 rounds pierce 3',look:{body:'#8a7a55',acc:'#3a3a3a'}},
+ {id:'pkm',base:'m4',name:'PKM',full:'PKM Machine Gun',tier:4,rank:22,gold:0,price:2600,dmg:19,rate:20,pierce:2,fall:.9,spd:1600,spread:.06,kb:130,life:1.2,col:'#ffcf80',sfx:'minigun',shake:1,len:52,br:3,up:60,fs:1.3,ub:34,role:'No spin-up belt-fed MG',look:{body:'#2a2a2a',acc:'#7a5a3a'}},
+ {id:'m32',base:'gl',name:'M32 MGL',full:'M32 MGL Grenade Launcher',tier:4,rank:30,gold:0,price:3200,dmg:35,rate:1.6,radius:85,spd:620,spread:.03,kb:0,life:3,col:'#9fbf7a',sfx:'thump',shake:2.5,len:40,br:5,up:110,fs:1.6,ub:36,role:'Lobs 40mm grenades',look:{body:'#4a5a3a',acc:'#222'}},
+ {id:'mk19',base:'gl',name:'MK 19',full:'Mk 19 Auto Grenade Launcher',tier:5,rank:26,gold:600,price:5200,dmg:30,rate:3.4,radius:80,spd:700,spread:.05,kb:0,life:3,col:'#9fbf7a',sfx:'thump',shake:2.5,len:50,br:5,up:150,fs:1.8,ub:46,role:'Automatic 40mm grenades',look:{body:'#3a4030',acc:'#111'}},
+ {id:'m202',base:'rpg',name:'M202 FLASH',full:'M202 FLASH Incendiary Rockets',tier:6,rank:40,gold:0,price:8000,dmg:46,rate:.55,salvo:4,inc:45,spd:650,spread:.09,kb:900,life:3,col:'#ff9a4a',sfx:'rpg',shake:5,len:46,br:7,up:220,fs:2,radius:110,ub:60,role:'4-rocket incendiary salvo',look:{body:'#5a5a3a',acc:'#b8352a'}},
+ {id:'javelin',base:'rpg',name:'JAVELIN',full:'FGM-148 Javelin (homing)',tier:6,rank:50,gold:1500,price:9000,dmg:220,rate:.6,home:1,spd:650,spread:0,kb:1600,life:4,col:'#bfe6ff',sfx:'rpg',shake:6,len:52,br:8,up:220,fs:2,radius:120,ub:62,role:'Homing missile, never misses',look:{body:'#5a6a4a',acc:'#ddd'}},
+ {id:'gau19',base:'m134',name:'GAU-19',full:'GAU-19 .50 Cal Gatling',tier:7,rank:60,gold:2500,price:14000,dmg:49,rate:42,pierce:3,fall:.9,spread:.06,spd:1900,kb:200,life:1.1,col:'#ffb04a',sfx:'minigun',shake:1.2,len:58,br:4,up:160,fs:1.6,ub:70,role:'Top-tier .50 cal gatling',look:{body:'#2e2e2e',acc:'#777'}}
 ];
+var NW=WEAPONS.length;
+function wIdx(id){for(var i=0;i<NW;i++)if(WEAPONS[i].id===id)return i;return -1;}
+function wb(i){var w=WEAPONS[i];return w.base||w.id;}
 var ET={
  runner:{hp:30,sp:70,r:13,dmg:3,cash:2,armor:0,col:'#6b8f3a',hc:'#4d6b28',mass:1},
  sprinter:{hp:18,sp:160,r:10,dmg:2.5,cash:2,armor:0,col:'#d1a13a',hc:'#a87b1f',mass:.7},
@@ -233,6 +287,10 @@ function sfx(n){
    case 'tnade':noise(t,.1,'lowpass',800,200,.2,.8);tone(t,.12,'sine',140,60,.2);break;
    case 'tsnipe':noise(t,.3,'lowpass',2000,150,.35,.6);tone(t,.25,'sine',90,30,.4);break;
    case 'tboom':noise(t,.35,'lowpass',1400,100,.4,.6);tone(t,.25,'sine',90,30,.4);break;
+   case 'rankup':[392,523,659,784,1047,1319].forEach(function(f,i){tone(t+i*.09,.4,'triangle',f,f,.2);});tone(t+.5,.6,'sine',1568,1568,.12);break;
+   case 'smg':noise(t,.04,'bandpass',2600,1100,.4,1.2);tone(t,.04,'sine',190,70,.4);break;
+   case 'ak':noise(t,.12,'bandpass',2000,700,.75,1);tone(t,.1,'sine',140,45,.75);break;
+   case 'thump':tone(t,.18,'sine',180,60,.7);noise(t,.1,'lowpass',900,200,.4,.8);break;
    case 'rally':tone(t,.14,'triangle',392,392,.14);tone(t+.12,.14,'triangle',523,523,.14);tone(t+.24,.24,'triangle',659,659,.16);break;
   }
  }catch(e){}
@@ -425,30 +483,32 @@ var aim={x:380,y:600},firing=false,touchId=null,hasPointer=false,eid=0;
 
 function resetRun(){
  G.level=1;G.wave=0;G.endless=false;G.cash=0;G.kills=0;G.cur=0;
- G.owned=[true,false,false,false,false,false];G.dl=[0,0,0,0,0,0];G.rl=[0,0,0,0,0,0];G.xl=[0,0,0,0,0,0];G.turD=0;G.turR=0;G.ftD=0;G.ftR=0;
- G.wallMax=600;G.wallHp=600;G.wallUp=0;G.turrets=0;G.tur=[];G.ftur=0;G.ft=[];G.dual=false;G.tr=[0,0,0,0];G.trD=[0,0,0,0];G.trR=[0,0,0,0];G.ry=0;resetTroopRuntime();G.combo=0;G.comboT=0;G.bestCombo=0;G.spin=0;
+ G.owned=WEAPONS.map(function(w,i){return i===0;});G.dl=zeros(NW);G.rl=zeros(NW);G.xl=zeros(NW);G.lsUsed=false;G.turD=0;G.turR=0;G.ftD=0;G.ftR=0;
+ G.wallMax=wallMaxFor(0);G.wallHp=G.wallMax;G.wallUp=0;G.turrets=0;G.tur=[];G.ftur=0;G.ft=[];G.dual=false;G.tr=[0,0,0,0];G.trD=[0,0,0,0];G.trR=[0,0,0,0];G.ry=0;resetTroopRuntime();G.combo=0;G.comboT=0;G.bestCombo=0;G.spin=0;
  G.best=0;G.snap=null;G.keepSnap=false;G.readyMsg='';
  if(SET)G.auto=SET.auto;
 }
+function zeros(n){var a=[];for(var i=0;i<n;i++)a.push(0);return a;}
 function themeIdx(){return G.endless?Math.floor(G.wave/5)%5:clamp(G.level-1,0,4);}
 function theme(){return THEMES[themeIdx()];}
-function wDmg(i){var id=WEAPONS[i].id;return WEAPONS[i].dmg*Math.pow(1.25,G.dl[i])*((id==='barrett'||id==='rpg')?1+(id==='rpg'?.09:.05)*G.xl[i]:1);}
-function wRate(i){return WEAPONS[i].rate*(1+.15*G.rl[i]);}
 function xLvl(i){return G.xl[i];}
-function wSpread(i){var w=WEAPONS[i];return w.spread*(w.id==='m870'?Math.pow(.94,G.xl[i]):Math.pow(.92,G.xl[i]));}
-function wPierce(i){var id=WEAPONS[i].id;if(id==='m4')return Math.floor(G.xl[i]/3);if(id==='m134')return Math.floor(G.xl[i]/4);if(id==='m870')return Math.floor(G.xl[i]/6);if(id==='barrett')return 99;if(id==='flame')return Math.floor(G.xl[i]*.75);return 0;}
-function wFall(i){var w=WEAPONS[i];return w.id==='barrett'?Math.min(.97,w.fall+.008*G.xl[i]):(w.fall||1);}
-function wPellets(i){return (WEAPONS[i].pellets||1)+(WEAPONS[i].id==='m870'?Math.floor(G.xl[i]/2):0);}
-function wRadius(){return WEAPONS[5].radius*(1+.08*G.xl[5]);}
+function wDmg(i){var b=wb(i),x=(b==='barrett'||b==='rpg'||b==='gl')?1+(b==='barrett'?.05:.09)*G.xl[i]:1;return WEAPONS[i].dmg*Math.pow(1.25,G.dl[i])*x*metaDmg(i)*((b==='rpg'||b==='gl')?1+pv('blast'):1);}
+function wRate(i){return WEAPONS[i].rate*(1+.15*G.rl[i])*metaRate(i);}
+function xLvl(i){return G.xl[i];}
+function wSpread(i){var w=WEAPONS[i];return w.spread*(wb(i)==='m870'?Math.pow(.94,G.xl[i]):Math.pow(.92,G.xl[i]));}
+function wPierce(i){var b=wb(i);if(b==='m4')return Math.floor(G.xl[i]/3);if(b==='m134')return Math.floor(G.xl[i]/4);if(b==='m870')return Math.floor(G.xl[i]/6);if(b==='barrett')return 99;if(b==='flame')return Math.floor(G.xl[i]*.75);return 0;}
+function wFall(i){var w=WEAPONS[i];return wb(i)==='barrett'?Math.min(.97,w.fall+.008*G.xl[i]):(w.fall||1);}
+function wPellets(i){return (WEAPONS[i].pellets||1)+(wb(i)==='m870'?Math.floor(G.xl[i]/2):0);}
+function wRadius(i){if(i===undefined)i=5;return (WEAPONS[i].radius||150)*(1+.08*G.xl[i])*(1+pv('blast'));}
 function wFlameLife(i){return WEAPONS[i].life*(1+.07*G.xl[i]);}
 function ignite(e,t,dps){if(e.burn<t)e.burn=t;if(dps>(e.bd||0))e.bd=dps;}
 function flameBurn(i){return FLAME_BURN*Math.pow(1.25,G.dl[i])*(1+.12*G.xl[i]);}
 function round5(v){return Math.max(5,Math.round(v/5)*5);}
-var UPBASE=[14,20,34,44,24,58];
-function upCost(i,l){return round5(UPBASE[i]*Math.pow(1.38,l));}
+var UPBASE=WEAPONS.map(function(w){return w.ub;});
+function upCost(i,l){return round5(UPBASE[i]*Math.pow(1.38,l)*(1-pv('armorer')));}
 function wallCost(){return round5(80*Math.pow(1.6,G.wallUp));}
 function turUpCost(kind,l){return round5((kind==='ft'?70:90)*Math.pow(1.55,l));}
-function repairCost(){return Math.ceil((G.wallMax-G.wallHp)*1);}
+function repairCost(){return Math.ceil((G.wallMax-G.wallHp)*(1-pv('mason')));}
 function turretCost(){return G.turrets<3?TUR_COST[G.turrets]:0;}
 function ftCost(){return G.ftur<3?FT_COST[G.ftur]:0;}
 
@@ -666,10 +726,11 @@ function spawnEnemy(s){
  if(T.boss===2)addBanner('JUGGERNAUT','BOSS INCOMING','#ff5a4a',2.4);
 }
 function waveClear(){
- var bonus=(40+25*G.lvEff+10*G.wvEff)*.4;bonus=Math.round(bonus);G.cash+=bonus;sfx('level');
+ var bonus=(40+25*G.lvEff+10*G.wvEff)*.4*(1+pv('salvage'));bonus=Math.round(bonus);if(P){P.stats.waves++;addXP(25+15*G.lvEff);if(G.endless&&(G.wave+1)%5===0)addGold(10);}G.cash+=bonus;sfx('level');
  var nW=G.endless?999:LEVELS[G.level-1].waves;
  if(!G.endless&&G.wave>=nW-1){
   G.best=Math.max(G.best,G.level);
+  if(P)levelRewards(G.level);
   addBanner('LEVEL CLEAR','+$'+bonus,'#7be28f',2.4);
   G.wallHp=Math.min(G.wallMax,G.wallHp+G.wallMax*.3);
   if(G.level>=5){G.mode='victory';setTimeout(function(){if(G.mode==='victory')showVictory();},900);}
@@ -681,6 +742,7 @@ function waveClear(){
  uiDirty();
  saveGame();
 }
+function levelRewards(L){P.stats.levels++;var first=!P.fc[L];addXP(200*L+(first?500*L:0)+(L>=5?2000:0));addGold(first?60*L:5*L);if(first){P.fc[L]=true;queuePop('FIRST CLEAR!','Level '+L,['+'+(60*L)+' Gold','+'+(700*L)+' XP'],0);}saveProfile();}
 function gameOver(){
  G.mode='dying';G.dieT=2.4;G.combo=0;firing=false;touchId=null;
  for(var i=0;i<6;i++)boomFx(rnd(60,W-60),wallY+rnd(0,40),rnd(80,150));
@@ -693,7 +755,8 @@ function dmgEnemy(e,d,kx,ky,expl,quiet){
  if(e.dead)return;
  var eff=d;
  if(e.sh>0){var a=Math.min(e.sh,eff);e.sh-=a;eff-=a;if(e.sh<=0&&a>0){for(var i=0;i<8;i++)spark(e.x,e.y,rnd(0,TAU),rnd(100,300),.3,'#9fd6ff');sfx('pop');}}
- if(eff>0){var ar=expl?e.armor*.4:e.armor;eff=Math.max(eff*.3,eff-ar);e.hp-=eff;}
+ if(hitSrc>=0&&pk('deadeye')&&Math.random()<pv('deadeye')){eff*=2;d*=2;}
+ if(eff>0){var ar=expl?e.armor*.4:e.armor;if(hitSrc>=0&&ar>0)ar=Math.max(0,ar-pv('piercer'));eff=Math.max(eff*.3,eff-ar);e.hp-=eff;}
  e.flash=.09;
  var m=Math.hypot(kx,ky);if(m>0){var f=Math.min(m,1500)/m/e.mass;e.kx+=kx*f;e.ky+=ky*f;var mm=Math.hypot(e.kx,e.ky);if(mm>1200){e.kx*=1200/mm;e.ky*=1200/mm;}}
  if(d>=45&&!quiet)addFloat(e.x+rnd(-8,8),e.y-e.r,''+Math.round(d),'#ffffff',e.boss?26:18);
@@ -701,7 +764,8 @@ function dmgEnemy(e,d,kx,ky,expl,quiet){
 }
 function killEnemy(e){
  if(e.dead)return;e.dead=true;G.kills++;
- var cash=Math.max(1,Math.round(e.cash*G.cashMul));G.cash+=cash;G.waveCash+=cash;
+ var cash=Math.max(1,Math.round(e.cash*G.cashMul*(1+pv('bounty')+prestigeBonus())));
+ if(P){P.stats.kills++;addXP((XP_KILL[e.type]||1)*(1+.3*(G.lvEff-1)));if(hitSrc>=0)mastKill(hitSrc);if(e.boss){P.stats.bosses++;addGold(e.boss===2?25:8);}}G.cash+=cash;G.waveCash+=cash;
  var n=e.boss?70:(e.r>=17?20:9),i;
  for(i=0;i<n;i++){var a=rnd(0,TAU),sp=rnd(60,300);dot(e.x,e.y,Math.cos(a)*sp,Math.sin(a)*sp-40,rnd(.3,.7),rnd(2,5),i%3?e.col:e.hc,0,3);}
  for(i=0;i<3;i++)smoke(e.x,e.y,rnd(-30,30),rnd(-30,30),rnd(.4,.8),e.r*.9,.22);
@@ -714,7 +778,8 @@ function killEnemy(e){
  if(e.boss){boomFx(e.x,e.y,e.boss===2?260:170);addBanner(e.boss===2?'JUGGERNAUT DOWN!':'BRUTE DOWN!','+$'+cash,'#7be28f',2);}
  uiDirty();
 }
-function rpgR(){return wRadius();}
+function rpgR(){return wRadius(5);}
+function rocketBoom(b,x,y,best){explode(x,y,b.rad||rpgR(),b.dmg,b.salvo?900:1400,best);if(b.inc){var rr=(b.rad||rpgR());for(var q=0;q<enemies.length;q++){var e=enemies[q];if(!e.dead&&Math.hypot(e.x-x,e.y-y)<rr)ignite(e,3,b.inc);}fire(x,y,0,-30,.5,18);}}
 function explode(x,y,radius,dmg,force,direct,lite){
  if(lite)popFx(x,y,radius);else boomFx(x,y,radius);
  for(var i=0;i<enemies.length;i++){var e=enemies[i];if(e.dead)continue;
@@ -744,8 +809,9 @@ function bulletHit(b,e,x,y){
 }
 function updBullets(dt){
  for(var i=bullets.length-1;i>=0;i--){
-  var b=bullets[i],rm=false;
+  var b=bullets[i],rm=false;hitSrc=b.src===undefined?-1:b.src;
   b.px=b.x;b.py=b.y;
+  if(b.home){var ht=null,hd=1e9;for(var hj=0;hj<enemies.length;hj++){var he=enemies[hj];if(he.dead)continue;var dd=Math.hypot(he.x-b.tx,he.y-b.ty);if(dd<hd){hd=dd;ht=he;}}if(ht){b.tx=ht.x;b.ty=ht.y;var ca2=Math.atan2(ht.y-b.y,ht.x-b.x),cv=Math.atan2(b.vy,b.vx),df=Math.atan2(Math.sin(ca2-cv),Math.cos(ca2-cv)),tr=Math.min(Math.abs(df),5*dt)*Math.sign(df),nv=Math.hypot(b.vx,b.vy);b.vx=Math.cos(cv+tr)*nv;b.vy=Math.sin(cv+tr)*nv;}}
   if(b.kind==='grenade'){b.dist-=Math.hypot(b.vx,b.vy)*dt;if(Math.random()<.5)smoke(b.x,b.y,rnd(-10,10),rnd(-10,10),rnd(.2,.4),rnd(3,6),.25);}
   if(b.kind==='rocket'){var sp=Math.min(1350,b.sp+900*dt),L=b.sp||1;b.vx*=sp/L;b.vy*=sp/L;b.sp=sp;b.dist-=sp*dt;
    if(Math.random()<.9)smoke(b.x,b.y,rnd(-15,15),rnd(-15,15)+40,rnd(.4,.8),rnd(7,12),.35);fire(b.x,b.y,rnd(-30,30),40,rnd(.15,.3),rnd(5,9));}
@@ -763,14 +829,15 @@ function updBullets(dt){
   }
   if(!rm&&best){
    var hx=b.px+(b.x-b.px)*bt,hy=b.py+(b.y-b.py)*bt;
-   if(b.kind==='rocket'){explode(hx,hy,rpgR(),b.dmg,1400,best);}else if(b.kind==='grenade'){explode(hx,hy,b.rad,b.dmg,450,null,true);}else bulletHit(b,best,hx,hy);
+   if(b.kind==='rocket'){rocketBoom(b,hx,hy,best);}else if(b.kind==='grenade'){explode(hx,hy,b.rad,b.dmg,450,null,true);}else bulletHit(b,best,hx,hy);
    rm=true;
   }
-  if(!rm&&b.kind==='rocket'&&(b.dist<=0)){explode(b.x,b.y,rpgR(),b.dmg,1400);rm=true;}
+  if(!rm&&b.kind==='rocket'&&(b.dist<=0)){rocketBoom(b,b.x,b.y,null);rm=true;}
   if(!rm&&b.kind==='grenade'&&(b.dist<=0||b.life<=0)){explode(b.x,b.y,b.rad,b.dmg,450,null,true);rm=true;}
-  if(!rm&&(b.life<=0||b.y<-120||b.x<-120||b.x>W+120)){rm=true;if(b.kind==='rocket'&&b.y>-100&&b.life>0)explode(b.x,b.y,rpgR()*.6,b.dmg,900);}
+  if(!rm&&(b.life<=0||b.y<-120||b.x<-120||b.x>W+120)){rm=true;if(b.kind==='rocket'&&b.y>-100&&b.life>0)explode(b.x,b.y,(b.rad||rpgR())*.6,b.dmg,900);}
   if(rm){bullets[i]=bullets[bullets.length-1];bullets.pop();}
  }
+ hitSrc=-1;
 }
 function shoot(){
  var i=G.cur,w=WEAPONS[i],a=G.ang;
@@ -783,25 +850,32 @@ function shoot(){
    instead of running parallel 30 apart (which straddled a single enemy). */
 function dualAim(mx,my,a){var dx=aim.x-mx,dy=aim.y-my;if(dy>=-1||Math.hypot(dx,dy)<40)return a;var aa=Math.atan2(dy,dx);return clamp(aa,-PI+.12,-.12);}
 function fireBarrel(i,w,a,off){
- var ca=Math.cos(a),sa=Math.sin(a),px=-sa*off,py=ca*off;
+ var ca=Math.cos(a),sa=Math.sin(a),px=-sa*off,py=ca*off,b=wb(i);
  var mx=G.gx+ca*w.len+px,my=G.gy+sa*w.len+py,dmg=wDmg(i),n=wPellets(i),k;
  var wSpreadV=wSpread(i),wPc=wPierce(i);
  G.recoil=1;G.flash=.06;
- if(w.id==='rpg'){
+ if(b==='rpg'){
   var tx=aim.x-mx,ty=aim.y-my,dist=Math.hypot(tx,ty);if(aim.y>G.gy||dist<150)dist=Math.max(450,dist);
-  var ra=off?dualAim(mx,my,a):a;
-  bullets.push({kind:'rocket',x:mx,y:my,px:mx,py:my,vx:Math.cos(ra)*300,vy:Math.sin(ra)*300,sp:300,dist:dist,dmg:dmg,life:w.life,pierce:0,hit:null,kb:0,br:w.br,col:w.col});
+  var ra=off?dualAim(mx,my,a):a,ns=w.salvo||1;
+  for(k=0;k<ns;k++){var ka=ra+(ns>1?(k-(ns-1)/2)*w.spread:0);
+   bullets.push({kind:'rocket',src:i,x:mx,y:my,px:mx,py:my,vx:Math.cos(ka)*300,vy:Math.sin(ka)*300,sp:300,dist:w.home?99999:dist*(ns>1?rnd(.92,1.08):1),dmg:dmg,life:w.life,pierce:0,hit:null,kb:0,br:w.br,col:w.col,rad:wRadius(i),inc:w.inc||0,home:w.home?1:0,tx:aim.x,ty:aim.y});}
   for(k=0;k<10;k++)smoke(G.gx+ca*20,G.gy+sa*20+14,rnd(-60,60),rnd(20,140),rnd(.4,.9),rnd(8,16),.4);
+ }else if(b==='gl'){
+  var gd=Math.hypot(aim.x-mx,aim.y-my);if(aim.y>G.gy-60||gd<120)gd=Math.max(420,gd);
+  var ga=(off?dualAim(mx,my,a):a)+(Math.random()-.5)*2*wSpreadV;
+  bullets.push({kind:'grenade',src:i,x:mx,y:my,px:mx,py:my,vx:Math.cos(ga)*w.spd,vy:Math.sin(ga)*w.spd,dist:gd*rnd(.95,1.05),dmg:dmg,life:w.life,pierce:0,hit:null,fall:1,kb:0,br:w.br,col:w.col,rad:wRadius(i)});
+  for(k=0;k<3;k++)smoke(mx,my,ca*rnd(30,90),sa*rnd(30,90),rnd(.3,.6),rnd(5,9),.3);
  }else{
   for(k=0;k<n;k++){
-   var sp=w.id==='m870'?(Math.random()+Math.random()-1)*wSpreadV*1.4:(Math.random()-.5)*2*wSpreadV;
+   var sp=b==='m870'?(Math.random()+Math.random()-1)*wSpreadV*1.4:(Math.random()-.5)*2*wSpreadV;
    var aa=(off?dualAim(mx,my,a):a)+sp;
-   var spd=w.spd*(w.id==='flame'?rnd(.7,1.1):w.id==='m870'?rnd(.8,1.05):1);
-   bullets.push({kind:w.id,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:dmg,life:(w.id==='flame'?wFlameLife(i):w.life)*(w.id==='m870'?rnd(.8,1):1),pierce:(w.pierce||0)+wPc,hit:(w.pierce||wPc)?new Set():null,fall:wFall(i),kb:w.kb,br:w.br,r:6,col:w.col,bd:w.id==='flame'?flameBurn(i):0});
+   var spd=w.spd*(b==='flame'?rnd(.7,1.1):b==='m870'?rnd(.8,1.05):1);
+   var lf=(b==='flame'?wFlameLife(i):w.life)*(b==='m870'?rnd(.8,1):1);
+   bullets.push({kind:b,src:i,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:dmg,life:lf,ml:lf,pierce:(w.pierce||0)+wPc,hit:(w.pierce||wPc)?new Set():null,fall:wFall(i),kb:w.kb,br:w.br,r:6,col:w.col,bd:b==='flame'?flameBurn(i):0});
   }
  }
- if(w.id!=='flame'&&w.id!=='rpg'){brass(G.gx+ca*14+px,G.gy+sa*14+py,a,w.brass);}
- if(w.id==='m870'||w.id==='barrett'){for(k=0;k<6;k++)smoke(mx,my,ca*rnd(30,120)+rnd(-30,30),sa*rnd(30,120)+rnd(-30,30),rnd(.4,.8),rnd(6,12),.3);}
+ if(b!=='flame'&&b!=='rpg'&&b!=='gl'){brass(G.gx+ca*14+px,G.gy+sa*14+py,a,w.brass);}
+ if(b==='m870'||b==='barrett'||w.id==='scarh'){for(k=0;k<6;k++)smoke(mx,my,ca*rnd(30,120)+rnd(-30,30),sa*rnd(30,120)+rnd(-30,30),rnd(.4,.8),rnd(6,12),.3);}
  for(k=0;k<2;k++)spark(mx,my,a+rnd(-.5,.5),rnd(150,420),rnd(.08,.2),'#ffe9a0');
 }
 function updPlayer(dt){
@@ -811,8 +885,8 @@ function updPlayer(dt){
  G.ang=clamp(a,-PI+.12,-.12);
  var isF=(firing||G.auto)&&(G.mode==='play'||G.mode==='inter');
  var w=WEAPONS[G.cur];
- if(w.id==='m134'){G.spin=isF?Math.min(1,G.spin+dt*2.2):Math.max(0,G.spin-dt*1.5);}else G.spin=0;
- var rate=wRate(G.cur)*(w.id==='m134'?.3+.7*G.spin:1);
+ if(wb(G.cur)==='m134'){G.spin=isF?Math.min(1,G.spin+dt*2.2):Math.max(0,G.spin-dt*1.5);}else G.spin=0;
+ var rate=wRate(G.cur)*(wb(G.cur)==='m134'?.3+.7*G.spin:1);
  G.fireCd-=dt;if(!isF&&G.fireCd<0)G.fireCd=0;
  var guard=0;
  while(isF&&G.fireCd<=0&&guard<5){shoot();G.fireCd+=1/rate;guard++;}
@@ -834,7 +908,7 @@ function updFlameTurrets(dt){
    t.cd-=dt;var g=0;
    while(t.cd<=0&&g<4){t.cd+=1/(40*(1+.1*G.ftR));g++;t.on=.1;
     var aa=t.ang+rnd(-.22,.22),spd=540*rnd(.75,1.15),mx=tx+Math.cos(t.ang)*40,my=ty+Math.sin(t.ang)*40;
-    bullets.push({kind:'flame',tur:1,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:(5+1.2*G.lvEff)*(1+.25*G.ftD),life:.62*(1+.06*G.ftR)*rnd(.85,1.1),pierce:99,hit:new Set(),fall:1,kb:20,br:18,r:7,col:'#ff8a2a',bd:(30+6*G.dl[4])*(1+.1*G.ftD)});}
+    bullets.push({kind:'flame',tur:1,x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*spd,vy:Math.sin(aa)*spd,dmg:(5+1.2*G.lvEff)*(1+.25*G.ftD)*(1+pv('tureng')),life:.62*(1+.06*G.ftR)*rnd(.85,1.1),pierce:99,hit:new Set(),fall:1,kb:20,br:18,r:7,col:'#ff8a2a',bd:(30+6*G.dl[4])*(1+.1*G.ftD)});}
    sfx('flame');
   }
  }
@@ -847,7 +921,7 @@ function updTurrets(dt){
   if(best&&bd<1100*1100){
    t.ang=Math.atan2(best.y-ty,best.x-tx);t.cd-=dt;var g=0;
    while(t.cd<=0&&g<3){t.cd+=1/(7*(1+.12*G.turR));g++;var aa=t.ang+rnd(-.03,.03),mx=tx+Math.cos(t.ang)*34,my=ty+Math.sin(t.ang)*34;t.fl=.05;
-    bullets.push({kind:'turret',x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*1500,vy:Math.sin(aa)*1500,dmg:(24+4*G.lvEff)*(1+.25*G.turD),life:1.2,pierce:0,hit:null,fall:1,kb:120,br:3,col:'#ffcf70'});
+    bullets.push({kind:'turret',x:mx,y:my,px:mx,py:my,vx:Math.cos(aa)*1500,vy:Math.sin(aa)*1500,dmg:(24+4*G.lvEff)*(1+.25*G.turD)*(1+pv('tureng')),life:1.2,pierce:0,hit:null,fall:1,kb:120,br:3,col:'#ffcf70'});
     brass(tx,ty,t.ang,'#e8c04a');sfx('turret');}
   }
  }
@@ -880,7 +954,7 @@ function updEnemies(dt){
   if(e.y<wy-1){var slow=1-clamp(Math.abs(e.ky)/500,0,.9);e.y+=e.sp*dt*slow*spm;e.x+=Math.sin(e.t*e.wf+e.ph)*e.wa*dt;e.att=false;}
   if(e.y>=wy-1){e.y=wy;e.att=true;}
   e.x=clamp(e.x,e.r,W-e.r);
-  if(e.att){attackers++;G.wallHp-=e.dmg*dt;
+  if(e.att){attackers++;G.wallHp-=e.dmg*dt*(1-pv('sandbags'));
    if(Math.random()<dt*2.2)dot(e.x,wallY+rnd(0,8),rnd(-40,40),rnd(-60,-10),rnd(.3,.6),rnd(2,4),'#9a968c',0,2);}
  }
  if(attackers>0){G.wallFlash=.25;if(Math.random()<dt*3)sfx('thud');}
@@ -899,7 +973,8 @@ function updFx(dt){
  for(i=banners.length-1;i>=0;i--){banners[i].life-=dt;if(banners[i].life<=0)banners.splice(i,1);}
  G.shake*=Math.exp(-8*dt);if(G.shake<.2)G.shake=0;
 }
-function update(dt){
+function metaTick(dt){if(!P)return;if(G.mode==='play'){if(pk('regen'))G.wallHp=Math.min(G.wallMax,G.wallHp+pv('regen')*dt);if(pk('laststand')&&!G.lsUsed&&G.wallHp>0&&G.wallHp<G.wallMax*.2){G.lsUsed=true;G.wallHp=Math.min(G.wallMax,G.wallHp+G.wallMax*pv('laststand'));addBanner('LAST STAND!','+'+Math.round(pv('laststand')*100)+'% WALL','#7be28f',1.6);}}}
+function update(dt){metaTick(dt);
  G.frame++;
  if(G.mode==='dying'){G.dieT-=dt;updFx(dt);if(G.dieT<=0)restartLevel();return;}
  if(G.mode!=='play'&&G.mode!=='inter'){updFx(dt);return;}
@@ -920,15 +995,15 @@ function update(dt){
 }
 
 
-function trDmg(t){return TROOPS[t].dmg*Math.pow(1.2,G.trD[t]);}
-function trRate(t){return TROOPS[t].rate*(1+.1*G.trR[t]);}
-function trCost(t){var c=TROOPS[t].costs;return G.tr[t]<c.length?c[G.tr[t]]:0;}
-function trUpCost(t,l){return round5(TROOPS[t].up*Math.pow(1.38,l));}
+function trDmg(t){return TROOPS[t].dmg*Math.pow(1.2,G.trD[t])*(1+pv('drill'));}
+function trRate(t){return TROOPS[t].rate*(1+.1*G.trR[t])*(1+pv('reload'));}
+function trCost(t){var c=TROOPS[t].costs;return G.tr[t]<c.length?round5(c[G.tr[t]]*(1-pv('deploy'))):0;}
+function trUpCost(t,l){return round5(TROOPS[t].up*Math.pow(1.38,l)*(1-pv('veteran')));}
 function rallyCost(){return round5(240*Math.pow(1.38,G.ry));}
-function rallyCd(){return 45*Math.pow(.93,G.ry);}
-function rallySize(){return 4+Math.floor(G.ry/2);}
-function rallyDur(){return 15+G.ry;}
-function rallyDmg(){return 12*(1+.15*G.ry);}
+function rallyCd(){return 45*Math.pow(.93,G.ry)*(1-pv('radio'));}
+function rallySize(){return 4+Math.floor(G.ry/2)+pk('reinf');}
+function rallyDur(){return 15+G.ry+pv('tour');}
+function rallyDmg(){return 12*(1+.15*G.ry)*(1+pv('elite'));}
 function resetTroopRuntime(){G.tobj=[[],[],[],[]];G.rallyU=[];G.rallyT=0;G.rallyCd=0;}
 function troopX(t,j){return 30+(W-60)*TR_FRAC[t][j];}
 function rallyX(k,n){return 30+(W-60)*(k+.5)/n;}
@@ -1064,18 +1139,28 @@ function drawGunner(c){
  c.translate(x,y);c.rotate(G.ang);
  if(G.dual){drawBarrel(c,w,-DUAL_OFF);drawBarrel(c,w,DUAL_OFF);}else drawBarrel(c,w,0);
  c.restore();
- c.fillStyle='#3b4d33';circ(c,x,y+1,13);c.fillStyle='#55684a';circ(c,x,y,9);c.fillStyle='#2a3a24';circ(c,x,y-1,5);
+ var sk=SKINS[0];if(P)SKINS.forEach(function(q){if(q.id===P.skin)sk=q;});
+ c.fillStyle=sk.b;circ(c,x,y+1,13);c.fillStyle=sk.h;circ(c,x,y,9);c.fillStyle='rgba(0,0,0,.35)';circ(c,x,y-1,5);
+ if(P&&P.prestige){c.fillStyle=PRESTIGE_COL[P.prestige];c.font='bold 9px sans-serif';c.textAlign='center';c.fillText('★',x,y+3);}
 }
 function drawBarrel(c,w,off){
  c.save();c.translate(0,off);
- var rc=G.recoil*6,L=w.len;
- c.fillStyle='#1e1e1e';
+ var rc=G.recoil*6,L=w.len,b=w.base||w.id,lk=w.look||{},cm=CAMOS[(P&&P.camo[w.id])||0],body=cm.lv>0?cm.c:(lk.body||'#1e1e1e'),acc=lk.acc||'#444';
+ c.fillStyle=body;
  if(w.id==='m4'){c.fillRect(-8,-3,L-rc,6);c.fillStyle='#444';c.fillRect(6,-4,12,8);c.fillStyle='#111';c.fillRect(L-8-rc,-2,8,4);}
- else if(w.id==='m870'){c.fillRect(-10,-3,L-rc,6);c.fillStyle='#6b4a2a';c.fillRect(-14,-4,18,8);c.fillRect(8,-5,14,10);}
- else if(w.id==='m134'){c.fillStyle='#333';c.fillRect(-10,-6,L-rc,12);c.fillStyle='#777';for(var k=-4;k<=4;k+=4)c.fillRect(8+((G.time*60)%6),k-1,L-10,2);c.fillStyle='#111';c.fillRect(-14,-8,12,16);}
- else if(w.id==='barrett'){c.fillRect(-12,-3,L-rc,6);c.fillStyle='#333';c.fillRect(8,-8,20,5);c.fillStyle='#111';c.fillRect(L-12-rc,-5,12,10);c.fillRect(L-20-rc,-7,3,14);}
- else if(w.id==='flame'){c.fillRect(-8,-4,L-rc,8);c.fillStyle='#b8352a';c.fillRect(-26,-8,18,16);c.fillStyle='#7a2018';c.fillRect(-20,-8,3,16);c.fillStyle='#ffb347';circ(c,L-rc,0,3.5);}
- else{c.fillStyle='#3a4a2a';c.fillRect(-14,-5,L-rc,10);c.fillStyle='#666';c.beginPath();c.moveTo(L-rc,-9);c.lineTo(L+16-rc,0);c.lineTo(L-rc,9);c.fill();if(G.fireCd<=0.0||G.recoil<.5){c.fillStyle='#ff6a3a';c.beginPath();c.moveTo(L-rc+8,-5);c.lineTo(L+22-rc,0);c.lineTo(L-rc+8,5);c.fill();}}
+ else if(w.id==='ak47'){c.fillRect(-10,-3,L-rc,6);c.fillStyle=acc;c.fillRect(-16,-4,14,8);c.fillRect(14,-4,10,8);c.fillStyle='#222';c.beginPath();c.moveTo(4,3);c.lineTo(10,12);c.lineTo(14,3);c.fill();}
+ else if(w.id==='vector'){c.fillRect(-6,-4,L-rc,8);c.fillStyle=acc;c.fillRect(2,-7,12,14);c.fillStyle='#111';c.fillRect(L-6-rc,-2,6,4);}
+ else if(w.id==='scarh'){c.fillRect(-12,-3,L-rc,6);c.fillStyle=acc;c.fillRect(4,-5,18,10);c.fillStyle='#111';c.fillRect(L-10-rc,-3,10,6);}
+ else if(w.id==='pkm'){c.fillRect(-12,-3,L-rc,6);c.fillStyle=acc;c.fillRect(-18,-4,14,8);c.fillStyle='#555';c.fillRect(6,-8,12,16);c.fillStyle='#888';c.fillRect(L-20-rc,3,2,9);}
+ else if(b==='m870'){c.fillRect(-10,-3,L-rc,6);c.fillStyle=w.id==='aa12'?acc:'#6b4a2a';c.fillRect(-14,-4,18,8);c.fillRect(8,-5,14,10);if(w.id==='aa12'){c.fillStyle='#111';c.fillRect(10,4,8,8);}}
+ else if(b==='m134'){c.fillStyle=cm.lv>0?body:'#333';c.fillRect(-10,-6,L-rc,12);c.fillStyle=w.id==='gau19'?'#999':'#777';for(var k=-4;k<=4;k+=4)c.fillRect(8+((G.time*60)%6),k-1,L-10,2);c.fillStyle='#111';c.fillRect(-14,-8,12,16);}
+ else if(b==='barrett'){c.fillRect(-12,-3,L-rc,6);c.fillStyle='#333';c.fillRect(8,-8,20,5);c.fillStyle='#111';c.fillRect(L-12-rc,-5,12,10);c.fillRect(L-20-rc,-7,3,14);}
+ else if(b==='flame'){c.fillRect(-8,-4,L-rc,8);c.fillStyle='#b8352a';c.fillRect(-26,-8,18,16);c.fillStyle='#7a2018';c.fillRect(-20,-8,3,16);c.fillStyle='#ffb347';circ(c,L-rc,0,3.5);}
+ else if(b==='gl'){c.fillStyle=cm.lv>0?body:(lk.body||'#4a5a3a');c.fillRect(-10,-5,L-rc,10);c.fillStyle=acc;if(w.id==='m32'){circ(c,10,0,10);c.fillStyle='#777';for(var q=0;q<6;q++)circ(c,10+Math.cos(q*1.05)*6,Math.sin(q*1.05)*6,2);}else{c.fillRect(-16,-9,22,18);c.fillStyle='#222';c.fillRect(L-8-rc,-6,8,12);}}
+ else if(w.id==='m202'){c.fillStyle=cm.lv>0?body:(lk.body||'#5a5a3a');c.fillRect(-14,-10,L-rc,20);c.fillStyle='#222';for(var q2=0;q2<4;q2++)circ(c,L-rc-2,-7.5+q2*5,2.2);}
+ else if(w.id==='javelin'){c.fillStyle=cm.lv>0?body:(lk.body||'#5a6a4a');c.fillRect(-18,-6,L+4-rc,12);c.fillStyle='#ddd';c.fillRect(-4,-11,16,7);c.fillStyle='#222';c.fillRect(L-14-rc,-7,4,14);}
+ else{c.fillStyle=cm.lv>0?body:'#3a4a2a';c.fillRect(-14,-5,L-rc,10);c.fillStyle='#666';c.beginPath();c.moveTo(L-rc,-9);c.lineTo(L+16-rc,0);c.lineTo(L-rc,9);c.fill();if(G.fireCd<=0.0||G.recoil<.5){c.fillStyle='#ff6a3a';c.beginPath();c.moveTo(L-rc+8,-5);c.lineTo(L+22-rc,0);c.lineTo(L-rc+8,5);c.fill();}}
+ if(cm.s){c.fillStyle=cm.s;c.globalAlpha=cm.lv>=20?.55:.6;for(var s2=4;s2<L-10;s2+=11)c.fillRect(s2-rc*.5,-2,4,3);c.globalAlpha=1;}
  c.restore();
 }
 function drawTurrets(c){
@@ -1135,7 +1220,7 @@ function drawFlash(c){
  drawTroopFlash(c);
  if(G.flash<=0||(G.mode!=='play'&&G.mode!=='inter'))return;
  var w=WEAPONS[G.cur],a=G.ang,offs=G.dual?[-DUAL_OFF,DUAL_OFF]:[0],k=G.flash/.06,s=w.fs;
- if(w.id==='flame'){s=2.2;k*=.8;}
+ if((w.base||w.id)==='flame'){s=2.2;k*=.8;}
  for(var q=0;q<offs.length;q++)flashAt(c,G.gx+Math.cos(a)*w.len-Math.sin(a)*offs[q],G.gy+Math.sin(a)*w.len+Math.cos(a)*offs[q],a,k,s);
 }
 function drawText(c,t,x,y,size,col,alpha,align){
@@ -1185,7 +1270,7 @@ function render(){
 var lastHud={},barSig='';
 function uiDirty(){updateHUD();}
 function setT(id,v){if(lastHud[id]!==v){lastHud[id]=v;$(id).textContent=v;}}
-function updateHUD(){
+function updateHUD(){updChip();
  var nW=G.endless?0:LEVELS[G.level-1].waves;
  var lv=G.endless?('ENDLESS · WAVE '+(G.wave+1)):('LEVEL '+G.level+' · WAVE '+Math.min(G.wave+1,nW)+'/'+nW);
  setT('hLevel',lv);
@@ -1230,17 +1315,228 @@ function updRallyBtn(){
  else{b.className='ready';b.style.background='#2c6e3a';b.innerHTML='RALLY<small>'+rallySize()+' troops · '+rallyDur()+'s</small>';}
 }
 function renderBar(){
- var sig=G.cur+'|'+G.owned.join('')+'|'+G.dl.join('')+G.rl.join('')+'|'+WEAPONS.map(function(w,i){return G.cash>=w.price?1:0;}).join('')+'|'+(G.cash>=Math.ceil(repairCost())?1:0)+Math.ceil(G.wallHp/20);
+ var sig=P.loadout.join(',')+G.cur+'|'+G.owned.join('')+'|'+G.dl.join('')+G.rl.join('')+'|'+WEAPONS.map(function(w,i){return G.cash>=wPrice(i)?1:0;}).join('')+'|'+(G.cash>=Math.ceil(repairCost())?1:0)+Math.ceil(G.wallHp/20);
  if(sig===barSig)return;barSig=sig;
  var h='';
- WEAPONS.forEach(function(w,i){
-  var o=G.owned[i],cls=(i===G.cur?'act ':'')+(o?'':'lock ')+((!o&&G.cash>=w.price)?'aff':'');
-  h+='<button data-w="'+i+'" class="'+cls+'"><span class="k">'+(i+1)+'</span><b>'+w.name+'</b><i>'+(o?'LV '+(G.dl[i]+G.rl[i]+1):'$'+w.price)+'</i></button>';
+ loIdx().forEach(function(i,s){var w=WEAPONS[i];
+  var o=G.owned[i],cls=(i===G.cur?'act ':'')+(o?'':'lock ')+((!o&&G.cash>=wPrice(i))?'aff':'');
+  h+='<button data-w="'+i+'" class="'+cls+'"><span class="k">'+(s+1)+'</span><b>'+w.name+'</b><i>'+(o?'LV '+(G.dl[i]+G.rl[i]+1):'$'+wPrice(i))+'</i></button>';
  });
  var rc=repairCost();
  h+='<button data-w="repair" class="rep"><span class="k">R</span><b>REPAIR</b><i>'+(rc>0?'$'+rc:'FULL')+'</i></button>';
  $('bar').innerHTML=h;
 }
+
+/* ================= PROFILE (persistent meta progress) =================
+   Stored apart from the campaign save under its own key, so New Game never touches it.
+   Phase 2/3 sections (bots, missions, ach, crates, maps) are reserved and round-trip untouched. */
+var PROF_KEY='wallDefenseProfile_v1',RANK_MAX=100,PRESTIGE_MAX=10,MAST_MAX=20,PERK_MAX_ROW=4;
+var RANK_NAMES=['Private','Private First Class','Specialist','Corporal','Sergeant','Staff Sergeant','Sergeant First Class','Master Sergeant','First Sergeant','Sergeant Major','Warrant Officer','Chief Warrant Officer','Second Lieutenant','First Lieutenant','Captain','Major','Lieutenant Colonel','Colonel','Brigadier General','General'];
+var RANK_ABBR=['PVT','PFC','SPC','CPL','SGT','SSG','SFC','MSG','1SG','SGM','WO','CWO','2LT','1LT','CPT','MAJ','LTC','COL','BG','GEN'];
+var ROMAN=['I','II','III','IV','V'];
+var XPC={a:600,b:72,e:1.72};
+var XP_KILL={runner:1,sprinter:1,swarmer:.4,heavy:4,shield:4,charger:5,brute:60,jugg:250};
+var CAMOS=[{n:'Factory',lv:0,c:'#1e1e1e',s:null},{n:'Woodland',lv:4,c:'#3d4a2a',s:'#6b5a32'},{n:'Desert',lv:8,c:'#a8915e',s:'#7a6440'},{n:'Urban Digital',lv:12,c:'#5a5f66',s:'#8d939e'},{n:'Tiger Stripe',lv:16,c:'#c07a2a',s:'#1e1e1e'},{n:'Gold',lv:20,c:'#d4af37',s:'#fff3a0'}];
+var SKINS=[{id:'std',n:'Standard',gold:0,h:'#55684a',b:'#3b4d33'},{id:'desert',n:'Desert Ops',gold:150,h:'#b8a070',b:'#7a6a44'},{id:'arctic',n:'Arctic',gold:300,h:'#e8eef2',b:'#9aa8b2'},{id:'urban',n:'Urban',gold:500,h:'#6b7078',b:'#3a3d42'},{id:'night',n:'Night Ops',gold:800,h:'#2a2f3a',b:'#14171c'},{id:'royal',n:'Royal Guard',gold:1400,h:'#b8352a',b:'#5a1a14'}];
+var PRESTIGE_COL=['#9aa6b5','#cd7f32','#c0c0c0','#ffd54a','#4ad6ff','#7be28f','#ff7ab0','#b06bff','#ff5a4a','#ffffff','#ffcf40'];
+for(var _p=1;_p<=PRESTIGE_MAX;_p++)SKINS.push({id:'p'+_p,n:'Prestige '+_p,gold:-1,pr:_p,h:PRESTIGE_COL[_p],b:'#222'});
+/* perks: cost = next level in perk points (capstones x2); levels 6+ also cost Gold. row = unlock tier (career rank 1/10/25/40) */
+var PERKS=[
+ {id:'steady',br:'F',row:1,n:'Steady Hands',d:'+4% gun damage',max:10,v:.04},
+ {id:'fasthands',br:'F',row:1,n:'Fast Hands',d:'+3% gun fire rate',max:10,v:.03},
+ {id:'armorer',br:'F',row:2,n:'Field Armorer',d:'-4% gun upgrade cost',max:5,v:.04},
+ {id:'gunrunner',br:'F',row:2,n:'Gun Runner',d:'-5% gun cash price',max:5,v:.05},
+ {id:'piercer',br:'F',row:2,n:'Armor Piercer',d:'Your shots ignore 1 armor',max:5,v:1},
+ {id:'blast',br:'F',row:3,n:'Blast Expert',d:'+5% explosive radius & damage',max:5,v:.05},
+ {id:'bounty',br:'F',row:3,n:'Bounty Hunter',d:'+4% cash per kill',max:10,v:.04},
+ {id:'deadeye',br:'F',row:4,n:'Deadeye',d:'+3% chance of a double-damage crit',max:5,v:.03},
+ {id:'drill',br:'C',row:1,n:'Drill Sergeant',d:'+4% troop damage',max:10,v:.04},
+ {id:'reload',br:'C',row:1,n:'Quick Reload',d:'+3% troop fire rate',max:10,v:.03},
+ {id:'deploy',br:'C',row:2,n:'Rapid Deployment',d:'-4% troop hire cost',max:5,v:.04},
+ {id:'veteran',br:'C',row:2,n:'Veteran Recruits',d:'-5% troop upgrade cost',max:5,v:.05},
+ {id:'radio',br:'C',row:2,n:'Radio Operator',d:'-5% Rally cooldown',max:5,v:.05},
+ {id:'tour',br:'C',row:3,n:'Extended Tour',d:'+2s Rally duration',max:5,v:2},
+ {id:'reinf',br:'C',row:3,n:'Reinforcements',d:'+1 Rally rifleman',max:3,v:1},
+ {id:'elite',br:'C',row:4,n:'Elite Squad',d:'+10% Rally damage',max:5,v:.1},
+ {id:'concrete',br:'W',row:1,n:'Reinforced Concrete',d:'+5% wall max HP',max:10,v:.05},
+ {id:'tureng',br:'W',row:1,n:'Turret Engineer',d:'+5% turret damage',max:10,v:.05},
+ {id:'mason',br:'W',row:2,n:'Mason',d:'-5% repair cost',max:5,v:.05},
+ {id:'sandbags',br:'W',row:2,n:'Sandbags',d:'-4% damage to the wall',max:5,v:.04},
+ {id:'warchest',br:'W',row:2,n:'War Chest',d:'+$200 cash when a new game starts',max:5,v:200},
+ {id:'regen',br:'W',row:3,n:'Self-Repair',d:'Wall regains 0.6 HP/s in battle',max:5,v:.6},
+ {id:'salvage',br:'W',row:3,n:'Salvage',d:'+10% wave-clear cash',max:5,v:.1},
+ {id:'laststand',br:'W',row:4,n:'Last Stand',d:'Once per attempt, at 20% wall: heal 10%',max:5,v:.1}
+];
+var PERK_ROW_RANK=[0,1,10,25,40],BRANCHES={F:'FIREPOWER',C:'COMMAND',W:'FORTIFICATION'};
+var P=null,profDirty=false,popQ=[],popT=0,hitSrc=-1;
+function defProfile(){return {v:1,xp:0,rank:1,prestige:0,gold:0,pp:0,perks:{},mast:{},unl:{},loadout:['m4','m870','m134','rpg'],camo:{},skin:'std',skins:{std:true},fc:{},
+ stats:{kills:0,bosses:0,waves:0,levels:0,xp:0,gold:0},bots:{},missions:{},ach:{},crates:{},maps:{}};}
+function perkDef(id){for(var i=0;i<PERKS.length;i++)if(PERKS[i].id===id)return PERKS[i];return null;}
+function pk(id){return P&&P.perks[id]?P.perks[id]:0;}
+function pv(id){var d=perkDef(id);return pk(id)*(d?d.v:0);}
+function careerRank(){return P?P.prestige*100+P.rank:1;}
+function xpNeed(r){return Math.round(XPC.a+XPC.b*Math.pow(r,XPC.e));}
+function xpTotalTo(r){var t=0;for(var k=1;k<r;k++)t+=xpNeed(k);return t;}
+function xpMul(){return 1+.1*(P?P.prestige:0);}
+function rankName(r){var g=Math.floor((r-1)/5);return RANK_NAMES[g]+' '+ROMAN[(r-1)%5];}
+function rankAbbr(r){return RANK_ABBR[Math.floor((r-1)/5)]+' '+ROMAN[(r-1)%5];}
+function prestigeBonus(){return .02*(P?P.prestige:0);}
+function mastLevel(id){var k=P&&P.mast[id]||0,l=0;while(l<MAST_MAX&&k>=mastNeed(l+1))l++;return l;}
+function mastNeed(l){return l<=0?0:Math.round(40*Math.pow(l,1.8));}
+function gunUnlocked(i){var w=WEAPONS[i];if(!P)return w.rank<=1&&!w.gold;if(w.rank>1&&P.prestige===0&&P.rank<w.rank)return false;if(w.gold>0&&!P.unl[w.id])return false;return true;}
+function gunNeedsGold(i){var w=WEAPONS[i];return w.gold>0&&!P.unl[w.id];}
+function gunRankOk(i){var w=WEAPONS[i];return w.rank<=1||P.prestige>0||P.rank>=w.rank;}
+function validateProfile(o){
+ var p=defProfile();if(!o||typeof o!=='object'||Array.isArray(o))return p;
+ p.prestige=Math.round(num(o.prestige,0,0,PRESTIGE_MAX));p.rank=Math.round(num(o.rank,1,1,RANK_MAX));
+ p.xp=num(o.xp,0,0,p.rank>=RANK_MAX?0:xpNeed(p.rank)-1);
+ p.gold=Math.floor(num(o.gold,0,0,1e9));p.pp=Math.round(num(o.pp,0,0,1e6));
+ if(o.perks&&typeof o.perks==='object')PERKS.forEach(function(d){var v=o.perks[d.id];if(typeof v==='number'&&v>0)p.perks[d.id]=Math.round(num(v,0,0,d.max));});
+ if(o.mast&&typeof o.mast==='object')WEAPONS.forEach(function(w){var v=o.mast[w.id];if(typeof v==='number'&&v>0)p.mast[w.id]=Math.floor(num(v,0,0,1e9));});
+ if(o.unl&&typeof o.unl==='object')WEAPONS.forEach(function(w){if(o.unl[w.id]===true&&w.gold>0)p.unl[w.id]=true;});
+ if(o.camo&&typeof o.camo==='object')WEAPONS.forEach(function(w){var v=o.camo[w.id];if(typeof v==='number'&&v>=0&&v<CAMOS.length&&Math.floor(v)===v)p.camo[w.id]=v;});
+ if(o.skins&&typeof o.skins==='object')SKINS.forEach(function(s){if(o.skins[s.id]===true)p.skins[s.id]=true;});
+ p.skins.std=true;for(var q=1;q<=p.prestige;q++)p.skins['p'+q]=true;
+ p.skin=(typeof o.skin==='string'&&p.skins[o.skin])?o.skin:'std';
+ if(o.fc&&typeof o.fc==='object')for(var L=1;L<=20;L++)if(o.fc[L]===true)p.fc[L]=true;
+ if(o.stats&&typeof o.stats==='object')for(var k in p.stats)p.stats[k]=Math.floor(num(o.stats[k],0,0,1e15));
+ ['bots','missions','ach','crates','maps'].forEach(function(k){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])){try{p[k]=JSON.parse(JSON.stringify(o[k]));}catch(e){}}});
+ // loadout: 4 different known guns (unknown/locked entries are replaced by defaults)
+ var lo=[],src=Array.isArray(o.loadout)?o.loadout:[];P0=p;
+ src.forEach(function(id){var i=wIdx(id);if(i>=0&&lo.indexOf(id)<0&&lo.length<4&&profGunOk(p,i))lo.push(id);});
+ ['m4','m870','m134','rpg','flame','barrett'].forEach(function(id){if(lo.length<4&&lo.indexOf(id)<0)lo.push(id);});
+ p.loadout=lo;
+ // camo can't exceed mastery
+ WEAPONS.forEach(function(w){if(p.camo[w.id]!==undefined){var l=0,k=p.mast[w.id]||0;while(l<MAST_MAX&&k>=mastNeed(l+1))l++;if(CAMOS[p.camo[w.id]].lv>l)delete p.camo[w.id];}});
+ return p;
+}
+var P0=null;
+function profGunOk(p,i){var w=WEAPONS[i];if(w.rank>1&&p.prestige===0&&p.rank<w.rank)return false;if(w.gold>0&&!p.unl[w.id])return false;return true;}
+function saveProfile(){profDirty=false;try{var st=storage();if(st)st.setItem(PROF_KEY,JSON.stringify(P));}catch(e){}}
+function loadProfile(){
+ var st=storage(),raw=null,o=null;
+ try{raw=st?st.getItem(PROF_KEY):null;}catch(e){raw=null;}
+ if(raw){try{o=JSON.parse(raw);}catch(e){o=null;}}
+ P=validateProfile(o);
+ if(!raw){ // first launch of this version: carry over an existing campaign save's guns into the loadout, and a veteran bonus
+  var sv=null;try{sv=readSave();}catch(e){sv=null;}
+  if(sv){var own=[];for(var i=0;i<NW;i++)if(sv.owned[i]&&i!==0)own.push(i);own.sort(function(a,b){return WEAPONS[b].price-WEAPONS[a].price;});
+   var lo=['m4'];own.forEach(function(i){if(lo.length<4)lo.push(WEAPONS[i].id);});['m870','m134','rpg','flame'].forEach(function(id){if(lo.length<4&&lo.indexOf(id)<0)lo.push(id);});
+   P.loadout=lo;P.gold=100*sv.best;P.migrated=true;}
+  saveProfile();
+ }
+}
+function addGold(n){if(n<=0)return;n=Math.round(n);P.gold+=n;P.stats.gold+=n;profDirty=true;}
+function addXP(n){
+ if(!P||n<=0)return;n*=xpMul();P.stats.xp+=n;
+ if(P.rank>=RANK_MAX){P.xp=0;return;}
+ P.xp+=n;profDirty=true;
+ while(P.rank<RANK_MAX&&P.xp>=xpNeed(P.rank)){P.xp-=xpNeed(P.rank);P.rank++;rankUp(P.rank);}
+ if(P.rank>=RANK_MAX)P.xp=0;
+}
+function rankGold(r){return 10+Math.floor(r/2)+(r%5===1?40:0);}
+function rankUp(r){
+ var g=rankGold(r),pp=1+(r%5===1?1:0),lines=['+'+g+' Gold','+'+pp+' Perk Point'+(pp>1?'s':'')];
+ P.gold+=g;P.stats.gold+=g;P.pp+=pp;
+ WEAPONS.forEach(function(w,i){if(w.rank===r&&P.prestige===0)lines.push((w.gold?'Unlockable: ':'Unlocked: ')+w.name);});
+ if(r===RANK_MAX)lines.push(P.prestige<PRESTIGE_MAX?'PRESTIGE available in Perks':'MAX RANK!');
+ queuePop('RANK UP!',rankName(r),lines,r);sfx('rankup');saveProfile();
+}
+function queuePop(title,sub,lines,rank){popQ.push({t:title,s:sub,l:lines||[],r:rank||0});if(popQ.length>4)popQ.shift();if(popT<=0)nextPop();}
+function nextPop(){var el=$('rankpop');if(!el)return;var p=popQ.shift();if(!p){el.className='';popT=0;return;}
+ el.innerHTML=(p.r?badgeHtml(p.r,P.prestige,'big'):'<div class="rpicon">🎖</div>')+'<div class="rptxt"><b>'+p.t+'</b><span>'+p.s+'</span><small>'+p.l.join(' · ')+'</small></div>';
+ el.className='show';popT=2.8;}
+function updPop(dt){if(popT>0){popT-=dt;if(popT<=0)nextPop();}}
+function badgeHtml(r,pr,cls){var g=Math.floor((r-1)/5),t=(r-1)%5,col=g>=18?'#ffd54a':g>=12?'#9fd0ff':g>=10?'#c0c0c0':'#7be28f';
+ var ch='';for(var k=0;k<=t;k++)ch+='<i></i>';
+ return '<div class="badge '+(cls||'')+'" style="--bc:'+col+';--pc:'+PRESTIGE_COL[pr||0]+'"><em>'+r+'</em><span class="chev">'+ch+'</span>'+(pr?'<u>★'+pr+'</u>':'')+'</div>';}
+function profHeader(){
+ var need=P.rank>=RANK_MAX?1:xpNeed(P.rank),pct=P.rank>=RANK_MAX?100:Math.floor(P.xp/need*100);
+ return '<div class="prof">'+badgeHtml(P.rank,P.prestige)+'<div class="pinfo"><b>'+rankName(P.rank)+(P.prestige?' <span class="pstar" style="color:'+PRESTIGE_COL[P.prestige]+'">★'+P.prestige+'</span>':'')+'</b>'+
+  '<div class="xpbar"><i style="width:'+pct+'%"></i><span>'+(P.rank>=RANK_MAX?'MAX RANK':Math.floor(P.xp)+' / '+need+' XP')+'</span></div></div>'+
+  '<div class="curr"><span class="gold">🪙 '+P.gold+'</span><span class="pp">⬆ '+P.pp+' PP</span></div></div>';
+}
+/* perk purchase */
+function perkCost(d,l){var pts=(l+1)*(d.row===4?2:1),gold=l>=5?(l-4)*120*(d.row===4?1.5:1):0;return {pts:pts,gold:Math.round(gold)};}
+function perkRowOk(d){return careerRank()>=PERK_ROW_RANK[d.row];}
+function buyPerk(id){var d=perkDef(id);if(!d)return false;var l=pk(id);if(l>=d.max||!perkRowOk(d))return false;var c=perkCost(d,l);
+ if(P.pp<c.pts||P.gold<c.gold){sfx('deny');return false;}
+ P.pp-=c.pts;P.gold-=c.gold;P.perks[id]=l+1;sfx('level');applyPerksLive();saveProfile();return true;}
+function applyPerksLive(){var ratio=G.wallMax>0?G.wallHp/G.wallMax:1;G.wallMax=wallMaxFor(G.wallUp);G.wallHp=Math.max(1,Math.min(G.wallMax,ratio*G.wallMax));}
+function wallMaxFor(up){return Math.round((600+120*up)*(1+pv('concrete')));}
+function doPrestige(){if(P.rank<RANK_MAX||P.prestige>=PRESTIGE_MAX)return false;
+ P.prestige++;P.rank=1;P.xp=0;P.pp+=5;P.gold+=300;P.stats.gold+=300;P.skins['p'+P.prestige]=true;P.skin='p'+P.prestige;
+ queuePop('PRESTIGE '+P.prestige+'!','Rank reset · permanent bonus',['★ star','+2% damage & cash','+10% XP','+300 Gold','+5 PP','Prestige skin'],0);sfx('rankup');saveProfile();return true;}
+function buyGunGold(i){var w=WEAPONS[i];if(!w.gold||P.unl[w.id]||!gunRankOk(i)||P.gold<w.gold){sfx('deny');return false;}P.gold-=w.gold;P.unl[w.id]=true;sfx('level');queuePop('NEW GUN',w.full,['Unlocked for good · equip it in the Arsenal'],0);saveProfile();return true;}
+function setLoadout(slot,i){if(slot<0||slot>3||!gunUnlocked(i))return false;var id=WEAPONS[i].id,cur=P.loadout.indexOf(id);if(cur>=0)P.loadout[cur]=P.loadout[slot];P.loadout[slot]=id;saveProfile();barSig='';return true;}
+function mastKill(i){var w=WEAPONS[i];if(!w)return;var before=mastLevel(w.id);P.mast[w.id]=(P.mast[w.id]||0)+1;var after=mastLevel(w.id);
+ if(after>before){var cm=null;CAMOS.forEach(function(c){if(c.lv===after)cm=c;});queuePop('MASTERY '+after,w.name,['+0.5% damage'+(cm?' · '+cm.n+' camo unlocked':'')],0);profDirty=true;}}
+function metaDmg(i){return (1+pv('steady')+prestigeBonus())*(1+.005*mastLevel(WEAPONS[i].id));}
+function metaRate(i){return 1+pv('fasthands');}
+function wPrice(i){return WEAPONS[i].price?round5(WEAPONS[i].price*(1-pv('gunrunner'))):0;}
+
+/* ================= META SCREENS ================= */
+function loIdx(){return P.loadout.map(wIdx);}
+var metaTab='F',arsSlot=0,metaBack='menu';
+function fmtN(v){return v<10?v.toFixed(1):Math.round(v);}
+function gunStats(i){var w=WEAPONS[i],d=w.dmg*metaDmg(i)*(((w.base||w.id)==='rpg'||(w.base||w.id)==='gl')?1+pv('blast'):1);
+ return 'DMG '+fmtN(d)+((w.pellets||1)>1?'×'+w.pellets:'')+(w.salvo?'×'+w.salvo:'')+' · '+fmtN(w.rate*metaRate(i))+'/s'+(w.radius?' · BLAST '+w.radius:'')+(w.pierce&&w.pierce<99?' · PIERCE '+w.pierce:'')+(w.pierce>=99?' · PIERCE ∞':'');}
+function showMainMenu(){
+ G.mode='menu';var sv=readSave(),h=profHeader()+'<h1 class="logo">WALL DEFENSE</h1>';
+ if(sv)h+='<button class="big play" data-a="continue">▶ CONTINUE ('+saveLabel(sv)+')</button>';
+ else h+='<button class="big play" data-a="start">▶ START MISSION</button>';
+ h+='<div class="mgrid"><button class="tile" data-a="arsenal"><span>🔫</span>ARSENAL</button><button class="tile" data-a="troopsinfo"><span>🪖</span>TROOPS</button>'+
+  '<button class="tile'+(P.pp>0?' glow':'')+'" data-a="perks"><span>⭐</span>PERKS'+(P.pp>0?' <em>'+P.pp+'</em>':'')+'</button><button class="tile" data-a="settings"><span>⚙</span>SETTINGS</button></div>';
+ if(sv)h+='<div class="mrow"><button class="big2" data-a="levels">CHOOSE LEVEL</button><button class="big2" data-a="newconfirm">NEW GAME</button></div>';
+ h+='<div class="mrow"><button class="big2" data-a="import">IMPORT SAVE</button><button class="big2" data-a="export">EXPORT SAVE</button></div>';
+ h+='<p class="small">Drag to aim, hold to fire. Keys: 1-4 loadout guns, R repair, P armory, Space fire.<br>Everything is earned by playing: rank up for Gold and Perk Points.</p>';
+ showScreen(h);updateHUD();
+}
+function showArsenal(){
+ var h=profHeader()+'<h2>ARSENAL</h2><div class="sec">LOADOUT · tap a slot, then a gun</div><div class="slots">';
+ P.loadout.forEach(function(id,s){var i=wIdx(id),w=WEAPONS[i];h+='<button class="slot'+(s===arsSlot?' sel':'')+'" data-a="aslot" data-b="'+s+'"><span class="k">'+(s+1)+'</span><b>'+w.name+'</b><i>T'+w.tier+'</i></button>';});
+ h+='</div>';
+ for(var t=1;t<=7;t++){var row=[];WEAPONS.forEach(function(w,i){if(w.tier===t)row.push(i);});if(!row.length)continue;
+  h+='<div class="sec">TIER '+t+'</div>';
+  row.forEach(function(i){var w=WEAPONS[i],ml=mastLevel(w.id),un=gunUnlocked(i),inL=P.loadout.indexOf(w.id),k=P.mast[w.id]||0,nx=ml<MAST_MAX?mastNeed(ml+1):0,cmi=P.camo[w.id]||0;
+   h+='<div class="gcard'+(un?'':' locked')+'"><div class="ginfo"><b>'+w.full+'</b><small>'+w.role+' · $'+wPrice(i)+' in battle</small><small>'+gunStats(i)+'</small>';
+   if(un){h+='<div class="mast"><span>MASTERY '+ml+'/'+MAST_MAX+'</span><div class="xpbar sm"><i style="width:'+(ml>=MAST_MAX?100:Math.floor((k-mastNeed(ml))/(nx-mastNeed(ml))*100))+'%"></i></div><span>'+(ml>=MAST_MAX?'MAX':k+'/'+nx+' kills')+'</span></div><div class="camos">';
+    CAMOS.forEach(function(c,ci){var ok=ml>=c.lv;h+='<button class="camo'+(ci===cmi?' sel':'')+(ok?'':' dis')+'" style="background:'+c.c+(c.s?';box-shadow:inset 0 0 0 3px '+c.s:'')+'" data-a="camo" data-b="'+i+'_'+ci+'" title="'+c.n+(ok?'':' (Mastery '+c.lv+')')+'"></button>';});
+    h+='<span class="cn">'+CAMOS[cmi].n+'</span></div>';}
+   h+='</div><div class="gact">';
+   if(!un){if(!gunRankOk(i))h+='<span class="req">🔒 RANK '+w.rank+'</span>';else if(gunNeedsGold(i))h+='<button class="goldb'+(P.gold>=w.gold?'':' dis')+'" data-a="gunbuy" data-b="'+i+'">🪙 '+w.gold+'</button>';}
+   else if(inL>=0)h+='<span class="eq">SLOT '+(inL+1)+'</span>';
+   else h+='<button data-a="equipslot" data-b="'+i+'">EQUIP → '+(arsSlot+1)+'</button>';
+   h+='</div></div>';});
+ }
+ h+='<div class="sec">SOLDIER SKINS</div><div class="skins">';
+ SKINS.forEach(function(s){var own=!!P.skins[s.id];if(s.pr&&!own)return;
+  h+='<button class="skin'+(P.skin===s.id?' sel':'')+'" data-a="skin" data-b="'+s.id+'"><i style="background:'+s.h+';border-color:'+s.b+'"></i>'+s.n+(own?'':' · 🪙 '+s.gold)+'</button>';});
+ h+='</div><p class="small">Prestige skins unlock with each Prestige star.</p><button class="big2" data-a="metaback">BACK</button>';
+ showScreen(h);
+}
+function showPerks(){
+ var h=profHeader()+'<h2>PERKS</h2><p class="small">Perks are permanent: they stay through New Game and Prestige. Levels 6+ also cost Gold.</p><div class="tabs">';
+ for(var b in BRANCHES)h+='<button class="'+(metaTab===b?'sel':'')+'" data-a="ptab" data-b="'+b+'">'+BRANCHES[b]+'</button>';
+ h+='</div>';
+ PERKS.forEach(function(d){if(d.br!==metaTab)return;var l=pk(d.id),ok=perkRowOk(d),c=perkCost(d,l),mx=l>=d.max,can=ok&&!mx&&P.pp>=c.pts&&P.gold>=c.gold,pips='';
+  for(var q=0;q<d.max;q++)pips+='<i'+(q<l?' class="on"':'')+'></i>';
+  h+='<div class="perk'+(ok?'':' locked')+(d.row===4?' cap':'')+'"><div class="ginfo"><b>'+d.n+(d.row===4?' ★':'')+'</b><small>'+d.d+'</small><div class="pips">'+pips+'</div></div><div class="gact">'+
+   (!ok?'<span class="req">🔒 RANK '+PERK_ROW_RANK[d.row]+'</span>':mx?'<span class="eq">MAX</span>':'<button class="'+(can?'':'dis')+'" data-a="perkbuy" data-b="'+d.id+'">'+c.pts+' PP'+(c.gold?' + 🪙'+c.gold:'')+'</button>')+'</div></div>';});
+ h+='<div class="sec">PRESTIGE</div><div class="perk cap"><div class="ginfo"><b>PRESTIGE '+(P.prestige+1<=PRESTIGE_MAX?P.prestige+1:'MAX')+'</b><small>At Rank 100: reset rank for a permanent star (+2% damage & cash, +10% XP), 300 Gold, 5 PP and a prestige skin. Perks, Gold, guns and mastery are kept.</small></div><div class="gact">'+
+  (P.prestige>=PRESTIGE_MAX?'<span class="eq">MAXED</span>':P.rank>=RANK_MAX?'<button data-a="prestige">PRESTIGE</button>':'<span class="req">RANK 100</span>')+'</div></div>';
+ h+='<button class="big2" data-a="metaback">BACK</button>';showScreen(h);
+}
+function showPrestigeConfirm(){showScreen('<h2>PRESTIGE?</h2><p>Your rank goes back to Private I. You keep all perks, Gold, guns, mastery and your campaign.</p><button class="big" data-a="prestigego">YES, PRESTIGE</button><button class="big2" data-a="perks">CANCEL</button>');}
+function showTroopsInfo(){
+ var h=profHeader()+'<h2>TROOPS</h2><p class="small">Hire troops in the Armory during a run. Command perks make them stronger forever.</p>';
+ TROOPS.forEach(function(T,t){h+='<div class="gcard"><div class="ginfo"><b>'+T.full+'</b><small>'+T.role+'</small><small>Base DMG '+fmtN(T.dmg*(1+pv('drill')))+' · '+fmtN(T.rate*(1+pv('reload')))+'/s · hire from $'+round5(T.costs[0]*(1-pv('deploy')))+'</small></div></div>';});
+ h+='<div class="gcard"><div class="ginfo"><b>RALLY</b><small>Calls '+(4+pk('reinf'))+'+ riflemen for '+(15+pv('tour'))+'s · cooldown '+Math.round(45*(1-pv('radio')))+'s at Lv 0</small></div></div>';
+ h+='<button class="big2" data-a="perks">COMMAND PERKS</button><button class="big2" data-a="metaback">BACK</button>';showScreen(h);
+}
+function updChip(){var el=$('rankchip');if(!el||!P)return;var show=(G.mode==='play'||G.mode==='inter'||G.mode==='ready');el.style.display=show?'flex':'none';if(!show)return;
+ var need=P.rank>=RANK_MAX?1:xpNeed(P.rank),pct=P.rank>=RANK_MAX?100:Math.floor(P.xp/need*100),sig=P.rank+'|'+pct+'|'+P.prestige;if(el._s===sig)return;el._s=sig;
+ el.innerHTML='<b>'+(P.prestige?'★'+P.prestige+' ':'')+rankAbbr(P.rank)+'</b><span class="xpbar sm"><i style="width:'+pct+'%"></i></span>';}
 /* ================= SAVE / LOAD ================= */
 var SAVE_KEY='wallDefenseSave_v1',SAVE_ACTS={buy:1,equip:1,dmg:1,rate:1,xup:1,turd:1,turr:1,ftd:1,ftr:1,wallhp:1,repair:1,turret:1,ftur:1,dual:1,hire:1,tdmg:1,trate:1,rallyup:1},toastT=null,memSave=null;
 function storage(){try{var st=window.localStorage;if(!st)return null;return st;}catch(e){return null;}}
@@ -1255,7 +1551,7 @@ function buildSave(){
  var phase=savePhase(),lv=G.level,wv=G.wave;
  // level complete -> resume at the start of the next level
  if(phase==='levelup'){lv=G.level+1;wv=0;phase='wave';}
- var o={v:1,phase:phase,level:lv,wave:wv,endless:!!G.endless,best:G.best,cash:G.cash,kills:G.kills,bestCombo:G.bestCombo,cur:G.cur,
+ var o={v:2,phase:phase,level:lv,wave:wv,endless:!!G.endless,best:G.best,cash:G.cash,kills:G.kills,bestCombo:G.bestCombo,cur:G.cur,
   owned:G.owned.slice(),dl:G.dl.slice(),rl:G.rl.slice(),xl:G.xl.slice(),wallMax:G.wallMax,wallHp:Math.max(1,G.wallHp),wallUp:G.wallUp,
   turrets:G.turrets,ftur:G.ftur,turD:G.turD,turR:G.turR,ftD:G.ftD,ftR:G.ftR,dual:!!G.dual,tr:G.tr.slice(),trD:G.trD.slice(),trR:G.trR.slice(),ry:G.ry,savedAt:Date.now()};
  // mid-level save: also keep the level-start snapshot, so dying after Continue still restarts the level from wave 1 with the right money
@@ -1264,12 +1560,12 @@ function buildSave(){
  return o;
 }function num(v,d,lo,hi){v=typeof v==='number'&&isFinite(v)?v:d;return Math.max(lo,Math.min(hi,v));}
 function arr4(a,hi){var o=[],i;for(i=0;i<4;i++){var v=a&&typeof a.length==='number'?a[i]:undefined;var h=typeof hi==='function'?hi(i):hi;o.push(Math.round(num(v,0,0,h)));}return o;}
-function arr6(a,d,lo,hi,bool){var o=[],i;for(i=0;i<6;i++){var v=a&&typeof a.length==='number'?a[i]:undefined;if(bool)o.push(i===0?true:v===true);else o.push(Math.round(num(v,d,lo,hi)));}return o;}
+function arr6(a,d,lo,hi,bool){var o=[],i;for(i=0;i<NW;i++){var v=a&&typeof a.length==='number'?a[i]:undefined;if(bool)o.push(i===0?true:v===true);else o.push(Math.round(num(v,d,lo,hi)));}return o;}
 function validateSave(o){
  if(!o||typeof o!=='object'||Array.isArray(o))return null;
- if(o.v!==1)return null;
+ if(o.v!==1&&o.v!==2)return null; // v1 (6 guns) is migrated: new gun slots start empty
  if(typeof o.level!=='number'||typeof o.cash!=='number'||!o.owned||typeof o.owned.length!=='number')return null;
- var s={v:1};
+ var s={v:2};
  s.phase=(o.phase==='victory'||o.phase==='endless')?o.phase:'wave';
  s.endless=o.endless===true||s.phase==='endless';
  s.level=Math.round(num(o.level,1,1,5));s.wave=Math.round(num(o.wave,0,0,100000));
@@ -1279,9 +1575,9 @@ function validateSave(o){
  s.best=typeof o.best==='number'&&isFinite(o.best)?Math.round(num(o.best,0,0,5)):inferred;
  if(s.best<inferred)s.best=inferred;
   s.cash=num(o.cash,0,0,1e12);s.kills=Math.round(num(o.kills,0,0,1e12));s.bestCombo=Math.round(num(o.bestCombo,0,0,1e9));
- s.owned=arr6(o.owned,0,0,1,true);s.cur=Math.round(num(o.cur,0,0,5));if(!s.owned[s.cur])s.cur=0;
+ s.owned=arr6(o.owned,0,0,1,true);s.cur=Math.round(num(o.cur,0,0,NW-1));if(!s.owned[s.cur])s.cur=0;
  s.dl=arr6(o.dl,0,0,MAXUP);s.rl=arr6(o.rl,0,0,MAXUP);s.xl=arr6(o.xl,0,0,XMAX);
- s.wallUp=Math.round(num(o.wallUp,0,0,WALLMAX));s.wallMax=600+120*s.wallUp;
+ s.wallUp=Math.round(num(o.wallUp,0,0,WALLMAX));s.wallMax=wallMaxFor(s.wallUp);
  s.wallHp=num(o.wallHp,s.wallMax,1,s.wallMax);
  s.turrets=Math.round(num(o.turrets,0,0,3));s.ftur=Math.round(num(o.ftur,0,0,3));
  s.turD=Math.round(num(o.turD,0,0,TURMAX));s.turR=Math.round(num(o.turR,0,0,TURMAX));s.ftD=Math.round(num(o.ftD,0,0,TURMAX));s.ftR=Math.round(num(o.ftR,0,0,TURMAX));
@@ -1289,7 +1585,7 @@ function validateSave(o){
  s.tr=arr4(o.tr,function(i){return TROOPS[i].costs.length;});s.trD=arr4(o.trD,TR_MAXUP);s.trR=arr4(o.trR,TR_MAXUP);s.ry=Math.round(num(o.ry,0,0,RALLY_MAX));
  s.lvs=null;
  if(!s.endless&&s.phase==='wave'&&s.wave>0&&o.lvs&&typeof o.lvs==='object'&&!Array.isArray(o.lvs)){
-  var l=validateSave(Object.assign({},o.lvs,{v:1,phase:'wave',endless:false,level:s.level,wave:0,lvs:null,best:s.best}));
+  var l=validateSave(Object.assign({},o.lvs,{v:2,phase:'wave',endless:false,level:s.level,wave:0,lvs:null,best:s.best}));
   if(l)s.lvs=l;
  }
  return s;
@@ -1299,7 +1595,7 @@ function writeSave(data){
  memSave=json;var st=storage();if(!st)return false;
  try{st.setItem(SAVE_KEY,json);return true;}catch(e){return false;}
 }
-function saveGame(){
+function saveGame(){saveProfile();
  if(G.mode==='menu'||G.mode==='dying')return;
  var ok=writeSave(buildSave());
  showToast(ok?'Saved':'Saved for this session only');
@@ -1342,39 +1638,28 @@ function b64dec(b){var u=atob(b),p='';for(var i=0;i<u.length;i++)p+='%'+('0'+u.c
 function exportCode(){
  var data=null;
  if(G.mode!=='menu')data=buildSave();else data=readSave();
- if(!data)return '';
- try{var json=JSON.stringify(data);return 'WD1.'+b64enc(json)+'.'+checksum(json);}catch(e){return '';}
+ try{var json=JSON.stringify({run:data||null,meta:P});return 'WD2.'+b64enc(json)+'.'+checksum(json);}catch(e){return '';}
 }
 function decodeCode(code){
  if(typeof code!=='string')return {ok:false,err:'Please paste a save code first.'};
  var c=code.replace(/\s+/g,'');
  if(!c)return {ok:false,err:'Please paste a save code first.'};
  var parts=c.split('.');
- if(parts.length!==3||parts[0]!=='WD1')return {ok:false,err:'That doesn\'t look like a Wall Defense save code. Make sure you copied the whole code.'};
+ if(parts.length!==3||(parts[0]!=='WD1'&&parts[0]!=='WD2'))return {ok:false,err:'That doesn\'t look like a Wall Defense save code. Make sure you copied the whole code.'};
  var json;
  try{json=b64dec(parts[1]);}catch(e){return {ok:false,err:'This save code is damaged or incomplete. Try copying it again.'};}
  if(checksum(json)!==parts[2])return {ok:false,err:'This save code is damaged or was changed. Try copying it again.'};
  var data;
- try{data=validateSave(JSON.parse(json));}catch(e){data=null;}
- if(!data)return {ok:false,err:'This save code could not be read.'};
- return {ok:true,data:data};
+ var meta=null;
+ try{var raw=JSON.parse(json);if(parts[0]==='WD2'){if(!raw||typeof raw!=='object')throw 0;meta=raw.meta&&typeof raw.meta==='object'?validateProfile(raw.meta):null;data=raw.run?validateSave(raw.run):null;if(raw.run&&!data)throw 0;}else data=validateSave(raw);}catch(e){data=null;meta=null;}
+ if(!data&&!meta)return {ok:false,err:'This save code could not be read.'};
+ return {ok:true,data:data,meta:meta};
 }
 function showScreen(h){var p=$('panel'),st=p.scrollTop;p.innerHTML=h;p.scrollTop=st;$('screen').classList.remove('hide');}
 function hideScreen(){$('screen').classList.add('hide');}
-function showMenu(){
- G.mode='menu';
- var sv=readSave(),h='<h1>WALL DEFENSE</h1><p>Hold the wall. Mow them down.</p>';
- if(sv)h+='<button class="big" data-a="continue">CONTINUE ('+saveLabel(sv)+')</button><button class="big2" data-a="levels">CHOOSE LEVEL</button><button class="big2" data-a="newconfirm">NEW GAME</button>';
- else h+='<button class="big" data-a="start">START MISSION</button>';
- h+='<button class="big2" data-a="import">IMPORT SAVE</button>';
- h+='<button class="big2" data-a="settings">⚙ SETTINGS</button>';
- h+='<p><b>Controls</b><br>Touch &amp; drag anywhere on the field to aim your gunner. Hold to fire. Mouse: move to aim, hold click to fire.<br>Keys: 1-6 weapons, R repair, P armory, Space fire.</p>'+
- '<p>5 levels · 6 real-life weapons · upgrades · auto-turrets · Endless Mode</p>';
- showScreen(h);
- updateHUD();
-}
+function showMenu(){showMainMenu();}
 function showNewConfirm(){
- showScreen('<h2>START A NEW GAME?</h2><p>This will erase your saved progress.</p><button class="big warn" data-a="newwipe">YES, ERASE AND START NEW GAME</button><button class="big2" data-a="menu">CANCEL</button>');
+ showScreen('<h2>START A NEW GAME?</h2><p>This erases your current campaign (level, cash, bought guns and upgrades, troops).</p><div class="kept"><b>KEPT:</b> Rank, Prestige, Gold, Perks, Weapon Mastery &amp; camos, unlocked guns, loadout and skins.</div><button class="big warn" data-a="newwipe">YES, ERASE AND START NEW GAME</button><button class="big2" data-a="menu">CANCEL</button>');
 }
 function showImport(err){
  showScreen('<h2>IMPORT SAVE</h2><p>Paste your save code below, then tap LOAD.</p><textarea id="impTxt" placeholder="Paste save code here" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>'+(err?'<div class="err">'+err+'</div>':'')+'<button class="big" data-a="importgo">LOAD SAVE</button><button class="big2" data-a="menu">BACK</button>');
@@ -1430,13 +1715,13 @@ function pickLevel(n){
 }
 function showShop(){
  var h='<h2>'+(G.mode==='levelup'?'LEVEL '+G.level+' COMPLETE':'ARMORY')+'</h2>';
- h+='<div class="cash">CASH <b>$'+Math.floor(G.cash)+'</b> &nbsp;·&nbsp; WALL <b>'+Math.ceil(G.wallHp)+'/'+G.wallMax+'</b></div><div class="sec">WEAPONS</div>';
- WEAPONS.forEach(function(w,i){
+ h+='<div class="cash">CASH <b>$'+Math.floor(G.cash)+'</b> &nbsp;·&nbsp; WALL <b>'+Math.ceil(G.wallHp)+'/'+G.wallMax+'</b></div><div class="sec">WEAPONS · LOADOUT (change it in the Arsenal from the main menu)</div>';
+ loIdx().forEach(function(i){var w=WEAPONS[i];
   var o=G.owned[i];
-  var xn={m4:'PIERCE',m870:'PELLETS',m134:'ACCURACY',barrett:'FOCUS',flame:'REACH',rpg:'BLAST'}[w.id];
-  var xd={m4:'Pierce +1 every 3 Lv, tighter spread',m870:'+1 pellet every 2 Lv, tighter spread',m134:'Tighter spread, pierce +1 every 4 Lv',barrett:'Tighter aim, +5% damage, keeps power through packs',flame:'Longer reach, burns more enemies, hotter fire',rpg:'Bigger blast, +9% damage'}[w.id];
+  var xn={gl:'BLAST',m4:'PIERCE',m870:'PELLETS',m134:'ACCURACY',barrett:'FOCUS',flame:'REACH',rpg:'BLAST'}[w.base||w.id];
+  var xd={m4:'Pierce +1 every 3 Lv, tighter spread',m870:'+1 pellet every 2 Lv, tighter spread',m134:'Tighter spread, pierce +1 every 4 Lv',barrett:'Tighter aim, +5% damage, keeps power through packs',flame:'Longer reach, burns more enemies, hotter fire',rpg:'Bigger blast, +9% damage',gl:'Bigger blast, +9% damage'}[w.base||w.id];
   h+='<div class="row" style="flex-wrap:wrap"><div class="info"><b>'+w.full+'</b><small>DMG '+(wDmg(i)<10?wDmg(i).toFixed(1):Math.round(wDmg(i)))+(wPellets(i)>1?' x'+wPellets(i):'')+' · '+wRate(i).toFixed(1)+'/s'+(w.id!=='barrett'&&w.id!=='flame'&&(w.pierce||0)+wPierce(i)>0?' · Pierce '+((w.pierce||0)+wPierce(i)):'')+(w.id==='rpg'?' · Blast '+Math.round(wRadius()):'')+'</small></div><div class="btns">';
-  if(!o)h+='<button data-a="buy" data-b="'+i+'" class="'+(G.cash>=w.price?'':'dis')+'">UNLOCK $'+w.price+'</button>';
+  if(!o)h+='<button data-a="buy" data-b="'+i+'" class="'+(G.cash>=wPrice(i)?'':'dis')+'">UNLOCK $'+wPrice(i)+'</button>';
   else{
    h+='<button data-a="equip" data-b="'+i+'" class="'+(G.cur===i?'eq':'')+'">'+(G.cur===i?'EQUIPPED':'EQUIP')+'</button>';
    h+='</div></div><div class="row" style="padding-left:8px"><div class="info"><small>Damage Lv '+G.dl[i]+'/'+MAXUP+' (+25%/Lv) · Fire Rate Lv '+G.rl[i]+'/'+MAXUP+' (+15%/Lv)<br>'+xn+' Lv '+G.xl[i]+'/'+XMAX+' ('+xd+')</small></div><div class="btns">';
@@ -1471,25 +1756,27 @@ function openShop(){
 }
 function toast(t){addBanner(t,'','#ffb0a0',1);sfx('deny');}
 function buyWeapon(i){
- var w=WEAPONS[i];if(G.owned[i]){G.cur=i;return;}
- if(G.cash>=w.price){G.cash-=w.price;G.owned[i]=true;G.cur=i;sfx('level');addBanner(w.full.toUpperCase(),'UNLOCKED','#7be28f',1.6);}
- else toast('NEED $'+(w.price-Math.floor(G.cash))+' MORE');
+ var w=WEAPONS[i];if(!w)return;if(!gunUnlocked(i)){toast('LOCKED · SEE ARSENAL');return;}
+ if(P.loadout.indexOf(w.id)<0){var sl=0;for(var q=3;q>=0;q--)if(wIdx(P.loadout[q])!==G.cur){sl=q;break;}P.loadout[sl]=w.id;saveProfile();barSig='';}
+ if(G.owned[i]){G.cur=i;return;}
+ var pr=wPrice(i);if(G.cash>=pr){G.cash-=pr;G.owned[i]=true;G.cur=i;sfx('level');addBanner(w.full.toUpperCase(),'UNLOCKED','#7be28f',1.6);}
+ else toast('NEED $'+(pr-Math.floor(G.cash))+' MORE');
 }
 function quickRepair(){
  var need=G.wallMax-G.wallHp;if(need<=0.5||G.cash<1){if(need>0.5)toast('NO CASH');return;}
- var hp=Math.min(need,G.cash/1);var cost=Math.ceil(hp*1);G.cash-=cost;G.wallHp=Math.min(G.wallMax,G.wallHp+hp);sfx('cash');addBanner('WALL REPAIRED','','#7be28f',1);
+ var rm=1-pv('mason');var hp=Math.min(need,G.cash/rm);var cost=Math.ceil(hp*rm);G.cash-=cost;G.wallHp=Math.min(G.wallMax,G.wallHp+hp);sfx('cash');addBanner('WALL REPAIRED','','#7be28f',1);
 }
 function act(a,b){
  var i=b!==undefined?parseInt(b,10):0;
  switch(a){
-  case 'start':initAudio();clearSave();resetRun();enterReady(1,false,0);saveGame();break;
+  case 'start':initAudio();clearSave();resetRun();G.cash+=pv('warchest');enterReady(1,false,0);saveGame();break;
   case 'continue':{initAudio();var sv=readSave();if(sv)applySave(sv);else showMenu();break;}
-  case 'newconfirm':if(readSave())showNewConfirm();else{clearSave();resetRun();enterReady(1,false,0);saveGame();}break;
-  case 'newwipe':clearSave();resetRun();enterReady(1,false,0);saveGame();break;
+  case 'newconfirm':if(readSave())showNewConfirm();else{clearSave();resetRun();G.cash+=pv('warchest');enterReady(1,false,0);saveGame();}break;
+  case 'newwipe':clearSave();resetRun();G.cash+=pv('warchest');enterReady(1,false,0);saveGame();break;
   case 'import':showImport('');break;
   case 'importgo':{var tx=$('impTxt'),code=tx?tx.value:'';var res=decodeCode(code);
    if(!res.ok){var keep=code;showImport(res.err);var t2=$('impTxt');if(t2)t2.value=keep;break;}
-   writeSave(res.data);applySave(res.data);break;}
+   if(res.meta){P=res.meta;saveProfile();}if(res.data){writeSave(res.data);applySave(res.data);}else showMenu();break;}
   case 'export':showExport();break;
   case 'copyexp':copyExport();break;
   case 'expback':if(G.mode==='shop'||G.mode==='levelup')showShop();else showMenu();break;
@@ -1509,7 +1796,7 @@ function act(a,b){
   case 'xup':{var xc=upCost(i,G.xl[i]+2);if(!G.owned[i]||G.xl[i]>=XMAX){}else if(G.cash>=xc){G.cash-=xc;G.xl[i]++;sfx('level');}else sfx('deny');break;}
   case 'turd':case 'turr':case 'ftd':case 'ftr':{var key={turd:'turD',turr:'turR',ftd:'ftD',ftr:'ftR'}[a],kd=(a==='ftd'||a==='ftr')?'ft':'t',cnt=kd==='ft'?G.ftur:G.turrets,tc=turUpCost(kd,G[key]);
    if(cnt<1||G[key]>=TURMAX){}else if(G.cash>=tc){G.cash-=tc;G[key]++;sfx('level');}else sfx('deny');break;}
-  case 'wallhp':if(G.wallUp<WALLMAX&&G.cash>=wallCost()){G.cash-=wallCost();G.wallUp++;G.wallMax+=120;G.wallHp=Math.min(G.wallMax,G.wallHp+120);sfx('level');}else sfx('deny');break;
+  case 'wallhp':if(G.wallUp<WALLMAX&&G.cash>=wallCost()){G.cash-=wallCost();G.wallUp++;var om=G.wallMax;G.wallMax=wallMaxFor(G.wallUp);G.wallHp=Math.min(G.wallMax,G.wallHp+G.wallMax-om);sfx('level');}else sfx('deny');break;
   case 'repair':quickRepair();break;
   case 'turret':if(G.turrets<3&&G.cash>=turretCost()){G.cash-=turretCost();G.turrets++;sfx('level');}else sfx('deny');break;
   case 'ftur':if(G.ftur<3&&G.cash>=ftCost()){G.cash-=ftCost();G.ftur++;sfx('level');addBanner('FLAME TURRET','MOUNTED ON THE WALL','#ff9a3a',1.6);}else sfx('deny');break;
@@ -1519,6 +1806,19 @@ function act(a,b){
   case 'rallyup':if(G.ry<RALLY_MAX&&G.cash>=rallyCost()){G.cash-=rallyCost();G.ry++;sfx('level');}else sfx('deny');break;
   case 'rally':doRally();break;
   case 'settings':openSettings();break;
+  case 'arsenal':metaBack=G.mode;showArsenal();break;
+  case 'perks':showPerks();break;
+  case 'troopsinfo':showTroopsInfo();break;
+  case 'metaback':showMenu();break;
+  case 'ptab':if(BRANCHES[b])metaTab=b;showPerks();break;
+  case 'perkbuy':buyPerk(b);showPerks();break;
+  case 'prestige':showPrestigeConfirm();break;
+  case 'prestigego':doPrestige();showPerks();break;
+  case 'aslot':arsSlot=clamp(i,0,3);showArsenal();break;
+  case 'equipslot':setLoadout(arsSlot,i);sfx('click');showArsenal();break;
+  case 'gunbuy':buyGunGold(i);showArsenal();break;
+  case 'camo':{var cp=String(b).split('_'),gi=parseInt(cp[0]),ci=parseInt(cp[1]);if(WEAPONS[gi]&&CAMOS[ci]&&mastLevel(WEAPONS[gi].id)>=CAMOS[ci].lv){P.camo[WEAPONS[gi].id]=ci;saveProfile();sfx('click');}else sfx('deny');showArsenal();break;}
+  case 'skin':{var sk=null;SKINS.forEach(function(x){if(x.id===b)sk=x;});if(sk){if(P.skins[sk.id])P.skin=sk.id;else if(sk.gold>0&&P.gold>=sk.gold){P.gold-=sk.gold;P.skins[sk.id]=true;P.skin=sk.id;sfx('level');}else sfx('deny');saveProfile();}showArsenal();break;}
   case 'setclose':closeSettings();break;
   case 'setreset':SET=defSettings();muted=false;G.auto=SET.auto;applySettings();saveSettings();showSettings();sfx('click');break;
   case 'dual':if(!G.dual&&G.cash>=DUAL_COST){G.cash-=DUAL_COST;G.dual=true;sfx('level');addBanner('DUAL WIELD!','2 GUNS AT ONCE','#ffd54a',1.8);}else sfx('deny');break;
@@ -1546,7 +1846,7 @@ document.addEventListener('touchmove',function(e){if(e.target===canvas)e.prevent
 var keysDown={};
 window.addEventListener('keydown',function(e){
  initAudio();var k=e.key;
- if(k>='1'&&k<='6'){buyWeapon(parseInt(k,10)-1);barSig='';updateHUD();return;}
+ if(k>='1'&&k<='4'){buyWeapon(loIdx()[parseInt(k,10)-1]);barSig='';updateHUD();return;}
  if(k==='r'||k==='R'){var hpK=G.wallHp;quickRepair();if(G.wallHp>hpK&&G.mode!=='menu')saveGame();updateHUD();return;}
  if(settingsOpen){if(k==='p'||k==='P'||k==='Escape')closeSettings();return;}
  if(k==='p'||k==='P'||k==='Escape'){if(G.mode==='shop')act('resume');else openShop();return;}
@@ -1591,8 +1891,8 @@ function loop(ts){
  keyAim(dt);update(dt);render();updFps(dt);
  requestAnimationFrame(loop);
 }
-layout();loadSettings();showMenu();
-window.__wd={updFps:updFps,SET:function(){return SET;},SET_KEY:SET_KEY,buses:function(){return buses;},masterGain:function(){return master;},settingsOpen:function(){return settingsOpen;},openSettings:openSettings,closeSettings:closeSettings,loadSettings:loadSettings,G:G,enemies:enemies,bullets:bullets,act:act,update:update,render:render,setAim:setAim,aim:aim,
+layout();loadSettings();loadProfile();resetRun();showMenu();
+window.__wd={P:function(){return P;},setP:function(p){P=p;},defProfile:defProfile,validateProfile:validateProfile,loadProfile:loadProfile,saveProfile:saveProfile,PROF_KEY:PROF_KEY,addXP:addXP,xpNeed:xpNeed,xpTotalTo:xpTotalTo,rankName:rankName,RANK_MAX:RANK_MAX,PRESTIGE_MAX:PRESTIGE_MAX,doPrestige:doPrestige,PERKS:PERKS,buyPerk:buyPerk,perkCost:perkCost,pv:pv,pk:pk,mastLevel:mastLevel,mastNeed:mastNeed,mastKill:mastKill,CAMOS:CAMOS,SKINS:SKINS,gunUnlocked:gunUnlocked,buyGunGold:buyGunGold,setLoadout:setLoadout,loIdx:loIdx,wIdx:wIdx,wDmg:wDmg,wRate:wRate,wPrice:wPrice,upCost:upCost,repairCost:repairCost,wallMaxFor:wallMaxFor,levelRewards:levelRewards,popQ:function(){return popQ;},showArsenal:showArsenal,showPerks:showPerks,careerRank:careerRank,rankGold:rankGold,XP_KILL:XP_KILL,metaDmg:metaDmg,NW:NW,buildSave:buildSave,validateSave:validateSave,updFps:updFps,SET:function(){return SET;},SET_KEY:SET_KEY,buses:function(){return buses;},masterGain:function(){return master;},settingsOpen:function(){return settingsOpen;},openSettings:openSettings,closeSettings:closeSettings,loadSettings:loadSettings,G:G,enemies:enemies,bullets:bullets,act:act,update:update,render:render,setAim:setAim,aim:aim,
  setFiring:function(v){firing=v;},layout:layout,parts:parts,marks:marks,ET:ET,spawnEnemy:spawnEnemy,makeWave:makeWave,startWave:startWave,sfx:sfx,
  W:function(){return W;},H:function(){return H;},wallY:function(){return wallY;},buyWeapon:buyWeapon,THEMES:THEMES,LEVELS:LEVELS,WEAPONS:WEAPONS,readSave:readSave,exportCode:exportCode,decodeCode:decodeCode,saveGame:saveGame,SAVE_KEY:SAVE_KEY,toggleMute:toggleMute,openShop:openShop,quickRepair:quickRepair,restartLevel:restartLevel,levelUnlocked:levelUnlocked,TROOPS:TROOPS,TR_FRAC:TR_FRAC,pickTarget:pickTarget,troopX:troopX,rallyX:rallyX,doRally:doRally,trCost:trCost,trDmg:trDmg,trRate:trRate,trUpCost:trUpCost,rallyCost:rallyCost,rallyCd:rallyCd,rallySize:rallySize,rallyDur:rallyDur,rallyDmg:rallyDmg,TR_Y:TR_Y,RALLY_Y:RALLY_Y,DIFF:DIFF,TR_LEN:TR_LEN};
 requestAnimationFrame(loop);
