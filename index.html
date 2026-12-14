@@ -41,7 +41,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .panel .cash{font-size:15px;margin-bottom:8px}.panel .cash b{color:#ffd54a}
 .panel .sec{margin:12px 0 4px;font-size:12px;letter-spacing:2px;color:#8fa0b5;text-align:left;border-bottom:1px solid #333;padding-bottom:3px}
 .panel .row{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #262c35;text-align:left}
-.panel .info{flex:1;min-width:0}
+.panel .info{flex:1 1 150px;min-width:0}.panel .row{flex-wrap:wrap}.panel .btns{max-width:100%;margin-left:auto}
 .panel .info b{font-size:13px;display:block}
 .panel .info small{font-size:11px;color:#9aa6b5}
 .panel .btns{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
@@ -54,6 +54,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .panel .stats b{color:#ffd54a}
 #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:rgba(20,120,50,.92);border:1px solid #9bf5a8;color:#fff;font-weight:800;font-size:13px;padding:7px 16px;border-radius:20px;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s}
 #toast.show{opacity:1}
+.panel button.townb{background:linear-gradient(90deg,#3d2a1a,#5a4020);border-color:#d9a030;position:relative}.panel button.townb.glow{box-shadow:0 0 12px rgba(217,160,48,.6)}.panel button.townb em{font-style:normal;background:#ff5a4a;border-radius:9px;padding:0 7px;margin-left:6px}
+.townc{width:100%;height:130px;border-radius:10px;border:1px solid #4a5568;display:block;margin:4px 0;background:#2a3a2a}
+.rrow{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;justify-content:center}.rchip{background:#1a2029;border:1px solid #33404f;border-radius:8px;padding:3px 6px;font-size:12px;display:flex;gap:3px;align-items:center}.rchip b{font-size:13px}.rchip small{color:#8fa0b5;font-size:9px}
+.tabs{display:flex;gap:4px;margin:8px 0}.tabs button{flex:1}
+.tip{background:#2a2414;border:1px solid #d9a030;border-radius:10px;padding:8px;margin:6px 0;text-align:left}.tip b{color:#ffd54a;font-size:12px}.tip p{font-size:12px!important}
+.warnp{color:#ffb0a0!important;font-weight:800}.bad{color:#ff8a7a!important}.panel button.nowpn{background:#4a2020;border-color:#ff7a6a;color:#ffd0c8}
+
 .mgrid.g3{grid-template-columns:1fr 1fr 1fr}
 .panel button.loginb{display:block;width:100%;margin:6px 0;padding:10px;font-size:14px;background:linear-gradient(90deg,#7a3a9a,#b8860b);border:2px solid #ffd54a;border-radius:12px;animation:pulse 1.2s infinite;position:relative}
 .panel button.loginb em{font-style:normal;background:#ff5a4a;border-radius:9px;padding:0 7px;margin-left:6px}
@@ -96,6 +103,9 @@ table.odds{width:100%;border-collapse:collapse;margin:8px 0;font-size:11px;color
 #tut .tdots{display:flex;gap:6px;justify-content:center;margin:6px}#tut .tdots i{width:8px;height:8px;border-radius:50%;background:#444}#tut .tdots i.on{background:#7be28f}
 #tut .tb{display:flex;gap:8px;margin-top:8px}#tut button{flex:1;padding:11px;border-radius:10px;border:1px solid #777;background:#333a44;color:#fff;font-weight:800;font-size:14px}#tut button.go{background:#2c6e3a;border-color:#7be28f}
 @media (max-height:520px) and (orientation:landscape){
+ body #introcard{top:calc(env(safe-area-inset-top) + 64px);width:min(420px,60vw);padding:6px 10px}
+ body #rankpop{top:calc(env(safe-area-inset-top) + 60px)}
+ .panel .prof{padding:6px 10px}
  #screen{padding:6px}.panel{max-width:min(820px,96vw);max-height:98%;padding:10px 14px}
  .panel h1.logo{font-size:24px;margin:2px 0}.mgrid.g3{grid-template-columns:repeat(9,1fr);gap:5px;margin:6px 0}
  .panel button.tile{padding:6px 1px;font-size:10px}.panel button.tile span{font-size:18px}
@@ -203,6 +213,52 @@ body.lefty #hud #bBomb{right:auto;left:18px}
 .panel button.lvb{min-width:48px;flex:1;max-width:64px;padding:6px 2px;background:#222831;border:2px solid #4a5a6e;font-size:16px;display:flex;flex-direction:column;align-items:center}
 .panel button.lvb small{font-size:9px;opacity:.8}.panel button.lvb.done{border-color:#7be28f}.panel button.lvb.cur{border-color:#ffd54a;background:#3a3517}.panel button.lvb.bossl{background:#3a1a1a}.panel button.lvb.locked{opacity:.45}
 .cboss{display:block;font-size:10px;color:#ff9a8a;margin-top:4px}
+
+/* ===== UI POLISH (Phase 5): one theme — night-steel panels, gold headers, glossy 3D buttons ===== */
+:root{--gold:#ffd54a;--gold2:#e8a317;--steel1:#232e3e;--steel2:#171e29;--steel3:#10151d;--line:rgba(150,180,220,.16);--acc1:#3fcf72;--acc2:#1f8a43;--blue1:#4d7fd0;--blue2:#2b4f8f}
+#screen{background:radial-gradient(130% 90% at 50% 0%,rgba(24,36,58,.55),rgba(0,0,0,.84))}
+.panel{background:radial-gradient(120% 50% at 50% 0%,rgba(255,213,74,.07),transparent 60%),linear-gradient(180deg,var(--steel1) 0%,var(--steel2) 45%,var(--steel3) 100%);border:1px solid rgba(255,213,74,.32);border-radius:20px;box-shadow:0 0 0 1px rgba(0,0,0,.7),0 20px 60px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.09);padding:16px 14px 18px}
+.panel h2{font-size:22px;font-weight:900;letter-spacing:3px;color:var(--gold);text-shadow:0 2px 0 #7a5200,0 0 18px rgba(255,200,60,.35);margin:2px 0 12px;padding-bottom:9px;position:relative}
+.panel h2::after{content:'';position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.panel h1.logo{background:linear-gradient(180deg,#fff6c8,#ffd54a 50%,#e8901a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #6a4300) drop-shadow(0 0 14px rgba(255,190,50,.35))}
+.panel .cash{display:inline-block;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-weight:800;font-size:14px}
+.panel .sec{display:block;margin:14px 0 6px;padding:6px 10px;font-size:11px;font-weight:900;letter-spacing:1.5px;color:#b9cbe4;border:0;border-left:3px solid var(--blue1);border-radius:6px;background:linear-gradient(90deg,rgba(77,127,208,.26),rgba(77,127,208,0) 85%)}
+.panel .row{background:linear-gradient(180deg,rgba(40,52,70,.9),rgba(26,34,46,.9));border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:6px 0;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+.panel .info b{font-size:13.5px;color:#f2f5fa;letter-spacing:.2px}
+.panel .info small{color:#9fb0c6;line-height:1.45}
+.panel button{background:linear-gradient(180deg,var(--acc1),var(--acc2));border:1px solid #7cf0a3;border-bottom:3px solid #0f5a27;border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:900;letter-spacing:.4px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .06s,filter .1s;min-height:34px}
+.panel button:active{transform:translateY(2px);border-bottom-width:1px;filter:brightness(.92)}
+.panel button.dis,.panel button.dis2{background:linear-gradient(180deg,#3b4350,#2a3039);border-color:#4d5664;border-bottom-color:#1c2026;color:#8d98a8;text-shadow:none;box-shadow:none}
+.panel button.eq{background:linear-gradient(180deg,#e2b330,#a5780e);border-color:#ffe27e;border-bottom-color:#5c4205;color:#fffbe8}
+.panel button.big{background:linear-gradient(180deg,#ffd447,#e8930f);border:1px solid #fff0a6;border-bottom:4px solid #8a5600;color:#2b1a00;text-shadow:0 1px 0 rgba(255,255,255,.45);border-radius:14px;padding:13px;font-size:16px;letter-spacing:1.5px;box-shadow:0 6px 18px rgba(240,165,30,.28)}
+.panel button.big.play{background:linear-gradient(180deg,#5be38a,#1f9a4a);border-color:#b2ffcb;border-bottom-color:#0e5a27;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 6px 20px rgba(60,210,110,.28)}
+.panel button.big2{background:linear-gradient(180deg,#46679e,#2a4170);border:1px solid #8fb2ec;border-bottom:3px solid #18284a;border-radius:12px;padding:11px;font-size:14px}
+.panel button.townb{background:linear-gradient(180deg,#7a5524,#4a3115);border-color:#e7b04a;border-bottom-color:#2a1a08}
+.panel button.tbtn{background:linear-gradient(180deg,#7a5524,#4a3115);border-color:#e7b04a;border-bottom-color:#2a1a08}.panel button.tbtn small{font-size:10px;opacity:.75}
+.panel button.nowpn{background:linear-gradient(180deg,#7a2a26,#4a1614);border-color:#ff8a7a;border-bottom-color:#2a0a08;color:#ffe0da}
+.panel button.warn{background:linear-gradient(180deg,#c0463a,#7e2018);border-color:#ff9a8a;border-bottom-color:#3e0c08}
+.panel button.tile{background:linear-gradient(180deg,#2c3a50,#1a2333);border:1px solid rgba(150,185,235,.28);border-bottom:3px solid #0c1119;border-radius:14px;color:#e6eef9;box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);text-shadow:none}
+.panel button.tile span{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.panel button.tile.glow{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,213,74,.35),0 0 14px rgba(255,213,74,.3),inset 0 1px 0 rgba(255,255,255,.1)}
+.panel .prof{background:linear-gradient(180deg,rgba(45,58,80,.9),rgba(24,31,43,.9));border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 8px rgba(0,0,0,.35)}
+.tabs{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.tabs button{background:transparent!important;border:0!important;border-radius:9px!important;box-shadow:none!important;color:#9fb0c6!important;min-height:34px}
+.tabs button.eq{background:linear-gradient(180deg,#e2b330,#a5780e)!important;color:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.4)!important}
+.rchip{background:linear-gradient(180deg,#243043,#18202c);border:1px solid var(--line);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.townc{border:1px solid rgba(255,213,74,.3);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.mcard,.acard{background:linear-gradient(180deg,rgba(40,52,70,.9),rgba(26,34,46,.9));border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.tip{background:linear-gradient(180deg,#3a2f14,#241d0c);border:1px solid #d9a030;border-radius:12px}
+/* HUD + gun bar */
+.chip{background:linear-gradient(180deg,rgba(30,40,56,.88),rgba(12,16,22,.88));border:1px solid rgba(160,190,230,.25);border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+#hud button{background:linear-gradient(180deg,rgba(44,58,80,.92),rgba(18,24,34,.92));border:1px solid rgba(160,190,230,.4);border-bottom:3px solid rgba(0,0,0,.6);border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#hud button.on{background:linear-gradient(180deg,#e0533f,#93241a);border-color:#ff9a8a}
+#wallbar{border-radius:9px;border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#wallfill{background:linear-gradient(180deg,#9be88a,#3f9a3a 60%,#2e7a2a)}
+#bar{background:linear-gradient(180deg,#1b2230,#0d1117);border-top:1px solid rgba(255,213,74,.35);box-shadow:0 -4px 14px rgba(0,0,0,.5);gap:5px}
+#bar button{background:linear-gradient(180deg,#2c3749,#1a212d);border:1px solid #435066;border-bottom:3px solid #0b0f15;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#bar button.act{background:linear-gradient(180deg,#5a4d18,#2e270b);border-color:var(--gold);box-shadow:0 0 10px rgba(255,213,74,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+#bar button.lock.aff{border-color:#59d36b;box-shadow:0 0 8px rgba(89,211,107,.35)}
+#bar button.rep{background:linear-gradient(180deg,#24553a,#143022);border-color:#4fbf73}
 </style>
 <div id="toast">Saved</div>
 </head>
@@ -296,7 +352,7 @@ var RALLY_SPEC={id:'rifle',spread:.035,spd:1500,range:800,rate:5,col:'#9fd0ff'};
  TR_FRAC.forEach(function(a){a.sort(function(p,q){return Math.abs(p-.5)-Math.abs(q-.5)||p-q;});});})();
 
 /* difficulty knobs */
-var DIFF={n0:12,nl:10,nm:2.8,ncap:420,hpl:2.3,hpw:0.45,spl:0.06,spw:0.012,hv:0.05,hvw:0.025,hvc:0.28,sh:0.045,shw:0.02,shc:0.22,ch:0.02,chw:0.012,chc:0.1,pS0:0.06,pSl:0.05};
+var DIFF={n0:12,nl:10,nm:2.8,ncap:420,hpl:2.0,hpw:0.45,spl:0.05,spw:0.012,hv:0.05,hvw:0.025,hvc:0.28,sh:0.045,shw:0.02,shc:0.22,ch:0.02,chw:0.012,chc:0.1,pS0:0.06,pSl:0.05};
 var COMBOS=[[10,'MOWDOWN!'],[25,'MASSACRE!'],[50,'ANNIHILATION!'],[100,'UNSTOPPABLE!'],[200,'LEGENDARY!']];
 
 /* ================= AUDIO ================= */
@@ -465,10 +521,10 @@ function segRow(k,label,opts){
 function showSettings(){
  var paused=setReturn==='play'||setReturn==='inter';
  var h='<h2>⚙ SETTINGS</h2>'+(paused?'<p class="paused">⏸ GAME PAUSED</p>':'');
- h+='<div class="sec">VOLUME</div>';
+ h+='<div class="sec">🔊 VOLUME</div>';
  h+=sliderRow('master','Master Volume')+sliderRow('gun','Your Gun')+sliderRow('troops','Troops &amp; Turrets')+sliderRow('boom','Explosions')+sliderRow('ui','UI &amp; Alerts');
  h+=toggleRow('mute','Mute All','Silences every sound');
- h+='<div class="sec">GAMEPLAY &amp; DISPLAY</div>';
+ h+='<div class="sec">🎮 GAMEPLAY &amp; DISPLAY</div>';
  h+=segRow('shake','Screen Shake',[['off','OFF'],['low','LOW'],['full','FULL']]);
  h+=toggleRow('dmgnum','Floating Damage Numbers');
  h+=segRow('fx','Effects Quality',[['low','LOW'],['high','HIGH']]);
@@ -484,7 +540,7 @@ function openSettings(){
  if(settingsOpen)return;
  initAudio();
  settingsOpen=true;setReturn=G.mode;
- if(G.mode==='play'||G.mode==='inter'||G.mode==='shop'||G.mode==='levelup'||G.mode==='ready'){G.prevMode=G.mode;}
+ if(G.mode==='play'||G.mode==='inter'||G.mode==='ready'){G.prevMode=G.mode;}
  G.mode='settings';firing=false;touchId=null;
  showSettings();updateHUD();
 }
@@ -495,6 +551,7 @@ function closeSettings(){
  if(setReturn==='menu')showMenu();
  else if(setReturn==='ready')showReady();
  else if(setReturn==='shop'||setReturn==='levelup')showShop();
+ else if(setReturn==='townb')showTown();
  else if(setReturn==='victory')showVictory();
  else hideScreen();
  firing=false;touchId=null;
@@ -582,7 +639,7 @@ function wFall(i){var w=WEAPONS[i];return wb(i)==='barrett'?Math.min(.97,w.fall+
 function wPellets(i){return (WEAPONS[i].pellets||1)+(wb(i)==='m870'?Math.floor(G.xl[i]/2):0);}
 function wRadius(i){if(i===undefined)i=5;return (WEAPONS[i].radius||150)*(1+.08*G.xl[i])*(1+pv('blast'));}
 function wFlameLife(i){return WEAPONS[i].life*(1+.07*G.xl[i]);}
-function ignite(e,t,dps){if(e.burn<t)e.burn=t;if(dps>(e.bd||0))e.bd=dps;}
+function ignite(e,t,dps){if(e.burn<t)e.burn=t;if(dps>(e.bd||0))e.bd=dps;e.bsrc=hitSrc;}
 function flameBurn(i){return FLAME_BURN*Math.pow(1.25,G.dl[i])*(1+.12*G.xl[i]);}
 function round5(v){return Math.max(5,Math.round(v/5)*5);}
 var UPBASE=WEAPONS.map(function(w){return w.ub;});
@@ -727,7 +784,7 @@ function restoreSnap(){
 function fixCur(){if(!P)return;var lo=loIdx();if(lo.indexOf(G.cur)>=0)return;var b=-1;lo.forEach(function(i){if(G.owned[i]&&(b<0||WEAPONS[i].price>WEAPONS[b].price))b=i;});if(b>=0){G.cur=b;barSig='';}}
 function enterReady(lv,endless,wave,msg){fixCur();
  clearField();marks.length=0;G.spawns=[];G.si=0;G.wt=0;G.total=0;G.combo=0;G.comboT=0;firing=false;touchId=null;
- G.level=lv;G.endless=!!endless;G.wave=wave||0;G.keepSnap=false;G.repLv=false;G.tutOn=false;G.rallyCd=0;G.readyMsg=msg||'';
+ G.level=lv;G.endless=!!endless;G.wave=wave||0;G.keepSnap=false;G.repLv=false;G.tutOn=false;G.surv=[];G.survAt=0;G.rallyCd=0;G.readyMsg=msg||'';
  G.wallHp=clamp(G.wallHp,1,G.wallMax);
  acids.length=0;resetBotRuntime();G.mode='ready';buildTerrain();updateHUD();showReady();
 }
@@ -750,7 +807,8 @@ function beginPlay(){
 /* Wall destroyed: put money, guns, upgrades and wall back to how they were when the level began, then wait for START LEVEL. */
 function restartLevel(){
  if(!restoreSnap())G.wallHp=G.wallMax;
- enterReady(G.level,G.endless,G.wave,'Wall breached — restarting level.');
+ syncDep();var lo=lossOnBreach();if(lo.lost)takeSnap();var msg='Wall breached — restarting level.'+(lo.lost?' '+lo.lost+' soldier'+(lo.lost>1?'s':'')+' fell ('+lo.rec+' weapon'+(lo.rec===1?'':'s')+' recovered).':'')+(lo.hit?' Zombies damaged the '+TBD[lo.hit].n+'.':'');
+ enterReady(G.level,G.endless,G.wave,msg);
  saveGame();
 }
 function makeWave(){
@@ -797,7 +855,7 @@ function makeWave(){
  return sp;
 }
 function startWave(){
- botWaveStart();G.spawns=makeWave();G.si=0;G.wt=0;G.total=G.spawns.length;G.mode='play';G.waveCash=0;
+ botWaveStart();G.survAt=((G.level>=2||G.endless)&&P&&P.town&&Math.random()<.35)?rnd(5,14):0;G.spawns=makeWave();G.si=0;G.wt=0;G.total=G.spawns.length;G.mode='play';G.waveCash=0;
  if(G.endless){var ti=themeIdx();if(G.wave%5===0&&G.wave>0){marks.length=0;buildTerrain();}takeSnap();}
  var nW=G.endless?0:LEVELS[G.level-1].waves;
  if(G.boss)addBanner(G.endless?'BOSS WAVE '+(G.wave+1):'BOSS WAVE','HEAVY ARMOR INCOMING','#ff5a4a',2.2);
@@ -843,6 +901,12 @@ function gameOver(){
 
 /* ================= COMBAT ================= */
 function addMarkCash(){}
+/* Knockback: small staggers only. Scaled down hard, capped per hit, divided by mass, heavies/bosses nearly immune,
+   and a per-enemy shove budget (e.kbb, decays ~1.5/s) gives diminishing returns so stacked hits/troops can't pin enemies back. */
+var KB={scale:.2,hit:220,budget:180,maxv:240,decay:.3};
+function kbRes(e){return e.boss?.03:e.mass>=8?.08:e.mass>=3?.3:e.mass>=2?.6:1;}
+function kbRaw(e,m){var left=Math.max(0,1-(e.kbb||0)/KB.budget);return Math.min(m*KB.scale,KB.hit)*left*left;}
+function kbAmt(e,m){return kbRaw(e,m)/Math.max(.5,e.mass)*kbRes(e);}
 function dmgEnemy(e,d,kx,ky,expl,quiet){
  if(e.dead)return;
  var eff=d;
@@ -852,7 +916,7 @@ function dmgEnemy(e,d,kx,ky,expl,quiet){
  if(e.plate>0&&eff>0){e.plate-=expl?eff*1.6:eff*.75;eff*=expl?.45:.25;if(e.plate<=0){e.plate=0;addFloat(e.x,e.y-e.r,'PLATE BROKEN','#cfd6df',16);for(var pq=0;pq<8;pq++)spark(e.x,e.y+e.r*.5,rnd(0,TAU),rnd(100,300),.3,'#cfd6df');}}
  if(eff>0){var ar=expl?e.armor*.4:e.armor;if(hitSrc>=0&&ar>0)ar=Math.max(0,ar-pv('piercer'));eff=Math.max(eff*.3,eff-ar);e.hp-=eff;}
  e.flash=.09;
- var m=Math.hypot(kx,ky);if(m>0){var f=Math.min(m,1500)/m/e.mass;e.kx+=kx*f;e.ky+=ky*f;var mm=Math.hypot(e.kx,e.ky);if(mm>1200){e.kx*=1200/mm;e.ky*=1200/mm;}}
+ var m=Math.hypot(kx,ky);if(m>0&&isFinite(m)){var raw=kbRaw(e,m),amt=raw/Math.max(.5,e.mass)*kbRes(e);if(amt>0){e.kx+=kx/m*amt;e.ky+=ky/m*amt;e.kbb=(e.kbb||0)+raw;var mm=Math.hypot(e.kx,e.ky);if(mm>KB.maxv){e.kx*=KB.maxv/mm;e.ky*=KB.maxv/mm;}}}
  if(d>=45&&!quiet)addFloat(e.x+rnd(-8,8),e.y-e.r,''+Math.round(d),'#ffffff',e.boss?26:18);
  if(e.hp<=0)killEnemy(e);
 }
@@ -1041,10 +1105,10 @@ function updEnemies(dt){
   e.t+=dt;if(e.flash>0)e.flash-=dt;
   if(e.burn>0){e.burn-=dt;var bd=(e.bd||30)*dt*(e.boss?.5:1);if(e.sh>0)e.sh-=bd;else e.hp-=bd;
    if(Math.random()<dt*14)fire(e.x+rnd(-e.r,e.r),e.y+rnd(-e.r,e.r*.5),rnd(-20,20),rnd(-60,-20),rnd(.2,.4),rnd(4,8));
-   if(e.hp<=0){killEnemy(e);continue;}
+   if(e.hp<=0){var hs0=hitSrc;hitSrc=e.bsrc===undefined?-1:e.bsrc;killEnemy(e);hitSrc=hs0;continue;}
    if(e.burn<=0)e.bd=0;}
   enemySpecial(e,dt);if(e.dead)continue;
-  var f=Math.exp(-5*dt);e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=f;e.ky*=f;
+  var f=Math.exp(-5*dt);e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=f;e.ky*=f;if(e.kbb)e.kbb*=Math.exp(-KB.decay*dt);
   var wy=wallY-e.r;
   var spm=1;if(e.chg){if(e.dash>0){e.dash-=dt;spm=3;}else if(!e.dashed&&e.y>wallY-340){e.dash=1.1;e.dashed=true;}}
   if(e.y<wy-1&&!e.hold){var slow=1-clamp(Math.abs(e.ky)/500,0,.9);e.y+=e.sp*dt*slow*spm;e.x+=Math.sin(e.t*e.wf+e.ph)*e.wa*dt;e.att=false;}
@@ -1070,7 +1134,8 @@ function updFx(dt){
  for(i=banners.length-1;i>=0;i--){banners[i].life-=dt;if(banners[i].life<=0)banners.splice(i,1);}
  G.shake*=Math.exp(-8*dt);if(G.shake<.2)G.shake=0;
 }
-function metaTick(dt){if(!P)return;p3Tick(dt);if(G.mode==='play'){if(pk('regen'))G.wallHp=Math.min(G.wallMax,G.wallHp+pv('regen')*dt);if(pk('laststand')&&!G.lsUsed&&G.wallHp>0&&G.wallHp<G.wallMax*.2){G.lsUsed=true;G.wallHp=Math.min(G.wallMax,G.wallHp+G.wallMax*pv('laststand'));addBanner('LAST STAND!','+'+Math.round(pv('laststand')*100)+'% WALL','#7be28f',1.6);}}}
+function battlePaused(){return G.mode==='shop'||G.mode==='townb'||(G.mode==='settings'&&/^(play|inter|shop|townb)$/.test(setReturn))||!!G.tutOn;}
+function metaTick(dt){if(!P)return;if(battlePaused()){pauseTown();p3Tick(0);return;}p3Tick(dt);townTick(dt);if(G.mode==='play'){if(pk('regen'))G.wallHp=Math.min(G.wallMax,G.wallHp+pv('regen')*dt);if(pk('laststand')&&!G.lsUsed&&G.wallHp>0&&G.wallHp<G.wallMax*.2){G.lsUsed=true;G.wallHp=Math.min(G.wallMax,G.wallHp+G.wallMax*pv('laststand'));addBanner('LAST STAND!','+'+Math.round(pv('laststand')*100)+'% WALL','#7be28f',1.6);}}}
 function update(dt){metaTick(dt);updIntro(dt);
  G.frame++;
  if(G.mode==='dying'){G.dieT-=dt;updFx(dt);if(G.dieT<=0)restartLevel();return;}
@@ -1084,6 +1149,7 @@ function update(dt){metaTick(dt);updIntro(dt);
  }else{
   G.interT-=dt;if(G.interT<=0){startWave();}
  }
+ if(G.mode==='play'&&G.survAt>0){G.survAt-=dt;if(G.survAt<=0)survSpawn();}updSurv(dt);
  updEnemies(dt);updTroops(dt);updRally(dt);updBots(dt);updBullets(dt);updTurrets(dt);updFlameTurrets(dt);updFx(dt);
  if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0)G.combo=0;}
  if(theme().kind==='snow'&&Math.random()<dt*20)addPart({k:'dot',x:rnd(0,W),y:rnd(0,wallY),vx:rnd(-20,10),vy:rnd(20,50),life:rnd(2,4),max:3,size:2,col:'#ffffff',g:0,drag:.1,rot:0,vr:0});
@@ -1094,7 +1160,7 @@ function update(dt){metaTick(dt);updIntro(dt);
 }
 
 
-function trDmg(t){return TROOPS[t].dmg*Math.pow(1.2,G.trD[t])*(1+pv('drill'));}
+function trDmg(t){return TROOPS[t].dmg*Math.pow(1.2,G.trD[t])*(1+pv('drill'))*(1+trainerBonus());}
 function trRate(t){return TROOPS[t].rate*(1+.1*G.trR[t])*(1+pv('reload'));}
 function trCost(t){var c=TROOPS[t].costs;return G.tr[t]<c.length?round5(c[G.tr[t]]*(1-pv('deploy'))):0;}
 function trUpCost(t,l){return round5(TROOPS[t].up*Math.pow(1.38,l)*(1-pv('veteran')));}
@@ -1339,7 +1405,8 @@ function render(){
  drawWallDmg(c);
  if(G.frame%4===0)enemies.sort(function(a,b){return a.y-b.y;});
  for(i=0;i<enemies.length;i++){e=enemies[i];if(e.y>-e.r-20)drawEnemy(c,e);}
- drawTroops(c);drawTurrets(c);drawBots(c);drawMarks(c);drawAcid(c);drawGunner(c);
+ drawTownStrip(c);drawTroops(c);drawTurrets(c);drawBots(c);drawMarks(c);drawAcid(c);drawSurv(c);drawGunner(c);
+ if(townOpen&&G.frame%3===0)drawTownCanvas();
  if(T.night){c.fillStyle='rgba(4,8,24,.42)';c.fillRect(-20,-20,W+40,H+40);}
  if(T.tint){c.fillStyle=T.tint;c.fillRect(-20,-20,W+40,H+40);}
  drawBiome(c,T);
@@ -1388,11 +1455,13 @@ function updateHUD(){updChip();
  updRallyBtn();updBombBtn();renderBar();
 }
 function troopsHtml(){
- var h='<div class="sec">TROOPS (SOLDIERS THAT SHOOT FOR YOU)</div><p class="note">Hired soldiers man the wall and open fire on whatever is closest to it. Upgrades apply to every soldier of that type.</p>';
+ var h='<div class="sec">🪖 TROOPS (SOLDIERS THAT SHOOT FOR YOU)</div><p class="note">Hired soldiers man the wall and open fire on whatever is closest to it. Upgrades apply to every soldier of that type.</p>';
  TROOPS.forEach(function(T,t){
   var n=G.tr[t],cap=T.costs.length,d=trDmg(t);
   h+='<div class="row" style="flex-wrap:wrap"><div class="info"><b>'+T.full+' · '+n+'/'+cap+' hired</b><small>'+T.role+' · DMG '+(d<10?d.toFixed(1):Math.round(d))+(T.id==='gren'?' blast':'')+' · '+trRate(t).toFixed(1)+'/s · range '+T.range+'</small></div><div class="btns">';
-  h+=n>=cap?'<button class="dis">FULL SQUAD</button>':'<button data-a="hire" data-b="'+t+'" class="'+(G.cash>=trCost(t)?'':'dis')+'">HIRE #'+(n+1)+' $'+trCost(t)+'</button>';
+  var ws=P&&P.town?(P.town.stock[TROOP_W[t]]||0):0,wn=RCP[TROOP_W[t]].n;
+  h+=n>=cap?'<button class="dis">FULL SQUAD</button>':ws<=0?'<button class="dis nowpn" data-a="hire" data-b="'+t+'">🚫 NO '+wn.toUpperCase()+'</button>':'<button data-a="hire" data-b="'+t+'" class="'+(G.cash>=trCost(t)?'':'dis')+'">HIRE #'+(n+1)+' $'+trCost(t)+' · 1 '+wn.split(' ')[0]+' ('+ws+')</button>';
+  if(n<cap&&ws<=0)h+='</div></div><div class="row"><div class="info"><small class="bad">Every '+T.name+' needs '+(/^(LMG|[AEIOU])/.test(wn)?'an ':'a ')+wn+'. The Armory has none: craft one at the Forge behind the wall (Town → FORGE).</small></div><div class="btns">';
   h+='</div></div>';
   if(n>0){
    h+='<div class="row" style="padding-left:8px"><div class="info"><small>Damage Lv '+G.trD[t]+'/'+TR_MAXUP+' (+20%/Lv) · Fire Rate Lv '+G.trR[t]+'/'+TR_MAXUP+' (+10%/Lv)</small></div><div class="btns">';
@@ -1436,7 +1505,7 @@ var PROF_KEY='wallDefenseProfile_v1',RANK_MAX=100,PRESTIGE_MAX=10,MAST_MAX=20,PE
 var RANK_NAMES=['Private','Private First Class','Specialist','Corporal','Sergeant','Staff Sergeant','Sergeant First Class','Master Sergeant','First Sergeant','Sergeant Major','Warrant Officer','Chief Warrant Officer','Second Lieutenant','First Lieutenant','Captain','Major','Lieutenant Colonel','Colonel','Brigadier General','General'];
 var RANK_ABBR=['PVT','PFC','SPC','CPL','SGT','SSG','SFC','MSG','1SG','SGM','WO','CWO','2LT','1LT','CPT','MAJ','LTC','COL','BG','GEN'];
 var ROMAN=['I','II','III','IV','V'];
-var XPC={a:4150,b:500,e:1.72};
+var XPC={a:4320,b:520,e:1.72};
 var XP_KILL={runner:1,sprinter:1,swarmer:.4,heavy:4,shield:4,charger:5,brute:60,jugg:250};
 var CAMOS=[{n:'Factory',lv:0,c:'#1e1e1e',s:null},{n:'Woodland',lv:4,c:'#3d4a2a',s:'#6b5a32'},{n:'Desert',lv:8,c:'#a8915e',s:'#7a6440'},{n:'Urban Digital',lv:12,c:'#5a5f66',s:'#8d939e'},{n:'Tiger Stripe',lv:16,c:'#c07a2a',s:'#1e1e1e'},{n:'Gold',lv:20,c:'#d4af37',s:'#fff3a0'}];
 var SKINS=[{id:'std',n:'Standard',gold:0,h:'#55684a',b:'#3b4d33'},{id:'desert',n:'Desert Ops',gold:150,h:'#b8a070',b:'#7a6a44'},{id:'arctic',n:'Arctic',gold:300,h:'#e8eef2',b:'#9aa8b2'},{id:'urban',n:'Urban',gold:500,h:'#6b7078',b:'#3a3d42'},{id:'night',n:'Night Ops',gold:800,h:'#2a2f3a',b:'#14171c'},{id:'royal',n:'Royal Guard',gold:1400,h:'#b8352a',b:'#5a1a14'}];
@@ -1471,8 +1540,8 @@ var PERKS=[
 ];
 var PERK_ROW_RANK=[0,1,10,25,40],BRANCHES={F:'FIREPOWER',C:'COMMAND',W:'FORTIFICATION'};
 var P=null,profDirty=false,popQ=[],popT=0,hitSrc=-1;
-function defProfile(){return {v:2,xp:0,rank:1,prestige:0,gold:0,pp:0,perks:{},mast:{},unl:{},loadout:['m4','m870','m134','rpg'],camo:{},skin:'std',skins:{std:true},fc:{},
- stats:{kills:0,bosses:0,waves:0,levels:0,xp:0,gold:0,time:0,ebest:0,rally:0,hires:0,botb:0,bombs:0,crates:0,missions:0,repairs:0,cycles:0},bots:{unl:{}},missions:{dk:0,d:[],rr:0,wk:0,w:[],login:{last:0,idx:0}},ach:{},achNew:0,crates:{std:0,elite:0,leg:0,boost:0},cos:{own:{},wall:'brick',troop:'t_std',uc:''},tut:false,maps:{seen:{},bossK:{}}};}
+function defProfile(){return {v:3,xp:0,rank:1,prestige:0,gold:0,pp:0,perks:{},mast:{},unl:{},loadout:['m4','m870','m134','rpg'],camo:{},skin:'std',skins:{std:true},fc:{},
+ stats:{kills:0,bosses:0,waves:0,levels:0,xp:0,gold:0,time:0,ebest:0,rally:0,hires:0,botb:0,bombs:0,crates:0,missions:0,repairs:0,cycles:0,crafted:0,rescued:0},bots:{unl:{}},missions:{dk:0,d:[],rr:0,wk:0,w:[],login:{last:0,idx:0}},ach:{},achNew:0,crates:{std:0,elite:0,leg:0,boost:0},cos:{own:{},wall:'brick',troop:'t_std',uc:''},tut:false,town:defTown(),maps:{seen:{},bossK:{}}};}
 function perkDef(id){for(var i=0;i<PERKS.length;i++)if(PERKS[i].id===id)return PERKS[i];return null;}
 function pk(id){return P&&P.perks[id]?P.perks[id]:0;}
 function pv(id){var d=perkDef(id);return pk(id)*(d?d.v:0);}
@@ -1531,6 +1600,8 @@ function loadProfile(){
   saveProfile();
  }
  missionsRefresh();if(!(o&&o.v>=2)&&(P.stats.kills>0||P.rank>1)){P.tut=true;achCheck(true);saveProfile();}
+ if(P.town&&P.town.mig){delete P.town.mig;queuePop('NEW: BEHIND THE WALL','Your town is ready',['Civilians now make Gold & forge weapons','Your troops & guns are kept'],0);}
+ townCatchUp();saveProfile();
 }
 function addGold(n){if(n<=0)return;n=Math.round(n);P.gold+=n;P.stats.gold+=n;profDirty=true;track('gold',n);}
 function addXP(n,noBoost){
@@ -1565,6 +1636,7 @@ function profHeader(){
 /* perk purchase */
 function perkCost(d,l){var pts=(l+1)*(d.row===4?2:1),gold=l>=5?(l-4)*120*(d.row===4?1.5:1):0;return {pts:pts,gold:Math.round(gold)};}
 function perkRowOk(d){return careerRank()>=PERK_ROW_RANK[d.row];}
+function perksBuyable(){if(!P||P.pp<=0)return 0;var n=0;PERKS.forEach(function(d){var l=pk(d.id);if(l<d.max&&perkRowOk(d)){var c=perkCost(d,l);if(P.pp>=c.pts&&P.gold>=c.gold)n++;}});return n?P.pp:0;}
 function buyPerk(id){var d=perkDef(id);if(!d)return false;var l=pk(id);if(l>=d.max||!perkRowOk(d))return false;var c=perkCost(d,l);
  if(P.pp<c.pts||P.gold<c.gold){sfx('deny');return false;}
  P.pp-=c.pts;P.gold-=c.gold;P.perks[id]=l+1;sfx('level');applyPerksLive();saveProfile();return true;}
@@ -1573,7 +1645,7 @@ function wallMaxFor(up){return Math.round((600+120*up)*(1+pv('concrete')));}
 function doPrestige(){if(P.rank<RANK_MAX||P.prestige>=PRESTIGE_MAX)return false;
  P.prestige++;P.rank=1;P.xp=0;P.pp+=5;P.gold+=300;P.stats.gold+=300;P.skins['p'+P.prestige]=true;P.skin='p'+P.prestige;addCrate('leg',1);
  queuePop('PRESTIGE '+P.prestige+'!','Rank reset · permanent bonus',['★ star','+2% damage & cash','+10% XP','+300 Gold','+5 PP','Prestige skin','+1 Legendary crate key'],0);sfx('rankup');saveProfile();return true;}
-function buyGunGold(i){var w=WEAPONS[i];if(!w.gold||P.unl[w.id]||!gunRankOk(i)||P.gold<w.gold){sfx('deny');return false;}P.gold-=w.gold;P.unl[w.id]=true;sfx('level');queuePop('NEW GUN',w.full,['Unlocked for good · equip it in the Arsenal'],0);saveProfile();return true;}
+function buyGunGold(i){var w=WEAPONS[i];if(!w.gold||P.unl[w.id]||!gunRankOk(i)||P.gold<w.gold){sfx('deny');return false;}var pn=partsFor(i);if(P.town&&(P.town.stock.parts||0)<pn){sfx('deny');toast('NEED '+pn+' GUN PARTS (FORGE)');return false;}if(P.town)P.town.stock.parts-=pn;P.gold-=w.gold;P.unl[w.id]=true;sfx('level');queuePop('NEW GUN',w.full,['Unlocked for good · equip it in the Arsenal'],0);saveProfile();return true;}
 function setLoadout(slot,i){if(slot<0||slot>3||!gunUnlocked(i))return false;var id=WEAPONS[i].id,cur=P.loadout.indexOf(id);if(cur>=0)P.loadout[cur]=P.loadout[slot];P.loadout[slot]=id;saveProfile();barSig='';return true;}
 function mastKill(i){var w=WEAPONS[i];if(!w)return;var before=mastLevel(w.id);P.mast[w.id]=(P.mast[w.id]||0)+1;var after=mastLevel(w.id);
  if(after>before){var cm=null;CAMOS.forEach(function(c){if(c.lv===after)cm=c;});queuePop('MASTERY '+after,w.name,['+0.5% damage'+(cm?' · '+cm.n+' camo unlocked':'')],0);profDirty=true;}}
@@ -1592,8 +1664,9 @@ function showMainMenu(){
  if(sv)h+='<button class="big play" data-a="continue">▶ CONTINUE ('+saveLabel(sv)+')</button>';
  else h+='<button class="big play" data-a="start">▶ START MISSION</button>';
  var bd=menuBadges();if(bd.login)h+='<button class="loginb" data-a="missions">🎁 DAILY REWARD READY · DAY '+loginNext()+' <em>!</em></button>';
+ var tb=townBadge();h+='<button class="big2 townb'+(tb?' glow':'')+'" data-a="town">🏘 BEHIND THE WALL · '+popOf(P.town)+' civilians'+badgeEm(tb)+'</button>';
  h+='<div class="mgrid g3"><button class="tile" data-a="arsenal"><span>🔫</span>ARSENAL</button><button class="tile" data-a="troopsinfo"><span>🪖</span>TROOPS &amp; BOTS</button>'+
-  '<button class="tile'+(P.pp>0?' glow':'')+'" data-a="perks"><span>⭐</span>PERKS'+badgeEm(P.pp)+'</button>'+
+  '<button class="tile'+(perksBuyable()?' glow':'')+'" data-a="perks"><span>⭐</span>PERKS'+badgeEm(perksBuyable())+'</button>'+
   '<button class="tile'+(bd.missions||bd.login?' glow':'')+'" data-a="missions"><span>📋</span>MISSIONS'+badgeEm(bd.missions+bd.login)+'</button>'+
   '<button class="tile'+(bd.crates?' glow':'')+'" data-a="crates"><span>📦</span>CRATES'+badgeEm(bd.crates)+'</button>'+
   '<button class="tile'+(bd.ach?' glow':'')+'" data-a="ach"><span>🏆</span>AWARDS'+badgeEm(bd.ach)+'</button>'+
@@ -1604,7 +1677,7 @@ function showMainMenu(){
  showScreen(h);updateHUD();
 }
 function showArsenal(){
- var h=profHeader()+'<h2>ARSENAL</h2><div class="sec">LOADOUT · tap a slot, then a gun</div><div class="slots">';
+ var h=profHeader()+'<h2>ARSENAL</h2><div class="sec">🎯 LOADOUT · tap a slot, then a gun</div><div class="slots">';
  P.loadout.forEach(function(id,s){var i=wIdx(id),w=WEAPONS[i];h+='<button class="slot'+(s===arsSlot?' sel':'')+'" data-a="aslot" data-b="'+s+'"><span class="k">'+(s+1)+'</span><b>'+w.name+'</b><i>T'+w.tier+'</i></button>';});
  h+='</div>';
  for(var t=1;t<=7;t++){var row=[];WEAPONS.forEach(function(w,i){if(w.tier===t)row.push(i);});if(!row.length)continue;
@@ -1615,7 +1688,7 @@ function showArsenal(){
     CAMOS.forEach(function(c,ci){var ok=ml>=c.lv;h+='<button class="camo'+(ci===cmi?' sel':'')+(ok?'':' dis')+'" style="background:'+c.c+(c.s?';box-shadow:inset 0 0 0 3px '+c.s:'')+'" data-a="camo" data-b="'+i+'_'+ci+'" title="'+c.n+(ok?'':' (Mastery '+c.lv+')')+'"></button>';});
     h+='<span class="cn">'+CAMOS[cmi].n+'</span></div>';}
    h+='</div><div class="gact">';
-   if(!un){if(!gunRankOk(i))h+='<span class="req">🔒 RANK '+w.rank+'</span>';else if(gunNeedsGold(i))h+='<button class="goldb'+(P.gold>=w.gold?'':' dis')+'" data-a="gunbuy" data-b="'+i+'">🪙 '+w.gold+'</button>';}
+   if(!un){if(!gunRankOk(i))h+='<span class="req">🔒 RANK '+w.rank+'</span>';else if(gunNeedsGold(i))h+='<button class="goldb'+(P.gold>=w.gold&&(P.town.stock.parts||0)>=partsFor(i)?'':' dis')+'" data-a="gunbuy" data-b="'+i+'">🪙 '+w.gold+' + ⚙'+partsFor(i)+'</button>';}
    else if(inL>=0)h+='<span class="eq">SLOT '+(inL+1)+'</span>';
    else h+='<button data-a="equipslot" data-b="'+i+'">EQUIP → '+(arsSlot+1)+'</button>';
    h+='</div></div>';});
@@ -1634,7 +1707,7 @@ function showPerks(){
   for(var q=0;q<d.max;q++)pips+='<i'+(q<l?' class="on"':'')+'></i>';
   h+='<div class="perk'+(ok?'':' locked')+(d.row===4?' cap':'')+'"><div class="ginfo"><b>'+d.n+(d.row===4?' ★':'')+'</b><small>'+d.d+'</small><div class="pips">'+pips+'</div></div><div class="gact">'+
    (!ok?'<span class="req">🔒 RANK '+PERK_ROW_RANK[d.row]+'</span>':mx?'<span class="eq">MAX</span>':'<button class="'+(can?'':'dis')+'" data-a="perkbuy" data-b="'+d.id+'">'+c.pts+' PP'+(c.gold?' + 🪙'+c.gold:'')+'</button>')+'</div></div>';});
- h+='<div class="sec">PRESTIGE</div><div class="perk cap"><div class="ginfo"><b>PRESTIGE '+(P.prestige+1<=PRESTIGE_MAX?P.prestige+1:'MAX')+'</b><small>At Rank 100: reset rank for a permanent star (+2% damage & cash, +10% XP), 300 Gold, 5 PP and a prestige skin. Perks, Gold, guns and mastery are kept.</small></div><div class="gact">'+
+ h+='<div class="sec">🌟 PRESTIGE</div><div class="perk cap"><div class="ginfo"><b>PRESTIGE '+(P.prestige+1<=PRESTIGE_MAX?P.prestige+1:'MAX')+'</b><small>At Rank 100: reset rank for a permanent star (+2% damage & cash, +10% XP), 300 Gold, 5 PP and a prestige skin. Perks, Gold, guns and mastery are kept.</small></div><div class="gact">'+
   (P.prestige>=PRESTIGE_MAX?'<span class="eq">MAXED</span>':P.rank>=RANK_MAX?'<button data-a="prestige">PRESTIGE</button>':'<span class="req">RANK 100</span>')+'</div></div>';
  h+='<button class="big2" data-a="metaback">BACK</button>';showScreen(h);
 }
@@ -1643,7 +1716,7 @@ function showTroopsInfo(){
  var h=profHeader()+'<h2>TROOPS &amp; BOTS</h2><p class="small">Hire troops in the Armory during a run. Command perks make them stronger forever.</p>';
  TROOPS.forEach(function(T,t){h+='<div class="gcard"><div class="ginfo"><b>'+T.full+'</b><small>'+T.role+'</small><small>Base DMG '+fmtN(T.dmg*(1+pv('drill')))+' · '+fmtN(T.rate*(1+pv('reload')))+'/s · hire from $'+round5(T.costs[0]*(1-pv('deploy')))+'</small></div></div>';});
  h+='<div class="gcard"><div class="ginfo"><b>RALLY</b><small>Calls '+(4+pk('reinf'))+'+ riflemen for '+(15+pv('tour'))+'s · cooldown '+Math.round(45*(1-pv('radio')))+'s at Lv 0</small></div></div>';
- h+='<div class="sec">BOTS</div>';BOTS.forEach(function(b,k){var un=botUnlocked(k);h+='<div class="gcard'+(un?'':' locked')+'"><div class="ginfo"><b>'+b.ic+' '+b.n+'</b><small>'+b.d+'</small><small>$'+b.cost+' in battle · up to Lv '+BOT_MAX+'</small></div><div class="gact">'+(un?'<span class="eq">READY</span>':!botRankOk(k)?'<span class="req">🔒 RANK '+b.rank+'</span>':'<button class="goldb'+(P.gold>=b.gold?'':' dis')+'" data-a="botgold" data-b="'+k+'">🪙 '+b.gold+'</button>')+'</div></div>';});
+ h+='<div class="sec">🤖 BOTS</div>';BOTS.forEach(function(b,k){var un=botUnlocked(k);h+='<div class="gcard'+(un?'':' locked')+'"><div class="ginfo"><b>'+b.ic+' '+b.n+'</b><small>'+b.d+'</small><small>$'+b.cost+' in battle · up to Lv '+BOT_MAX+'</small></div><div class="gact">'+(un?'<span class="eq">READY</span>':!botRankOk(k)?'<span class="req">🔒 RANK '+b.rank+'</span>':'<button class="goldb'+(P.gold>=b.gold?'':' dis')+'" data-a="botgold" data-b="'+k+'">🪙 '+b.gold+'</button>')+'</div></div>';});
  h+='<button class="big2" data-a="perks">COMMAND PERKS</button><button class="big2" data-a="metaback">BACK</button>';showScreen(h);
 }
 function updChip(){var el=$('rankchip');if(!el||!P)return;var show=(G.mode==='play'||G.mode==='inter'||G.mode==='ready');el.style.display=show?'flex':'none';if(!show)return;
@@ -1755,7 +1828,7 @@ function botIdx(id){for(var i=0;i<NB;i++)if(BOTS[i].id===id)return i;return -1;}
 function botUnlocked(k){var b=BOTS[k];if(!P)return b.rank<=1&&!b.gold;if(b.rank>1&&P.prestige===0&&P.rank<b.rank)return false;if(b.gold>0&&!(P.bots.unl&&P.bots.unl[b.id]))return false;return true;}
 function botRankOk(k){var b=BOTS[k];return b.rank<=1||P.prestige>0||P.rank>=b.rank;}
 function botMul(){return 1+pv('botwright');}
-function botCost(k){var b=BOTS[k],l=G.bots[k];return round5((l===0?b.cost:b.up*Math.pow(1.4,l-1))*(1-pv('cheapbots')));}
+function botCost(k){var b=BOTS[k],l=G.bots[k];return round5((l===0?b.cost:b.up*Math.pow(1.4,l-1))*(1-pv('cheapbots'))*(1-engDiscount()));}
 function bl(id){return G.bots?G.bots[botIdx(id)]||0:0;}
 function botStat(id){var L=Math.max(0,bl(id)-1),m=botMul();switch(id){
  case 'recon':return {n:2+Math.floor(L/3),bonus:.2+.03*L};
@@ -1884,7 +1957,7 @@ function attackSpecial(e,dt){
 }
 function bossGold(type){var b=BOSS_INFO[type];if(!b)return 0;P.maps.bossK=P.maps.bossK||{};var first=!P.maps.bossK[type];P.maps.bossK[type]=(P.maps.bossK[type]||0)+1;if(first)queuePop('BOSS DEFEATED!',b.n,['+'+(b.gold*3)+' Gold (first kill)'],0);return first?b.gold*3:b.gold;}
 function botsHtml(){
- var h='<div class="sec">BOTS (MACHINES THAT FIGHT FOR YOU)</div><p class="note">Bots stay for the whole run like troops. Unlock more with Rank and Gold in TROOPS &amp; BOTS on the main menu.</p>';
+ var h='<div class="sec">🤖 BOTS (MACHINES THAT FIGHT FOR YOU)</div><p class="note">Bots stay for the whole run like troops. Unlock more with Rank and Gold in TROOPS &amp; BOTS on the main menu.</p>';
  BOTS.forEach(function(b,k){var l=G.bots[k],un=botUnlocked(k),c=botCost(k);
   h+='<div class="row" style="flex-wrap:wrap"><div class="info"><b>'+b.ic+' '+b.n+(l?' · Lv '+l+'/'+BOT_MAX:'')+'</b><small>'+b.d+(l?' · '+botDesc(b.id):'')+'</small></div><div class="btns">';
   if(!un)h+='<button class="dis">🔒 '+(botRankOk(k)?b.gold+' GOLD':'RANK '+b.rank)+'</button>';
@@ -1957,7 +2030,10 @@ var MPOOL=[
  MK('combo','Reach a {n}x combo','combo',40,120,{max:1}),
  MK('ewave','Reach wave {n} in Endless','ewave',15,40,{max:1,req:15,r:1.3}),
  MK('gold','Earn {n} Gold','gold',60,600),
- MK('crate','Open {n} supply crates','crate',1,8)
+ MK('crate','Open {n} supply crates','crate',1,8),
+ MK('craft','Craft {n} weapons at the Forge','craft',3,25),
+ MK('rescue','Rescue {n} survivors','rescue',1,10,{req:1}),
+ MK('build','Finish {n} building upgrades','build',1,6)
 ];
 var MDEF={};MPOOL.forEach(function(m){MDEF[m.id]=m;});
 function mAvail(m){if(m.req&&bestCl()<m.req)return false;if(m.reqf&&!m.reqf())return false;return true;}
@@ -2052,7 +2128,11 @@ ACH.push(AF('rank','Rank & Prestige','Climbing the Ranks',[10,50,100],function()
  AF('rally','Troops & Bots','Rally Cry',[10,100,500],function(){return P.stats.rally;},'Use Rally {n} times'),
  AF('endless','Endless','Endless Survivor',[20,50,100],function(){return P.stats.ebest;},'Reach wave {n} in Endless'),
  AF('collect','Collection','Collector',[3,8,15],function(){return cosCount();},'Own {n} cosmetics'),
- AF('crates','Collection','Crate Cracker',[5,25,100],function(){return P.stats.crates;},'Open {n} supply crates'));
+ AF('crates','Collection','Crate Cracker',[5,25,100],function(){return P.stats.crates;},'Open {n} supply crates'),
+ AF('townlv','Town','Mayor',[2,4,6],function(){return P.town?P.town.b.hall:0;},'Reach Town Hall level {n}'),
+ AF('civs','Town','Growing Town',[10,25,40],function(){return P.town?popOf(P.town):0;},'Have {n} civilians'),
+ AF('crafted','Town','Master Smith',[10,100,500],function(){return P.town?P.town.crafted:0;},'Craft {n} items at the Forge'),
+ AF('rescued','Town','Lifeguard',[5,50],function(){return P.town?P.town.rescued:0;},'Rescue {n} survivors'));
 var TIER_N=['Bronze','Silver','Gold'],TIER_C=['#cd7f32','#c0c0c0','#ffd54a'];
 function achTotal(){var n=0;ACH.forEach(function(a){n+=a.tiers.length;});return n;}
 function achDone(){var n=0;ACH.forEach(function(a){n+=Math.min(a.tiers.length,P.ach[a.id]||0);});return n;}
@@ -2072,13 +2152,14 @@ function p3Level(L){if(!P)return;var ch=chapterOf(L);track('level',1,{ch:ch,L:L}
  if(P.crates.boost>0){P.crates.boost--;}achCheck();}
 function p3Wave(){track('wave',1);if(G.endless){var wv=G.wave+1;P.stats.ebest=Math.max(P.stats.ebest,wv);track('ewave',wv);if(wv%10===0&&P.crates.boost>0)P.crates.boost--;}}
 function p3Rank(r){if(r%25===0)addCrate('elite',1);else if(r%5===0)addCrate('std',1);}
-function p3Tick(dt){if(!P)return;if(G.mode==='play'||G.mode==='inter')P.stats.time+=dt;achT-=dt;if(achT<=0){achT=2;achCheck();}}
+var profFlushT=0;
+function p3Tick(dt){if(!P)return;profFlushT+=dt;if(profDirty&&profFlushT>8){profFlushT=0;saveProfile();}if(G.mode==='play'||G.mode==='inter')P.stats.time+=dt;achT-=dt;if(achT<=0){achT=2;achCheck();}}
 function boostOn(){return P&&P.crates&&P.crates.boost>0;}
 function favGun(){var b=null,k=0;WEAPONS.forEach(function(w){if((P.mast[w.id]||0)>k){k=P.mast[w.id];b=w;}});return b?b.full+' ('+k+' kills)':'—';}
 function fmtTime(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+'h '+m+'m';}
-function menuBadges(){return {missions:missionsClaimable(),crates:cratesOwned(),ach:P.achNew||0,login:loginNext()?1:0,perks:P.pp};}
+function menuBadges(){return {town:townBadge(),missions:missionsClaimable(),crates:cratesOwned(),ach:P.achNew||0,login:loginNext()?1:0,perks:perksBuyable()};}
 /* tutorial (fresh players, first level only) */
-var TUT=[['🎯','AIM & FIRE','Drag anywhere to aim. Hold to fire. Zombies that reach the wall hurt it.'],['🔫','GUNS','Your 4 loadout guns are on the bottom bar. Tap one to buy or switch. Upgrade in the ARMORY between waves.'],['🪖','TROOPS, RALLY & REPAIR','Hire troops in the Armory, tap RALLY when it gets busy, and REPAIR the wall with cash.']];
+var TUT=[['🎯','AIM & FIRE','Drag anywhere to aim. Hold to fire. Zombies that reach the wall hurt it.'],['🔫','GUNS','Your 4 loadout guns are on the bottom bar. Tap one to buy or switch. Upgrade in the ARMORY between waves.'],['🪖','TROOPS, RALLY & REPAIR','Hire troops in the Armory, tap RALLY when it gets busy, and REPAIR the wall with cash.'],['🏘','BEHIND THE WALL','Your civilians farm, mine and forge. Every soldier needs a weapon from the Forge, so visit BEHIND THE WALL on the menu between battles.']];
 function tutShow(){var el=$('tut');if(!el)return;var s=TUT[G.tutStep];el.innerHTML='<div class="tbox"><div class="ti">'+s[0]+'</div><b>'+s[1]+'</b><p>'+s[2]+'</p><div class="tdots">'+TUT.map(function(x,i){return '<i class="'+(i===G.tutStep?'on':'')+'"></i>';}).join('')+'</div><div class="tb"><button data-t="skip">SKIP</button><button data-t="next" class="go">'+(G.tutStep<TUT.length-1?'NEXT ▶':'LET\'S GO!')+'</button></div></div>';el.className='show';}
 function tutStart(){if(window.__noTut)return false;if(!P||P.tut||P.stats.kills>30||P.rank>2||P.prestige){if(P&&!P.tut){P.tut=true;profDirty=true;}return false;}G.tutOn=true;G.tutStep=0;tutShow();return true;}
 function tutAct(a){if(!G.tutOn)return;if(a==='next'&&G.tutStep<TUT.length-1){G.tutStep++;tutShow();sfx('click');return;}G.tutOn=false;P.tut=true;saveProfile();var el=$('tut');if(el)el.className='';sfx('click');}
@@ -2122,7 +2203,7 @@ function showCustomize(){var h=profHeader()+'<h2>CUSTOMIZE</h2><p class="small">
   h+='<button class="skin'+(P.skin===s.id?' sel':'')+(own||s.gold>0?'':' dis')+'" data-a="skin" data-b="'+s.id+'"><i style="background:'+s.h+';border-color:'+s.b+'"></i>'+s.n+(own?'':s.crate?' <small>crate</small>':' · 🪙 '+s.gold)+'</button>';});
  h+='</div><button class="big2" data-a="menu">◀ BACK</button>';showScreen(h);}
 function showStats(){var s=P.stats,bks=0;for(var k in P.maps.bossK)bks+=P.maps.bossK[k];
- var rows=[['Total kills',s.kills],['Playtime',fmtTime(s.time)],['Favorite gun',favGun()],['Bosses slain',s.bosses+' ('+bks+' chapter bosses)'],['Highest Endless wave',s.ebest||'—'],['Levels cleared',s.levels],['Waves cleared',s.waves],['Gold earned',s.gold],['XP earned',Math.floor(s.xp)],['Rallies',s.rally],['Troops hired',s.hires],['Bots bought',s.botb],['Missions done',s.missions],['Crates opened',s.crates],['Achievements',achDone()+' / '+achTotal()],['Login weeks completed',s.cycles]];
+ var rows=[['Total kills',s.kills],['Playtime',fmtTime(s.time)],['Favorite gun',favGun()],['Bosses slain',s.bosses+' ('+bks+' chapter bosses)'],['Highest Endless wave',s.ebest||'—'],['Levels cleared',s.levels],['Waves cleared',s.waves],['Gold earned',s.gold],['XP earned',Math.floor(s.xp)],['Rallies',s.rally],['Troops hired',s.hires],['Bots bought',s.botb],['Missions done',s.missions],['Crates opened',s.crates],['Achievements',achDone()+' / '+achTotal()],['Login weeks completed',s.cycles],['Civilians',popOf(P.town)],['Weapons crafted',P.town.crafted],['Survivors rescued',P.town.rescued]];
  var h=profHeader()+'<h2>STATS</h2><div class="stgrid">'+rows.map(function(r){return '<div><small>'+r[0]+'</small><b>'+r[1]+'</b></div>';}).join('')+'</div><button class="big2" data-a="menu">◀ BACK</button>';showScreen(h);}
 function sanitizeP3(p,o){
  var om=o&&o.missions&&typeof o.missions==='object'?o.missions:{},M={dk:0,d:[],rr:0,wk:0,w:[],login:{last:0,idx:0}};
@@ -2137,7 +2218,165 @@ function sanitizeP3(p,o){
  if(cs.own&&typeof cs.own==='object')COS.forEach(function(c){if(c.k!=='skin'&&c.rar!=='base'&&cs.own[c.id]===true)p.cos.own[c.id]=true;});
  function okSel(id,k){var c=COSD[id];return c&&c.k===k&&(c.rar==='base'||p.cos.own[id]);}
  if(okSel(cs.wall,'wall'))p.cos.wall=cs.wall;if(okSel(cs.troop,'troop'))p.cos.troop=cs.troop;if(okSel(cs.uc,'camo'))p.cos.uc=cs.uc;
- p.tut=!!(o&&o.tut);p.v=2;}
+ p.tut=!!(o&&o.tut);p.v=3;
+ var tw=o&&o.town?sanitizeTown(o.town):null;if(!tw){if(o&&typeof o==='object'&&(o.v>=1||o.rank>1)&&((o.stats&&o.stats.kills>0)||o.rank>1||o.prestige>0))tw=migrateTown(p,null);else{tw=defTown();tw.t=CLOCK.now();}}p.town=tw;}
+
+/* ================= PHASE 4: BEHIND THE WALL (TOWN) ================= */
+// Chain: civilians → food/wood/iron/gold → Forge crafts weapons → weapons arm troops.
+// Production runs on game time while the app is open and catches up from a saved timestamp when it was closed (max 8h).
+var TOWN_CAP_S=8*3600,CIV_EVERY=600;
+var TJOBS={farmer:{n:'Farmer',b:'farm',i:'🌾'},wood:{n:'Woodcutter',b:'lumber',i:'🪓'},miner:{n:'Miner',b:'mine',i:'⛏'},merchant:{n:'Merchant',b:'market',i:'💰'},smith:{n:'Blacksmith',b:'forge',i:'🔨'},
+ engineer:{n:'Engineer',b:'workshop',i:'🔧'},medic:{n:'Medic',b:'clinic',i:'⛑'},trainer:{n:'Trainer',b:'barracks',i:'🎖'},scientist:{n:'Scientist',b:'lab',i:'🔬'},builder:{n:'Builder',b:'hall',i:'🏗'}};
+var JOB_IDS=Object.keys(TJOBS);
+var TBLD=[
+ {id:'hall',n:'Town Hall',d:'Town level. Higher levels allow bigger buildings. Builders work here.',job:'builder',max:6,c:[60,30,80],col:'#8a6a4a',roof:'#b8352a'},
+ {id:'house',n:'Houses',d:'+4 civilians housed per level.',job:null,max:10,c:[40,10,20],col:'#9a8060',roof:'#6b4a2a'},
+ {id:'farm',n:'Farm',d:'Farmers grow food. Every civilian eats.',job:'farmer',max:10,c:[25,5,10],col:'#7a9a40',roof:'#c9a040'},
+ {id:'lumber',n:'Lumber Camp',d:'Woodcutters bring wood.',job:'wood',max:10,c:[15,10,10],col:'#6b4a2a',roof:'#3d6b2a'},
+ {id:'mine',n:'Scrap Mine',d:'Miners dig iron and scrap.',job:'miner',max:10,c:[35,5,15],col:'#5a5f66',roof:'#3a3d42'},
+ {id:'market',n:'Market',d:'Merchants sell wood & food for Gold.',job:'merchant',max:10,c:[40,20,0],col:'#a07a3a',roof:'#d9a030',need:1},
+ {id:'forge',n:'Forge',d:'Blacksmiths craft troop weapons and gun parts.',job:'smith',max:10,c:[40,40,40],col:'#4a3d36',roof:'#2a2420'},
+ {id:'workshop',n:'Workshop',d:'Engineers make bots cheaper (-3% each, max -30%).',job:'engineer',max:8,c:[50,50,80],col:'#4a5560',roof:'#7fd4ff',need:2},
+ {id:'clinic',n:'Clinic',d:'Medics save soldiers and recover their weapons when the wall falls.',job:'medic',max:8,c:[40,30,60],col:'#e8eef2',roof:'#b8352a',need:2},
+ {id:'barracks',n:'Barracks',d:'Trainers drill troops: +2.5% troop damage each (max +30%).',job:'trainer',max:8,c:[60,40,90],col:'#55684a',roof:'#3b4d33',need:3},
+ {id:'lab',n:'Lab',d:'Scientists make research points for the Lab tree.',job:'scientist',max:8,c:[60,60,120],col:'#d8e0ea',roof:'#5ab0ff',need:3}
+];
+var TBD={};TBLD.forEach(function(b){TBD[b.id]=b;});
+var RECIPES=[{id:'rifle',n:'Rifle (M16)',for:'Rifleman',i:'🔫',iron:6,wood:3,gold:10,t:90,f:1},{id:'lmg',n:'LMG (M249)',for:'Machine Gunner',i:'🔫',iron:14,wood:4,gold:30,t:180,f:2},
+ {id:'launcher',n:'Launcher (M79)',for:'Grenadier',i:'💣',iron:12,wood:8,gold:40,t:220,f:3},{id:'sniper',n:'Sniper Rifle (M24)',for:'Sniper',i:'🎯',iron:18,wood:6,gold:60,t:260,f:4},
+ {id:'parts',n:'Gun Parts',for:'unlocking Gold guns',i:'⚙',iron:5,wood:2,gold:5,t:60,f:1}];
+var RCP={};RECIPES.forEach(function(r){RCP[r.id]=r;});
+var TROOP_W=['rifle','lmg','launcher','sniper'];
+var RESEARCH=[{id:'tools',n:'Better Tools',d:'+10% food, wood & iron',max:5},{id:'smithing',n:'Master Smithing',d:'+15% crafting speed',max:5},{id:'trade',n:'Trade Routes',d:'+15% market Gold',max:5},
+ {id:'medicine',n:'Field Medicine',d:'Fewer soldiers & weapons lost',max:3},{id:'drill',n:'Combat Drills',d:'+5% troop damage',max:5},{id:'homes',n:'Bunk Beds',d:'+2 housing',max:5}];
+function rsCost(id,l){return Math.round(20*Math.pow(l+1,1.6));}
+function defTown(){return {v:1,t:0,civ:{idle:1,farmer:2,wood:1,miner:1,smith:1},b:{hall:1,house:1,farm:1,lumber:1,mine:1,forge:1},res:{food:30,wood:20,iron:15,rp:0},stock:{rifle:2,lmg:0,launcher:0,sniper:0,parts:0},dep:[0,0,0,0],
+ q:[],bq:null,rs:{},jx:{},dmg:{},civT:0,newC:0,tip:0,crafted:0,rescued:0,fed:1};}
+function TW(){return P.town;}
+function popOf(T){var n=T.civ.idle||0;JOB_IDS.forEach(function(j){n+=T.civ[j]||0;});return n;}
+function housing(T){return 4+4*(T.b.house||0)+2*(T.rs.homes||0);}
+function slots(T,j){var b=TJOBS[j].b;return 2*(T.b[b]||0);}
+function jobLv(T,j){return Math.min(10,Math.floor(Math.sqrt((T.jx[j]||0)/300)));}
+function townLv(){return P&&P.town?P.town.b.hall||1:1;}
+function bMaxLv(T,id){return Math.min(TBD[id].max,id==='hall'?6:T.b.hall*2);}
+function bCost(id,l){var c=TBD[id].c,m=Math.pow(1.55,l);return {wood:Math.round(c[0]*m),iron:Math.round(c[1]*m),gold:Math.round(c[2]*m)};}
+function bTime(T,id,l){return Math.round(45*Math.pow(l+1,1.35)/(1+.35*(T.civ.builder||0)));}
+function rate(T,j){var n=T.civ[j]||0;if(!n)return 0;var b=TJOBS[j].b,l=T.b[b]||0;if(!l)return 0;return n*(1+.15*(l-1))*(1+.05*jobLv(T,j))*(T.dmg[b]>0?.5:1)*(T.fed?1:.5);}
+function townRates(T){var tools=1+.1*(T.rs.tools||0);return {food:3*rate(T,'farmer')*tools-.5*popOf(T),wood:2*rate(T,'wood')*tools,iron:1.5*rate(T,'miner')*tools,
+ gold:.9*rate(T,'merchant')*(1+.15*(T.rs.trade||0)),sell:1*rate(T,'merchant'),rp:.5*rate(T,'scientist')};}
+function craftSpeed(T){var s=T.civ.smith||0;if(!s||!(T.b.forge>0))return 0;return s*(1+.1*(T.b.forge-1))*(1+.05*jobLv(T,'smith'))*(1+.15*(T.rs.smithing||0))*(T.dmg.forge>0?.5:1);}
+function stockCap(T){return 6+4*(T.b.forge||0);}
+// one simulation step of dt seconds (dt<=60)
+function townStep(T,dt){var m=dt/60,R=townRates(T),k;
+ T.res.food=Math.max(0,T.res.food+R.food*m);T.fed=T.res.food>0||R.food>=0?1:0;
+ T.res.wood+=R.wood*m;T.res.iron+=R.iron*m;T.res.rp+=R.rp*m;
+ if(R.sell>0){var can=Math.min(1,T.res.wood/(R.sell*m+1e-9));var sold=R.sell*m*can;T.res.wood-=sold;var g=R.gold*m*can;T.gAcc=(T.gAcc||0)+g;if(T.gAcc>=1){var gi=Math.floor(T.gAcc);T.gAcc-=gi;P.gold+=gi;P.stats.gold+=gi;}}
+ JOB_IDS.forEach(function(j){if(T.civ[j])T.jx[j]=(T.jx[j]||0)+T.civ[j]*m;});
+ for(k in T.dmg){if(T.dmg[k]>0){T.dmg[k]-=dt*(1+.5*(T.civ.builder||0));if(T.dmg[k]<=0)delete T.dmg[k];}}
+ if(T.bq){T.bq.t-=dt;if(T.bq.t<=0){var bid=T.bq.b;T.b[bid]=(T.b[bid]||0)+1;T.bq=null;T.newC++;townEv('build');if(!T.silent)queuePop('BUILDING DONE',TBD[bid].n+' Lv '+T.b[bid],['Behind the Wall'],0);}}
+ var sp=craftSpeed(T);if(sp>0&&T.q.length){var c=T.q[0];c.p+=dt*sp;var rc=RCP[c.id];if(c.p>=rc.t){T.q.shift();T.stock[c.id]=(T.stock[c.id]||0)+1;T.crafted++;T.newC++;townEv('craft');}}
+ T.civT+=dt;if(T.civT>=CIV_EVERY){T.civT=0;if(popOf(T)<housing(T)&&T.fed){T.civ.idle++;T.newC++;}}
+}
+function townEv(e){if(P&&!P.town.silent)track(e,1);}
+function townRun(sec){var T=P.town;while(sec>0){var d=Math.min(60,sec);townStep(T,d);sec-=d;}}
+var townAcc=0;
+function pauseTown(){townAcc=0;if(P&&P.town)P.town.t=CLOCK.now();}
+function townTick(dt){if(!P||!P.town)return;townAcc+=dt;if(townAcc>=1){townRun(townAcc);townAcc=0;P.town.t=CLOCK.now();profDirty=true;}}
+function townCatchUp(){if(!P||!P.town)return 0;var T=P.town,now=CLOCK.now();if(!T.t||!isFinite(T.t)){T.t=now;return 0;}
+ var el=(now-T.t)/1000;T.t=now;if(!(el>0))return 0;el=Math.min(el,TOWN_CAP_S);var before={f:T.res.food,w:T.res.wood,i:T.res.iron,g:P.gold,c:T.crafted,p:popOf(T)};
+ T.silent=1;townRun(el);T.silent=0;
+ if(el>=120)queuePop('WHILE YOU WERE AWAY',fmtTime(el)+(el>=TOWN_CAP_S?' (8h max)':''),['+'+Math.round(T.res.wood-before.w)+' wood','+'+Math.round(T.res.iron-before.i)+' iron','+'+(P.gold-before.g)+' Gold','+'+(T.crafted-before.c)+' crafted','+'+(popOf(T)-before.p)+' civilians'],0);
+ return el;}
+function canAfford(T,c){return T.res.wood>=c.wood&&T.res.iron>=c.iron&&P.gold>=c.gold;}
+function upgradeB(id){var T=P.town,b=TBD[id];if(!b||T.bq)return false;var l=T.b[id]||0;if(l>=bMaxLv(T,id)||(b.need&&T.b.hall<b.need))return false;var c=bCost(id,l);if(!canAfford(T,c)){sfx('deny');return false;}
+ T.res.wood-=c.wood;T.res.iron-=c.iron;P.gold-=c.gold;T.bq={b:id,t:bTime(T,id,l),tot:bTime(T,id,l)};sfx('level');saveProfile();return true;}
+function assign(j,d){var T=P.town;if(!TJOBS[j])return false;if(d>0){if(T.civ.idle<=0||(T.civ[j]||0)>=slots(T,j))return false;T.civ.idle--;T.civ[j]=(T.civ[j]||0)+1;}else{if(!(T.civ[j]>0))return false;T.civ[j]--;T.civ.idle++;}sfx('click');profDirty=true;return true;}
+function craft(id){var T=P.town,r=RCP[id];if(!r||(T.b.forge||0)<r.f)return false;if(T.q.length>=3+(T.b.forge||0)){sfx('deny');return false;}
+ var inQ=T.q.filter(function(q){return q.id===id;}).length;if(id!=='parts'&&(T.stock[id]||0)+inQ>=stockCap(T)){sfx('deny');return false;}
+ if(T.res.iron<r.iron||T.res.wood<r.wood||P.gold<r.gold){sfx('deny');return false;}T.res.iron-=r.iron;T.res.wood-=r.wood;P.gold-=r.gold;T.q.push({id:id,p:0});sfx('click');saveProfile();return true;}
+function research(id){var T=P.town,d=null;RESEARCH.forEach(function(x){if(x.id===id)d=x;});if(!d)return false;var l=T.rs[id]||0;if(l>=d.max||!(T.b.lab>0))return false;var c=rsCost(id,l);if(T.res.rp<c){sfx('deny');return false;}T.res.rp-=c;T.rs[id]=l+1;sfx('level');saveProfile();return true;}
+function townAssignAuto(){var T=P.town,pri=['farmer','wood','miner','smith','merchant','builder','scientist','engineer','medic','trainer'],guard=0;
+ while(T.civ.idle>0&&guard++<200){var R=townRates(T),pick=null;if(R.food<.3)pick='farmer';
+  if(!pick)for(var i=0;i<pri.length;i++){var j=pri[i];if((T.civ[j]||0)<slots(T,j)){if(j==='farmer'&&R.food>2)continue;pick=j;break;}}
+  if(!pick)break;if(!assign(pick,1))break;}return true;}
+function townAuto(want){var T=P.town;townAssignAuto();
+ if(!T.bq){var order=['house','farm','forge','mine','lumber','market','hall','clinic','barracks','workshop','lab'];for(var i=0;i<order.length;i++){var id=order[i],l=T.b[id]||0;if(l<bMaxLv(T,id)&&!(TBD[id].need&&T.b.hall<TBD[id].need)){var c=bCost(id,l);if(canAfford(T,c)&&P.gold-c.gold>150){upgradeB(id);break;}}}}
+ (want||TROOP_W).forEach(function(id){if(T.q.length<2)craft(id);});}
+// troops need weapons from the stockpile
+function syncDep(){if(!P||!P.town)return;var T=P.town;for(var t=0;t<4;t++){var d=T.dep[t]||0,n=G.tr[t]||0;if(d>n)T.stock[TROOP_W[t]]=(T.stock[TROOP_W[t]]||0)+(d-n);T.dep[t]=n;}}
+function weaponOk(t){return P&&P.town&&(P.town.stock[TROOP_W[t]]||0)>0;}
+function useWeapon(t){var T=P.town;T.stock[TROOP_W[t]]--;T.dep[t]=(T.dep[t]||0)+1;profDirty=true;}
+function lossOnBreach(){if(!P||!P.town)return {lost:0,rec:0};var T=P.town,med=(T.civ.medic||0)*(T.b.clinic>0?1:0),lossP=Math.max(.06,.2-.02*med-.05*(T.rs.medicine||0)),recP=Math.min(.9,.4+.08*med+.1*(T.rs.medicine||0)),lost=0,rec=0;
+ for(var t=0;t<4;t++){var n=G.tr[t];for(var k=0;k<n;k++){if(Math.random()<lossP){G.tr[t]--;T.dep[t]--;lost++;if(Math.random()<recP){T.stock[TROOP_W[t]]++;rec++;}}}}
+ var ids=TBLD.filter(function(b){return (T.b[b.id]||0)>0&&b.id!=='hall';}).map(function(b){return b.id;});var hit=ids.length?ids[Math.floor(Math.random()*ids.length)]:null;if(hit)T.dmg[hit]=300;
+ return {lost:lost,rec:rec,hit:hit};}
+function trainerBonus(){if(!P||!P.town||!(P.town.b.barracks>0))return 0;return Math.min(.3,.025*(P.town.civ.trainer||0))+.05*(P.town.rs.drill||0);}
+function engDiscount(){if(!P||!P.town||!(P.town.b.workshop>0))return 0;return Math.min(.3,.03*(P.town.civ.engineer||0));}
+function partsFor(i){var w=WEAPONS[i];return w.gold>0?w.tier*2:0;}
+function townBadge(){if(!P||!P.town)return 0;var T=P.town,n=(T.civ.idle||0)+(T.newC||0);if(!T.bq)n+=0;if((T.civ.smith||0)>0&&!T.q.length)n++;return n;}
+// rescue events: a survivor runs for the wall; zombies that touch them kill them
+function survSpawn(){if(!P||!P.town||G.endless&&G.wave<1)return;G.surv=G.surv||[];G.surv.push({x:rnd(W*.15,W*.85),y:-10,sp:rnd(55,75),t:0,dead:0});addBanner('SURVIVOR SPOTTED','COVER THEM!','#7be28f',1.6);sfx('intro');}
+function updSurv(dt){if(!G.surv||!G.surv.length)return;for(var i=G.surv.length-1;i>=0;i--){var s=G.surv[i];s.t+=dt;if(s.dead){s.dead+=dt;if(s.dead>1.2)G.surv.splice(i,1);continue;}
+  s.y+=s.sp*dt;s.x+=Math.sin(s.t*3)*12*dt;
+  for(var k=0;k<enemies.length;k++){var e=enemies[k];if(!e.dead&&Math.abs(e.x-s.x)<e.r+7&&Math.abs(e.y-s.y)<e.r+9){s.dead=.01;addBanner('SURVIVOR LOST','','#ff7a6a',1.2);break;}}
+  if(!s.dead&&s.y>=wallY-6){G.surv.splice(i,1);var T=P.town;if(popOf(T)<housing(T)){T.civ.idle++;T.newC++;}else addGold(25);T.rescued++;track('rescue',1);addBanner('SURVIVOR RESCUED',popOf(T)<=housing(T)?'+1 CIVILIAN':'NO ROOM · +25 GOLD','#7be28f',1.6);sfx('claim');}}}
+function drawCiv(c,x,y,col,t,scale,help){c.save();c.translate(x,y);c.scale(scale||1,scale||1);var lg=Math.sin(t*10)*3;
+ c.strokeStyle='#2a2420';c.lineWidth=2;c.beginPath();c.moveTo(-2,6);c.lineTo(-2+lg,12);c.moveTo(2,6);c.lineTo(2-lg,12);c.stroke();
+ c.fillStyle=col;c.fillRect(-4,-3,8,10);c.fillStyle='#e0b48a';circ(c,0,-6,3.6);if(help){c.fillStyle='#fff';c.font='bold 9px sans-serif';c.textAlign='center';c.fillText('HELP!',0,-13);}c.restore();}
+function drawSurv(c){if(!G.surv)return;for(var i=0;i<G.surv.length;i++){var s=G.surv[i];if(s.dead){c.globalAlpha=Math.max(0,1-s.dead);}drawCiv(c,s.x,s.y,'#d9822b',s.t,1.5,!s.dead);c.globalAlpha=1;}}
+var CIV_COLS=['#5a7a9a','#9a5a5a','#7a9a5a','#9a8a5a','#7a5a9a','#5a9a8a'];
+function drawBuilding(c,b,x,y,w,h,lv,dmg){c.fillStyle='rgba(0,0,0,.3)';c.fillRect(x+3,y+h-3,w,5);c.fillStyle=lv>0?b.col:'rgba(120,120,120,.35)';c.fillRect(x,y,w,h);
+ c.fillStyle=lv>0?b.roof:'rgba(90,90,90,.4)';c.beginPath();c.moveTo(x-3,y);c.lineTo(x+w/2,y-h*.55);c.lineTo(x+w+3,y);c.closePath();c.fill();
+ if(lv>0){c.fillStyle='rgba(30,20,10,.8)';c.fillRect(x+w/2-3,y+h-9,6,9);c.fillStyle='#ffe9a0';c.fillRect(x+3,y+4,5,4);c.fillRect(x+w-8,y+4,5,4);
+  if(b.id==='forge'){c.fillStyle='#ff8a2a';c.fillRect(x+w-10,y-h*.5,5,8);}if(b.id==='farm'){c.fillStyle='#c9b040';for(var q=0;q<4;q++)c.fillRect(x-14+q*4,y+h-6,2,6);}
+  if(dmg){c.fillStyle='rgba(255,80,40,.5)';c.fillRect(x,y,w,h);c.fillStyle='#ff9a3a';c.font='bold 9px sans-serif';c.textAlign='center';c.fillText('🔥',x+w/2,y+h/2+3);}}}
+// town scene: used for the Town screen header and the strip behind the gunner
+function drawTownScene(c,x0,y0,w,h,t,full){var T=P&&P.town;if(!T)return;var list=TBLD.filter(function(b){return full||(T.b[b.id]||0)>0;}),n=list.length,bw=Math.min(46,w/(n+1)*.8),gap=(w-n*bw)/(n+1),bh=Math.min(30,h*.42);
+ if(full){var g=c.createLinearGradient(0,y0,0,y0+h);g.addColorStop(0,'#2a3a4a');g.addColorStop(.55,'#4a5a3a');g.addColorStop(1,'#3a4a2a');c.fillStyle=g;c.fillRect(x0,y0,w,h);
+  c.fillStyle='#8a8478';c.fillRect(x0,y0,w,10);c.fillStyle='#6b665c';for(var q=0;q<w;q+=22)c.fillRect(x0+q,y0+2,18,5);}
+ var gy=y0+h*(full?.62:.55);c.fillStyle=full?'#6e5e3e':'rgba(110,94,62,.5)';c.fillRect(x0,gy+bh+2,w,full?8:5);
+ list.forEach(function(b,i){var bx=x0+gap+i*(bw+gap);drawBuilding(c,b,bx,gy,bw,bh,T.b[b.id]||0,T.dmg[b.id]>0);
+  if(full){c.fillStyle='#fff';c.font='bold 8px sans-serif';c.textAlign='center';c.fillText((T.b[b.id]||0)>0?('Lv'+T.b[b.id]):'—',bx+bw/2,gy+bh+16);}});
+ var pop=Math.min(popOf(T),full?24:12);for(var k=0;k<pop;k++){var sp=18+(k*7)%15,ph=k*1.7,px=x0+((t*sp+ph*90)%(w+40))-20;if(k%2)px=x0+w-((t*sp+ph*90)%(w+40))+20;drawCiv(c,px,gy+bh+(full?4:2)-((k%3)*2),CIV_COLS[k%CIV_COLS.length],t+ph,full?1.1:.85);}}
+function drawTownStrip(c){if(!P||!P.town)return;var top=wallY+WALL_T+4,bot=H-8;if(bot-top<40)return;var h=Math.min(70,bot-top);drawTownScene(c,0,bot-h,W,h,(G.time||0)+(G.frame||0)*0,false);}
+// screens
+var townTab='bld';
+function resChip(i,v,label){return '<span class="rchip"><b>'+i+'</b>'+Math.floor(v)+(label?'<small>'+label+'</small>':'')+'</span>';}
+function townHead(){var T=P.town,R=townRates(T);return '<canvas id="townc" class="townc" width="720" height="260"></canvas><div class="rrow">'+resChip('🌾',T.res.food,(R.food>=0?'+':'')+R.food.toFixed(1)+'/m')+resChip('🪵',T.res.wood,'+'+R.wood.toFixed(1)+'/m')+resChip('⛓',T.res.iron,'+'+R.iron.toFixed(1)+'/m')+resChip('🪙',P.gold,'+'+R.gold.toFixed(1)+'/m')+resChip('🔬',T.res.rp,'RP')+'</div>'+
+ '<div class="rrow">'+resChip('👥',popOf(T),'/'+housing(T)+' · '+(T.civ.idle||0)+' idle')+RECIPES.map(function(r){return resChip(r.i,T.stock[r.id]||0,r.id);}).join('')+'</div>'+(T.fed?'':'<p class="warnp">⚠ NO FOOD: everyone works at half speed and nobody new arrives. Assign more Farmers!</p>');}
+function showTown(){var T=P.town;T.newC=0;var h='<h2>BEHIND THE WALL</h2>'+townHead();
+ if(!T.tip)h+='<div class="tip"><b>HOW THE TOWN WORKS</b><p>Civilians work jobs → Farms feed them, Lumber & Mines bring wood and iron, Merchants earn Gold → the <b>Forge</b> turns iron, wood &amp; Gold into weapons → <b>every soldier you hire needs a weapon</b> from this stockpile.</p><button data-a="towntip">GOT IT</button></div>';
+ h+='<div class="tabs"><button class="'+(townTab==='bld'?'eq':'')+'" data-a="ttab" data-b="0">BUILD</button><button class="'+(townTab==='jobs'?'eq':'')+'" data-a="ttab" data-b="1">JOBS</button><button class="'+(townTab==='forge'?'eq':'')+'" data-a="ttab" data-b="2">FORGE</button><button class="'+(townTab==='lab'?'eq':'')+'" data-a="ttab" data-b="3">LAB</button></div>';
+ if(townTab==='bld'){if(T.bq){var pc=Math.floor((1-T.bq.t/T.bq.tot)*100);h+='<div class="mcard ready"><div class="mi"><b>Building '+TBD[T.bq.b].n+' → Lv '+((T.b[T.bq.b]||0)+1)+'</b><div class="xpbar sm"><i style="width:'+pc+'%"></i><span>'+Math.ceil(T.bq.t)+'s left</span></div></div></div>';}
+  TBLD.forEach(function(b){var l=T.b[b.id]||0,mx=bMaxLv(T,b.id),c=bCost(b.id,l),lock=b.need&&T.b.hall<b.need;
+   h+='<div class="row"><div class="info"><b>'+b.n+' · Lv '+l+(T.dmg[b.id]>0?' <span class="bad">DAMAGED</span>':'')+'</b><small>'+b.d+'</small></div><div class="btns">'+(lock?'<button class="dis">🔒 HALL '+b.need+'</button>':l>=mx?'<button class="dis">'+(l>=b.max?'MAX':'NEEDS HALL '+(Math.ceil((l+1)/2))+'')+'</button>':'<button class="'+(canAfford(T,c)&&!T.bq?'':'dis')+'" data-a="tbuild" data-b="'+b.id+'">'+(l?'UPGRADE':'BUILD')+' 🪵'+c.wood+' ⛓'+c.iron+' 🪙'+c.gold+' · '+bTime(T,b.id,l)+'s</button>')+'</div></div>';});}
+ else if(townTab==='jobs'){h+='<button class="big2" data-a="tauto">AUTO-ASSIGN IDLE ('+(T.civ.idle||0)+')</button>';JOB_IDS.forEach(function(j){var J=TJOBS[j],sl=slots(T,j);
+  h+='<div class="row"><div class="info"><b>'+J.i+' '+J.n+' · '+(T.civ[j]||0)+'/'+sl+'</b><small>'+TBD[J.b].n+(sl?'':' (build it first)')+' · skill Lv '+jobLv(T,j)+'</small></div><div class="btns"><button class="'+(T.civ[j]>0?'':'dis')+'" data-a="tjob" data-b="'+j+'_-1">−</button><button class="'+(T.civ.idle>0&&(T.civ[j]||0)<sl?'':'dis')+'" data-a="tjob" data-b="'+j+'_1">+</button></div></div>';});}
+ else if(townTab==='forge'){var sp=craftSpeed(T);h+='<p class="small">'+(sp?'Blacksmiths at work: '+sp.toFixed(1)+'x speed':'⚠ No Blacksmiths: assign one in JOBS to craft')+' · Armory holds '+stockCap(T)+' of each weapon</p>';
+  T.q.forEach(function(q,i){var r=RCP[q.id],pc=Math.floor(q.p/r.t*100);h+='<div class="mcard'+(i===0?' ready':'')+'"><div class="mi"><b>'+r.i+' '+r.n+(i===0?' · forging':' · queued')+'</b><div class="xpbar sm"><i style="width:'+pc+'%"></i><span>'+(sp&&i===0?Math.ceil((r.t-q.p)/sp)+'s':'waiting')+'</span></div></div></div>';});
+  RECIPES.forEach(function(r){var ok=(T.b.forge||0)>=r.f;h+='<div class="row"><div class="info"><b>'+r.i+' '+r.n+' · '+(T.stock[r.id]||0)+' in stock</b><small>For '+r.for+' · ⛓'+r.iron+' 🪵'+r.wood+' 🪙'+r.gold+' · '+r.t+'s</small></div><div class="btns">'+(ok?'<button class="'+(T.res.iron>=r.iron&&T.res.wood>=r.wood&&P.gold>=r.gold?'':'dis')+'" data-a="tcraft" data-b="'+r.id+'">CRAFT</button>':'<button class="dis">🔒 FORGE '+r.f+'</button>')+'</div></div>';});}
+ else{if(!(T.b.lab>0))h+='<p class="small">Build a Lab (Town Hall 3) and assign Scientists to earn research points.</p>';RESEARCH.forEach(function(d){var l=T.rs[d.id]||0,c=rsCost(d.id,l);h+='<div class="row"><div class="info"><b>'+d.n+' · '+l+'/'+d.max+'</b><small>'+d.d+'</small></div><div class="btns">'+(l>=d.max?'<button class="dis">MAX</button>':'<button class="'+(T.res.rp>=c&&T.b.lab>0?'':'dis')+'" data-a="tres" data-b="'+d.id+'">🔬 '+c+'</button>')+'</div></div>';});}
+ h+=G.mode==='townb'?'<button class="big2" data-a="townback">◀ BACK TO ARMORY</button>':'<button class="big2" data-a="menu">◀ BACK</button>';showScreen(h);townOpen=true;drawTownCanvas();}
+function drawTownCanvas(){var cv=$('townc');if(!cv||!cv.getContext)return;var c=cv.getContext('2d');if(!c)return;c.setTransform(2,0,0,2,0,0);drawTownScene(c,0,0,360,130,performance.now()/1000,true);}
+function sanitizeTown(o){var T=defTown();if(!o||typeof o!=='object')return null;
+ T.t=num(o.t,0,0,CLOCK.now()+864e5);if(T.t>CLOCK.now())T.t=CLOCK.now();
+ T.b={};TBLD.forEach(function(b){var v=o.b&&o.b[b.id];T.b[b.id]=Math.round(num(v,0,0,b.max));});T.b.hall=Math.max(1,T.b.hall);
+ T.civ={idle:Math.round(num(o.civ&&o.civ.idle,0,0,500))};JOB_IDS.forEach(function(j){T.civ[j]=Math.round(num(o.civ&&o.civ[j],0,0,500));});
+ ['food','wood','iron','rp'].forEach(function(k){T.res[k]=num(o.res&&o.res[k],0,0,1e9);});
+ RECIPES.forEach(function(r){T.stock[r.id]=Math.round(num(o.stock&&o.stock[r.id],0,0,9999));});
+ T.dep=[0,1,2,3].map(function(t){return Math.round(num(o.dep&&o.dep[t],0,0,99));});
+ T.q=Array.isArray(o.q)?o.q.filter(function(q){return q&&RCP[q.id];}).slice(0,13).map(function(q){return {id:q.id,p:num(q.p,0,0,RCP[q.id].t)};}):[];
+ T.bq=o.bq&&TBD[o.bq.b]?{b:o.bq.b,t:num(o.bq.t,0,0,1e6),tot:num(o.bq.tot,1,1,1e6)}:null;
+ RESEARCH.forEach(function(d){var v=o.rs&&o.rs[d.id];if(v)T.rs[d.id]=Math.round(num(v,0,0,d.max));});
+ JOB_IDS.forEach(function(j){var v=o.jx&&o.jx[j];if(v)T.jx[j]=num(v,0,0,1e9);});
+ TBLD.forEach(function(b){var v=o.dmg&&o.dmg[b.id];if(v>0)T.dmg[b.id]=num(v,0,0,3600);});
+ T.civT=num(o.civT,0,0,CIV_EVERY);T.newC=Math.round(num(o.newC,0,0,999));T.tip=o.tip?1:0;T.crafted=Math.round(num(o.crafted,0,0,1e9));T.rescued=Math.round(num(o.rescued,0,0,1e9));T.fed=o.fed===0?0:1;T.gAcc=num(o.gAcc,0,0,1);
+ return T;}
+// migration: a profile from before the town gets a starter town sized to the player, with weapons for the troops they already have (grandfathered)
+function migrateTown(p,sv){var T=defTown();var r=p.prestige*100+p.rank;T.b.house=Math.min(10,1+Math.floor(r/25));T.b.market=r>=10?1:0;T.b.hall=Math.min(6,1+Math.floor(r/60));
+ var pop=Math.min(housing(T),5+Math.floor(r/8));T.civ={idle:0,farmer:Math.ceil(pop*.3),wood:1,miner:1,smith:1};var used=T.civ.farmer+3;if(T.b.market){T.civ.merchant=1;used++;}T.civ.idle=Math.max(0,pop-used);
+ T.stock={rifle:2+Math.floor(r/30),lmg:r>=20?1:0,launcher:0,sniper:0,parts:Math.floor(r/5)};if(sv&&sv.tr)T.dep=sv.tr.slice(0,4).map(function(n){return Math.round(n)||0;});
+ T.res={food:80,wood:60,iron:50,rp:0};T.t=CLOCK.now();T.mig=1;return T;}
 
 /* ================= SAVE / LOAD ================= */
 var SAVE_KEY='wallDefenseSave_v1',SAVE_ACTS={botbuy:1,buy:1,equip:1,dmg:1,rate:1,xup:1,turd:1,turr:1,ftd:1,ftr:1,wallhp:1,repair:1,turret:1,ftur:1,dual:1,hire:1,tdmg:1,trate:1,rallyup:1},toastT=null,memSave=null;
@@ -2211,7 +2450,7 @@ function readSave(){
  if(typeof raw!=='string'||!raw)return null;
  try{return validateSave(JSON.parse(raw));}catch(e){return null;}
 }
-function clearSave(){memSave=null;var st=storage();if(st){try{st.removeItem(SAVE_KEY);}catch(e){}}}
+function clearSave(){if(P&&P.town){for(var t=0;t<4;t++){P.town.stock[TROOP_W[t]]=(P.town.stock[TROOP_W[t]]||0)+(P.town.dep[t]||0);P.town.dep[t]=0;}}memSave=null;var st=storage();if(st){try{st.removeItem(SAVE_KEY);}catch(e){}}}
 function saveLabel(sv){
  if(sv.phase==='victory')return 'VICTORY';
  if(sv.endless||sv.phase==='endless')return 'ENDLESS, WAVE '+(sv.wave+1);
@@ -2224,7 +2463,7 @@ function loadEconomy(sv){
  G.owned=sv.owned.slice();G.dl=sv.dl.slice();G.rl=sv.rl.slice();G.xl=sv.xl.slice();
  G.wallUp=sv.wallUp;G.wallMax=sv.wallMax;G.wallHp=sv.wallHp;
  G.turrets=sv.turrets;G.ftur=sv.ftur;G.turD=sv.turD;G.turR=sv.turR;G.ftD=sv.ftD;G.ftR=sv.ftR;G.dual=sv.dual;G.tr=sv.tr.slice();G.trD=sv.trD.slice();G.trR=sv.trR.slice();G.ry=sv.ry;G.bots=(sv.bots||zeros(NB)).slice();
- G.tur=[];G.ft=[];
+ G.tur=[];G.ft=[];syncDep();
 }
 function applySave(sv){
  loadEconomy(sv);hideScreen();
@@ -2259,7 +2498,8 @@ function decodeCode(code){
  if(!data&&!meta)return {ok:false,err:'This save code could not be read.'};
  return {ok:true,data:data,meta:meta};
 }
-function showScreen(h){var p=$('panel'),st=p.scrollTop;p.innerHTML=h;p.scrollTop=st;$('screen').classList.remove('hide');}
+var townOpen=false;
+function showScreen(h){townOpen=false;var p=$('panel'),st=p.scrollTop;p.innerHTML=h;p.scrollTop=st;$('screen').classList.remove('hide');}
 function hideScreen(){$('screen').classList.add('hide');}
 function showMenu(){showMainMenu();}
 function showNewConfirm(){
@@ -2309,7 +2549,7 @@ function pickLevel(n){
 }
 function showShop(){
  var h='<h2>'+(G.mode==='levelup'?'LEVEL '+G.level+' COMPLETE':'ARMORY')+'</h2>';
- h+='<div class="cash">CASH <b>$'+Math.floor(G.cash)+'</b> &nbsp;·&nbsp; WALL <b>'+Math.ceil(G.wallHp)+'/'+G.wallMax+'</b></div><div class="sec">WEAPONS · LOADOUT (change it in the Arsenal from the main menu)</div>';
+ h+='<div class="cash">CASH <b>$'+Math.floor(G.cash)+'</b> &nbsp;·&nbsp; WALL <b>'+Math.ceil(G.wallHp)+'/'+G.wallMax+'</b></div><div class="sec">🔫 WEAPONS · LOADOUT (change it in the Arsenal from the main menu)</div>';
  loIdx().forEach(function(i){var w=WEAPONS[i];
   var o=G.owned[i];
   var xn={gl:'BLAST',m4:'PIERCE',m870:'PELLETS',m134:'ACCURACY',barrett:'FOCUS',flame:'REACH',rpg:'BLAST'}[w.base||w.id];
@@ -2325,7 +2565,7 @@ function showShop(){
   }
   h+='</div></div>';
  });
- h+='<div class="sec">WALL &amp; DEFENSE</div>';
+ h+='<div class="sec">🧱 WALL &amp; DEFENSE</div>';
  h+='<div class="row"><div class="info"><b>Reinforce Wall</b><small>Lv '+G.wallUp+'/'+WALLMAX+' · Max HP '+G.wallMax+(G.wallUp<WALLMAX?' → '+(G.wallMax+120)+' (also heals 120)':'')+'</small></div><div class="btns">'+(G.wallUp>=WALLMAX?'<button class="dis">MAX</button>':'<button data-a="wallhp" class="'+(G.cash>=wallCost()?'':'dis')+'">Lv '+(G.wallUp+1)+'/'+WALLMAX+' $'+wallCost()+'</button>')+'</div></div>';
  var rc=repairCost();
  h+='<div class="row"><div class="info"><b>Repair Wall</b><small>'+Math.ceil(G.wallHp)+' / '+G.wallMax+' HP</small></div><div class="btns"><button data-a="repair" class="'+(rc>0&&G.cash>=1?'':'dis')+'">'+(rc>0?'REPAIR $'+Math.min(rc,Math.floor(G.cash))+(G.cash<rc?' (partial)':''):'FULL')+'</button></div></div>';
@@ -2338,9 +2578,9 @@ function showShop(){
   h+=G.ftR>=TURMAX?'<button class="dis">RANGE MAX</button>':'<button data-a="ftr" class="'+(G.cash>=turUpCost('ft',G.ftR)?'':'dis')+'">+RANGE Lv '+(G.ftR+1)+' $'+turUpCost('ft',G.ftR)+'</button>';}
  h+='</div></div>';
  h+=troopsHtml()+botsHtml();
- h+='<div class="sec">SPECIAL UPGRADES</div>';
+ h+='<div class="sec">⚡ SPECIAL UPGRADES</div>';
  h+='<div class="row"><div class="info"><b>Dual Wield — Hold &amp; fire 2 of any gun at once!</b><small>Two guns, double the bullets, pellets, .50 cal rounds, flames and rockets.</small></div><div class="btns">'+(G.dual?'<button class="eq">UNLOCKED</button>':'<button data-a="dual" class="'+(G.cash>=DUAL_COST?'':'dis')+'">$'+DUAL_COST+'</button>')+'</div></div>';
- h+=G.mode==='levelup'?'<button class="big" data-a="next">NEXT LEVEL ▶</button><button class="big2" data-a="levels">CHOOSE LEVEL</button>':'<button class="big" data-a="resume">'+(G.prevMode==='ready'?'BACK ◀':'RESUME ▶')+'</button>';
+ h+=G.mode==='levelup'?'<button class="big" data-a="next">NEXT LEVEL ▶</button><button class="big2" data-a="levels">CHOOSE LEVEL</button>':'<button class="big2 tbtn" data-a="town">🏘 TOWN · FORGE WEAPONS <small>(paused)</small></button><button class="big" data-a="resume">'+(G.prevMode==='ready'?'BACK ◀':'RESUME ▶')+'</button>';
  h+='<button class="big2" data-a="export">EXPORT SAVE CODE</button>';
  showScreen(h);
 }
@@ -2394,10 +2634,20 @@ function act(a,b){
   case 'repair':quickRepair();break;
   case 'turret':if(G.turrets<3&&G.cash>=turretCost()){G.cash-=turretCost();G.turrets++;sfx('level');}else sfx('deny');break;
   case 'ftur':if(G.ftur<3&&G.cash>=ftCost()){G.cash-=ftCost();G.ftur++;sfx('level');addBanner('FLAME TURRET','MOUNTED ON THE WALL','#ff9a3a',1.6);}else sfx('deny');break;
-  case 'hire':{var ht=i;if(ht>=0&&ht<4&&G.tr[ht]<TROOPS[ht].costs.length&&G.cash>=trCost(ht)){G.cash-=trCost(ht);G.tr[ht]++;if(P){P.stats.hires++;track('hire',1);}sfx('level');addBanner(TROOPS[ht].name.toUpperCase(),'HIRED','#7be28f',1.2);}else sfx('deny');break;}
+  case 'hire':{var ht=i;if(ht>=0&&ht<4&&G.tr[ht]<TROOPS[ht].costs.length&&!weaponOk(ht)){toast('NO '+RCP[TROOP_W[ht]].n.toUpperCase()+' IN THE ARMORY');addBanner('NO WEAPON','CRAFT ONE AT THE FORGE (TOWN)','#ffb0a0',2);uiDirty();break;}
+   if(ht>=0&&ht<4&&G.tr[ht]<TROOPS[ht].costs.length&&G.cash>=trCost(ht)){G.cash-=trCost(ht);useWeapon(ht);G.tr[ht]++;if(P){P.stats.hires++;track('hire',1);}sfx('level');addBanner(TROOPS[ht].name.toUpperCase(),'HIRED','#7be28f',1.2);}else sfx('deny');break;}
   case 'tdmg':case 'trate':{var tt=i,ta=a==='tdmg'?G.trD:G.trR;
    if(tt<0||tt>3||G.tr[tt]<1||ta[tt]>=TR_MAXUP){sfx('deny');}else{var tc=trUpCost(tt,ta[tt]);if(G.cash>=tc){G.cash-=tc;ta[tt]++;sfx('level');}else sfx('deny');}break;}
   case 'rallyup':if(G.ry<RALLY_MAX&&G.cash>=rallyCost()){G.cash-=rallyCost();G.ry++;sfx('level');}else sfx('deny');break;
+  case 'town':if(G.mode==='shop'){G.mode='townb';}showTown();break;
+  case 'townback':if(G.mode==='townb'){G.mode='shop';showShop();}else showMenu();break;
+  case 'ttab':townTab=['bld','jobs','forge','lab'][i]||'bld';showTown();break;
+  case 'tbuild':upgradeB(b);showTown();break;
+  case 'tjob':{var jp=String(b).split('_');assign(jp[0],parseInt(jp[1],10));showTown();break;}
+  case 'tcraft':craft(b);showTown();break;
+  case 'tres':research(b);showTown();break;
+  case 'tauto':townAssignAuto();showTown();break;
+  case 'towntip':P.town.tip=1;saveProfile();showTown();break;
   case 'missions':showMissions();break;
   case 'mclaim':{claimMission(String(b).charAt(0),parseInt(String(b).slice(1),10));showMissions();break;}
   case 'mreroll':rerollMission(i);showMissions();break;
@@ -2409,8 +2659,8 @@ function act(a,b){
   case 'cos':cosSelect(b);showCustomize();break;
   case 'cosbuy':cosBuy(b);showCustomize();break;
   case 'stats':showStats();break;
-  case 'rally':if(doRally()&&P){P.stats.rally++;track('rally',1);}break;
-  case 'bomb':if(doBomb()&&P){P.stats.bombs++;track('bomb',1);}break;
+  case 'rally':if(G.tutOn)break;if(doRally()&&P){P.stats.rally++;track('rally',1);}break;
+  case 'bomb':if(G.tutOn)break;if(doBomb()&&P){P.stats.bombs++;track('bomb',1);}break;
   case 'botbuy':buyBot(i);break;
   case 'botgold':buyBotGold(i);showTroopsInfo();break;
   case 'settings':openSettings();break;
@@ -2496,6 +2746,8 @@ $('screen').addEventListener('click',function(e){
  act(b.dataset.a,b.dataset.b);
 });
 window.addEventListener('resize',function(){layout();});
+function flushAll(){try{if(P)saveProfile();if(G&&(G.mode==='play'||G.mode==='inter'||G.mode==='ready'))saveGame();}catch(e){}}
+window.addEventListener('pagehide',flushAll);if(document.addEventListener)document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushAll();else if(document.visibilityState==='visible'&&P){townCatchUp();}});
 
 /* ================= LOOP ================= */
 var lastT=0;
@@ -2505,7 +2757,7 @@ function loop(ts){
  requestAnimationFrame(loop);
 }
 layout();loadSettings();loadProfile();resetRun();showMenu();
-window.__wd={CLOCK:CLOCK,dayN:dayN,weekN:weekN,today:today,MPOOL:MPOOL,MDEF:MDEF,missionsRefresh:missionsRefresh,track:track,claimMission:claimMission,rerollMission:rerollMission,missionsClaimable:missionsClaimable,mNeed:mNeed,mReward:mReward,mText:mText,LOGIN_R:LOGIN_R,loginNext:loginNext,claimLogin:claimLogin,COS:COS,cosOwned:cosOwned,cosSelect:cosSelect,cosBuy:cosBuy,cosCount:cosCount,CRATE_T:CRATE_T,rollLoot:rollLoot,openCrate:openCrate,addCrate:addCrate,cratesOwned:cratesOwned,ACH:ACH,achCheck:achCheck,achTotal:achTotal,achDone:achDone,menuBadges:menuBadges,tutStart:tutStart,tutAct:tutAct,boostOn:boostOn,favGun:favGun,showMissions:showMissions,showAch:showAch,showCrates:showCrates,showCustomize:showCustomize,showStats:showStats,crateAnim:crateAnim,fixCur:fixCur,renderBar:renderBar,quickRepair:quickRepair,sanitizeP3:sanitizeP3,lastCrate:function(){return lastCrate;},wallSkin:function(){return wallSkinDirty;},theme:theme,dmgEnemy:dmgEnemy,makeWave:makeWave,LEVELS:LEVELS,DIFF:DIFF,NLV:NLV,CHAPTERS:CHAPTERS,NEWE:NEWE,BOSS_INFO:BOSS_INFO,BOTS:BOTS,buyBot:buyBot,buyBotGold:buyBotGold,botUnlocked:botUnlocked,botStat:botStat,botCost:botCost,doBomb:doBomb,updBots:updBots,introQ:function(){return introQ;},acids:function(){return acids;},wallHit:wallHit,lvE:lvE,newTypesFor:newTypesFor,showChapters:showChapters,chapterOf:chapterOf,P:function(){return P;},setP:function(p){P=p;},defProfile:defProfile,validateProfile:validateProfile,loadProfile:loadProfile,saveProfile:saveProfile,PROF_KEY:PROF_KEY,addXP:addXP,xpNeed:xpNeed,xpTotalTo:xpTotalTo,rankName:rankName,RANK_MAX:RANK_MAX,PRESTIGE_MAX:PRESTIGE_MAX,doPrestige:doPrestige,PERKS:PERKS,buyPerk:buyPerk,perkCost:perkCost,pv:pv,pk:pk,mastLevel:mastLevel,mastNeed:mastNeed,mastKill:mastKill,CAMOS:CAMOS,SKINS:SKINS,gunUnlocked:gunUnlocked,buyGunGold:buyGunGold,setLoadout:setLoadout,loIdx:loIdx,wIdx:wIdx,wDmg:wDmg,wRate:wRate,wPrice:wPrice,upCost:upCost,repairCost:repairCost,wallMaxFor:wallMaxFor,levelRewards:levelRewards,popQ:function(){return popQ;},showArsenal:showArsenal,showPerks:showPerks,careerRank:careerRank,rankGold:rankGold,XP_KILL:XP_KILL,metaDmg:metaDmg,NW:NW,buildSave:buildSave,validateSave:validateSave,updFps:updFps,SET:function(){return SET;},SET_KEY:SET_KEY,buses:function(){return buses;},masterGain:function(){return master;},settingsOpen:function(){return settingsOpen;},openSettings:openSettings,closeSettings:closeSettings,loadSettings:loadSettings,G:G,enemies:enemies,bullets:bullets,act:act,update:update,render:render,setAim:setAim,aim:aim,
+window.__wd={battlePaused:battlePaused,kbAmt:kbAmt,KB:KB,openShop:openShop,defTown:defTown,TBLD:TBLD,TJOBS:TJOBS,RECIPES:RECIPES,RESEARCH:RESEARCH,TROOP_W:TROOP_W,townStep:townStep,townRun:townRun,townTick:townTick,townCatchUp:townCatchUp,townRates:townRates,popOf:popOf,housing:housing,slots:slots,upgradeB:upgradeB,assign:assign,craft:craft,research:research,townAuto:townAuto,townAssignAuto:townAssignAuto,craftSpeed:craftSpeed,weaponOk:weaponOk,syncDep:syncDep,lossOnBreach:lossOnBreach,trainerBonus:trainerBonus,engDiscount:engDiscount,partsFor:partsFor,townBadge:townBadge,survSpawn:survSpawn,showTown:showTown,sanitizeTown:sanitizeTown,migrateTown:migrateTown,restartLevel:restartLevel,trDmg:trDmg,botCost:botCost,buyGunGold:buyGunGold,clearSave:clearSave,TOWN_CAP_S:TOWN_CAP_S,surv:function(){return G.surv;},perksBuyable:perksBuyable,PERKS:PERKS,flushAll:function(){flushAll();},CLOCK:CLOCK,dayN:dayN,weekN:weekN,today:today,MPOOL:MPOOL,MDEF:MDEF,missionsRefresh:missionsRefresh,track:track,claimMission:claimMission,rerollMission:rerollMission,missionsClaimable:missionsClaimable,mNeed:mNeed,mReward:mReward,mText:mText,LOGIN_R:LOGIN_R,loginNext:loginNext,claimLogin:claimLogin,COS:COS,cosOwned:cosOwned,cosSelect:cosSelect,cosBuy:cosBuy,cosCount:cosCount,CRATE_T:CRATE_T,rollLoot:rollLoot,openCrate:openCrate,addCrate:addCrate,cratesOwned:cratesOwned,ACH:ACH,achCheck:achCheck,achTotal:achTotal,achDone:achDone,menuBadges:menuBadges,tutStart:tutStart,tutAct:tutAct,boostOn:boostOn,favGun:favGun,showMissions:showMissions,showAch:showAch,showCrates:showCrates,showCustomize:showCustomize,showStats:showStats,crateAnim:crateAnim,fixCur:fixCur,renderBar:renderBar,quickRepair:quickRepair,sanitizeP3:sanitizeP3,lastCrate:function(){return lastCrate;},wallSkin:function(){return wallSkinDirty;},theme:theme,dmgEnemy:dmgEnemy,makeWave:makeWave,LEVELS:LEVELS,DIFF:DIFF,NLV:NLV,CHAPTERS:CHAPTERS,NEWE:NEWE,BOSS_INFO:BOSS_INFO,BOTS:BOTS,buyBot:buyBot,buyBotGold:buyBotGold,botUnlocked:botUnlocked,botStat:botStat,botCost:botCost,doBomb:doBomb,updBots:updBots,introQ:function(){return introQ;},acids:function(){return acids;},wallHit:wallHit,lvE:lvE,newTypesFor:newTypesFor,showChapters:showChapters,chapterOf:chapterOf,P:function(){return P;},setP:function(p){P=p;},defProfile:defProfile,validateProfile:validateProfile,loadProfile:loadProfile,saveProfile:saveProfile,PROF_KEY:PROF_KEY,addXP:addXP,xpNeed:xpNeed,xpTotalTo:xpTotalTo,rankName:rankName,RANK_MAX:RANK_MAX,PRESTIGE_MAX:PRESTIGE_MAX,doPrestige:doPrestige,PERKS:PERKS,buyPerk:buyPerk,perkCost:perkCost,pv:pv,pk:pk,mastLevel:mastLevel,mastNeed:mastNeed,mastKill:mastKill,CAMOS:CAMOS,SKINS:SKINS,gunUnlocked:gunUnlocked,buyGunGold:buyGunGold,setLoadout:setLoadout,loIdx:loIdx,wIdx:wIdx,wDmg:wDmg,wRate:wRate,wPrice:wPrice,upCost:upCost,repairCost:repairCost,wallMaxFor:wallMaxFor,levelRewards:levelRewards,popQ:function(){return popQ;},showArsenal:showArsenal,showPerks:showPerks,careerRank:careerRank,rankGold:rankGold,XP_KILL:XP_KILL,metaDmg:metaDmg,NW:NW,buildSave:buildSave,validateSave:validateSave,updFps:updFps,SET:function(){return SET;},SET_KEY:SET_KEY,buses:function(){return buses;},masterGain:function(){return master;},settingsOpen:function(){return settingsOpen;},openSettings:openSettings,closeSettings:closeSettings,loadSettings:loadSettings,G:G,enemies:enemies,bullets:bullets,act:act,update:update,render:render,setAim:setAim,aim:aim,
  setFiring:function(v){firing=v;},layout:layout,parts:parts,marks:marks,ET:ET,spawnEnemy:spawnEnemy,makeWave:makeWave,startWave:startWave,sfx:sfx,
  W:function(){return W;},H:function(){return H;},wallY:function(){return wallY;},buyWeapon:buyWeapon,THEMES:THEMES,LEVELS:LEVELS,WEAPONS:WEAPONS,readSave:readSave,exportCode:exportCode,decodeCode:decodeCode,saveGame:saveGame,SAVE_KEY:SAVE_KEY,toggleMute:toggleMute,openShop:openShop,quickRepair:quickRepair,restartLevel:restartLevel,levelUnlocked:levelUnlocked,TROOPS:TROOPS,TR_FRAC:TR_FRAC,pickTarget:pickTarget,troopX:troopX,rallyX:rallyX,doRally:doRally,trCost:trCost,trDmg:trDmg,trRate:trRate,trUpCost:trUpCost,rallyCost:rallyCost,rallyCd:rallyCd,rallySize:rallySize,rallyDur:rallyDur,rallyDmg:rallyDmg,TR_Y:TR_Y,RALLY_Y:RALLY_Y,DIFF:DIFF,TR_LEN:TR_LEN};
 requestAnimationFrame(loop);
