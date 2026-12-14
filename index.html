@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>WALL DEFENSE</title>
+<title>Hold the Line</title>
+<meta name="apple-mobile-web-app-title" content="Hold the Line">
+<meta name="application-name" content="Hold the Line">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff}
@@ -260,12 +262,18 @@ body.lefty #hud #bBomb{right:auto;left:18px}
 #bar button.lock.aff{border-color:#59d36b;box-shadow:0 0 8px rgba(89,211,107,.35)}
 #bar button.rep{background:linear-gradient(180deg,#24553a,#143022);border-color:#4fbf73}
 
-/* ===== ONE TALL PAGE (Phase 6): fight → command deck → living town ===== */
+/* ===== ONE SEAMLESS WORLD (Phase 7): battlefield → wall → the whole town, controls in a bottom drawer ===== */
 #scroller{position:fixed;left:0;top:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:none;touch-action:pan-y;background:#0b0f15}
 #scroller.lock{overflow:hidden}
-#fight{position:relative;width:100%;height:100vh;overflow:hidden;touch-action:pan-y;background:#000}
-#stage{position:absolute;left:0;right:0;top:0;width:auto;bottom:calc(98px + env(safe-area-inset-bottom));touch-action:none}
-#hud{position:absolute;left:0;right:0;top:0;bottom:calc(98px + env(safe-area-inset-bottom));padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);z-index:4}
+#world{position:relative;width:100%;min-height:100vh;overflow:hidden}
+#tlayer{position:absolute;left:0;right:0;top:0;z-index:0}
+#tcv{display:block;width:100%;height:600px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#tsel{display:none;position:absolute;z-index:2}
+.panel.tselp{width:auto;max-width:none;max-height:none;overflow:visible;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;text-align:left}
+#fight{position:relative;z-index:1;width:100%;height:100vh;overflow:hidden;touch-action:pan-y;background:transparent}
+#stage{position:absolute;left:0;right:0;top:0;bottom:0;width:auto;touch-action:none}
+#grip{position:absolute;left:0;right:0;top:70%;bottom:0;z-index:2;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#hud{position:absolute;left:0;right:0;top:0;bottom:0;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);z-index:4}
 #hud #bRally{position:absolute;bottom:112px;right:calc(10px + env(safe-area-inset-right))}
 #hud #bBomb{position:absolute;bottom:208px;right:calc(18px + env(safe-area-inset-right))}
 body.lefty #hud #bRally{right:auto;left:calc(10px + env(safe-area-inset-left))}body.lefty #hud #bBomb{right:auto;left:calc(18px + env(safe-area-inset-left))}
@@ -276,24 +284,41 @@ body.lefty #hud #bRally{right:auto;left:calc(10px + env(safe-area-inset-left))}b
 #pausecard b{font-size:22px;letter-spacing:3px;color:var(--gold);text-shadow:0 2px 0 #7a5200}#pausecard small{font-size:12px;color:#b9cbe4}
 #pausecard button{margin-top:6px;min-height:48px;width:100%;border-radius:12px;background:linear-gradient(180deg,#5be38a,#1f9a4a);border:1px solid #b2ffcb;border-bottom:4px solid #0e5a27;color:#fff;font-weight:900;font-size:16px;letter-spacing:1px}
 #hud.paused #pausecard{display:flex}
-#bar::before{content:'︾  DECK · TOWN  ︾';position:absolute;left:50%;top:-16px;transform:translateX(-50%);font:900 9px system-ui,-apple-system,sans-serif;letter-spacing:1.5px;color:#cfe0f5;background:linear-gradient(180deg,#26344a,#1b2230);border:1px solid rgba(255,213,74,.35);border-bottom:none;border-radius:9px 9px 0 0;padding:3px 12px 2px;pointer-events:none;white-space:nowrap;opacity:.92}
 #rankchip{position:absolute}
-#handle{position:absolute;left:0;right:0;bottom:0;height:24px;display:flex;align-items:center;justify-content:center;gap:10px;font:900 10px system-ui,-apple-system,sans-serif;letter-spacing:2px;color:#cfe0f5;background:linear-gradient(180deg,#223046,#141b26);border-top:1px solid rgba(255,213,74,.4);touch-action:pan-y;cursor:pointer;z-index:3;-webkit-user-select:none;user-select:none}
-#handle span{color:var(--gold);display:inline-block;animation:hbob 1.6s ease-in-out infinite}
 @keyframes hbob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
-#bar{position:absolute;left:0;right:0;bottom:24px;height:calc(74px + env(safe-area-inset-bottom));padding:5px calc(5px + env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) calc(5px + env(safe-area-inset-left));touch-action:pan-y;z-index:3}
 #fpsbox{bottom:110px}
-/* deck + town share the polished panel look, but as full-width page sections */
-.panel.deckp,.panel.townp{width:auto;max-width:none;max-height:none;overflow:visible;border-radius:0;border-left:0;border-right:0;margin:0;text-align:left;touch-action:pan-y;box-shadow:none;
- padding:12px calc(12px + env(safe-area-inset-right)) 18px calc(12px + env(safe-area-inset-left))}
-.panel.deckp{border-top:0;border-bottom:1px solid rgba(255,213,74,.25);background:radial-gradient(120% 40% at 50% 0%,rgba(77,127,208,.16),transparent 70%),linear-gradient(180deg,#1a2332,#121822 60%,#0f141c)}
-.panel.townp{border-top:0;padding-bottom:calc(90px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#17202c,#0f141c)}
+/* the dock: pills + drawer + gun bar, fixed to the bottom over the fight or the town */
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;flex-direction:column;align-items:stretch;pointer-events:none}
+#dock #bar{position:relative;left:auto;right:auto;bottom:auto;top:auto;flex:none;height:calc(74px + env(safe-area-inset-bottom));padding:5px calc(5px + env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) calc(5px + env(safe-area-inset-left));pointer-events:auto;touch-action:none;z-index:2}
+#dock.nobar #bar{display:none}
+#dpills{flex:none;display:flex;justify-content:center;align-items:flex-end;gap:8px;padding:0 calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));pointer-events:none}
+#dpills{position:relative;z-index:3;margin-bottom:-17px;padding-bottom:0}
+#dock.nobar:not(.open) #dpills{margin-bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#drawer.drawerp{position:relative;z-index:1}#dock.open #dgrab{height:26px}
+#dpills button{pointer-events:auto;display:none;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 15px;border-radius:17px;font:900 11.5px system-ui,-apple-system,sans-serif;letter-spacing:1.2px;color:#fff;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.5);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#dpills button.show{display:inline-flex}
+#dpills button:active{transform:translateY(1px)}
+#dtab{background:linear-gradient(180deg,#33445f,#1b2433);border:1px solid rgba(255,213,74,.6);border-bottom:3px solid #0b0f15;color:#ffe9a6}
+#bTop{background:linear-gradient(180deg,#ffd447,#e8930f);border:1px solid #fff0a6;border-bottom:3px solid #8a5600;color:#2b1a00!important}
+#bTown{background:linear-gradient(180deg,#7a5524,#4a3115);border:1px solid #e7b04a;border-bottom:3px solid #2a1a08}
+body.lefty #dpills{flex-direction:row-reverse}
+#drawer.drawerp{pointer-events:auto;flex:none;width:auto;max-width:none;max-height:none;height:0;margin:0;padding:0;overflow:hidden;border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;text-align:left;display:flex;flex-direction:column;visibility:hidden;transition:height .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s;box-shadow:0 -12px 34px rgba(0,0,0,.6);background:radial-gradient(120% 30% at 50% 0%,rgba(77,127,208,.18),transparent 70%),linear-gradient(180deg,#1c2536,#121822 55%,#0e131b)}
+#dock.open #drawer{height:min(58vh,560px);visibility:visible;transition:height .26s cubic-bezier(.2,.8,.2,1),visibility 0s}
+@media (max-height:520px){#dock.open #drawer{height:calc(100vh - 128px)}}
+#dgrab{flex:none;height:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none}
+#dgrab i{display:block;width:44px;height:5px;border-radius:3px;background:rgba(220,230,245,.4)}
+#dtabs{flex:none;display:flex;gap:5px;padding:0 calc(8px + env(safe-area-inset-right)) 8px calc(8px + env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none;touch-action:pan-x;border-bottom:1px solid rgba(255,213,74,.18)}
+#dtabs::-webkit-scrollbar{display:none}
+#dtabs button{flex:1 0 auto;min-width:52px;min-height:46px;margin:0;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9.5px;letter-spacing:.8px;background:linear-gradient(180deg,#2c3a50,#1a2333);border:1px solid rgba(150,185,235,.28);border-bottom:3px solid #0c1119;border-radius:12px;position:relative;color:#dce6f3}
+#dtabs button i{font-style:normal;font-size:17px;line-height:1}
+#dtabs button.on{background:linear-gradient(180deg,#e2b330,#a5780e);border-color:#ffe27e;border-bottom-color:#5c4205;color:#fffbe8}
+#dtabs button em{position:absolute;top:2px;right:3px;font-style:normal;background:#ff5a4a;border-radius:8px;padding:0 5px;font-size:9px;line-height:14px;color:#fff}
+#dbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:10px calc(10px + env(safe-area-inset-right)) 14px calc(10px + env(safe-area-inset-left))}
+#dock.nobar #dbody{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .off{display:none!important}
-.dhead{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;text-align:center}
-.dhead b{font-size:16px;font-weight:900;letter-spacing:3px;color:var(--gold);text-shadow:0 2px 0 #7a5200,0 0 14px rgba(255,200,60,.3)}.dhead span{color:var(--gold)}.dhead small{width:100%;font-size:11px;color:#9fb0c6}
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:1100px;margin:0 auto}
-@media (min-width:720px){.dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dgrid .dstat{grid-column:1/-1}}
-.dcard{min-width:0;background:linear-gradient(180deg,rgba(36,47,64,.96),rgba(20,27,37,.96));border:1px solid rgba(150,180,220,.18);border-radius:16px;padding:10px 10px 8px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
+@media (min-width:720px){.dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dcard{min-width:0;max-width:1100px;margin:0 auto;background:linear-gradient(180deg,rgba(36,47,64,.96),rgba(20,27,37,.96));border:1px solid rgba(150,180,220,.18);border-radius:16px;padding:10px 10px 8px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
 .dcard>h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:13px;font-weight:900;letter-spacing:2px;color:#f2f5fa}
 .dcard>h3 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(180deg,#3a4c68,#24324a);border:1px solid rgba(160,190,230,.3);font-size:15px}
 .dcard .sec{display:none}.dcard .note{font-size:11px;color:#9fb0c6;margin:2px 0 4px}
@@ -312,14 +337,10 @@ body.lefty #hud #bRally{right:auto;left:calc(10px + env(safe-area-inset-left))}b
 .dabil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
 .dabil button{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12.5px;background:linear-gradient(180deg,#384a66,#222f45);border-color:#7f9cc8;border-bottom-color:#141c2a}
 .dabil button small{font-size:10px;font-weight:700;opacity:.85}
-.panel button.tdown{display:block;width:100%;max-width:1100px;margin:14px auto 0;min-height:48px;font-size:13px;letter-spacing:1.5px;background:linear-gradient(180deg,#7a5524,#4a3115);border-color:#e7b04a;border-bottom-color:#2a1a08}
 .thd{display:flex;align-items:center;gap:8px;margin-bottom:6px}.thd h3{flex:1;min-width:0;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:15px;font-weight:900;letter-spacing:2px;color:var(--gold);text-shadow:0 2px 0 #6a4300}
 .thd h3 i{font-style:normal}.thd h3 small{width:100%;font-size:11px;letter-spacing:.5px;color:#b9cbe4;text-shadow:none;font-weight:700}
 .panel button.tback{flex:none;min-height:38px;padding:6px 12px}
 .thint{text-align:center;margin:4px 0 0}
-#tscene{position:relative;margin:8px calc(-12px - env(safe-area-inset-left)) 8px calc(-12px - env(safe-area-inset-right))}
-#tcv{display:block;width:100%;height:600px;touch-action:pan-y;-webkit-user-select:none;user-select:none;border-top:1px solid rgba(255,213,74,.3);border-bottom:1px solid rgba(255,213,74,.3);background:#2e3a2a}
-#tsel{display:none;position:absolute;z-index:2}
 .tsc{position:relative;background:linear-gradient(180deg,rgba(36,47,64,.97),rgba(18,24,33,.97));border:1px solid rgba(255,213,74,.5);border-radius:14px;padding:10px 10px 8px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
 .tsc b{display:block;font-size:14px;color:var(--gold);padding-right:34px}.tsc small{display:block;font-size:11px;color:#b9cbe4;margin:2px 0 6px}
 .panel .tsc button.x{position:absolute;right:6px;top:6px;min-height:30px;width:30px;padding:0;background:linear-gradient(180deg,#46505e,#2a313b);border-color:#6a7686;border-bottom-color:#15191e}
@@ -331,19 +352,16 @@ body.lefty #hud #bRally{right:auto;left:calc(10px + env(safe-area-inset-left))}b
 #minihud .mw{position:relative;flex:1;min-width:60px;height:14px;border-radius:7px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25);overflow:hidden}
 #minihud .mw i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#9be88a,#3f9a3a)}#minihud .mw.low i{background:linear-gradient(180deg,#ff9a7a,#c0392b)}#minihud .mw em{position:relative;display:block;text-align:center;font-style:normal;font-size:9px;line-height:14px}
 #minihud button{flex:none;min-width:38px;min-height:32px;border-radius:9px;background:linear-gradient(180deg,#384a66,#222f45);border:1px solid #7f9cc8;border-bottom:3px solid #141c2a;color:#fff;font-weight:900;font-size:13px}
-#bTop,#bTown{position:fixed;z-index:9;display:none;min-height:46px;padding:0 18px;border-radius:23px;font:900 13px system-ui,-apple-system,sans-serif;letter-spacing:1px;color:#2b1a00;background:linear-gradient(180deg,#ffd447,#e8930f);border:1px solid #fff0a6;border-bottom:4px solid #8a5600;box-shadow:0 8px 22px rgba(0,0,0,.5);touch-action:manipulation}
-#bTop{right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
-#bTown{left:calc(12px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));color:#fff;background:linear-gradient(180deg,#7a5524,#4a3115);border-color:#e7b04a;border-bottom-color:#2a1a08}
-body.lefty #bTop{right:auto;left:calc(12px + env(safe-area-inset-left))}body.lefty #bTown{left:auto;right:calc(12px + env(safe-area-inset-right))}
-#bTop.show,#bTown.show{display:block}
 @media (max-height:520px){.dabil button{min-height:44px}}
 </style>
 <div id="toast">Saved</div>
 </head>
 <body>
-<div id="scroller">
+<div id="scroller"><div id="world">
+<div id="tlayer"><canvas id="tcv"></canvas><div id="tsel" class="panel tselp"></div></div>
 <section id="fight">
 <div id="stage"><canvas id="c"></canvas></div>
+<div id="grip"></div>
 <div id="hud">
   <div class="row">
     <div class="chip" id="hLevel">LEVEL 1</div>
@@ -359,18 +377,17 @@ body.lefty #bTop{right:auto;left:calc(12px + env(safe-area-inset-left))}body.lef
   <button id="bNext" data-h="next">START NEXT WAVE</button>
   <button id="bRally" data-h="rally">RALLY</button>
   <button id="bBomb" data-h="bomb">BOMB</button>
-  <div id="pausecard"><b>❚❚ PAUSED</b><small>Zombies, troops, bots and the town are frozen. The Command Deck below still works.</small><button data-h="pause">RESUME ▶</button></div>
+  <div id="pausecard"><b>❚❚ PAUSED</b><small>Zombies, troops, bots and the town are frozen. The ︽ COMMAND drawer still works.</small><button data-h="pause">RESUME ▶</button></div>
 </div>
 <div id="rankchip"></div>
-<div id="handle" data-h="deck"><span>︾</span>COMMAND DECK · TOWN<span>︾</span></div>
-<div id="bar"></div>
 </section>
-<section id="deck" class="panel deckp off"></section>
-<section id="town" class="panel townp off"><div id="thead"></div><div id="tscene"><canvas id="tcv"></canvas><div id="tsel"></div></div><div id="tpanel"></div></section>
-</div>
+</div></div>
 <div id="minihud"></div>
-<button id="bTop" data-h="top">▲ BACK TO FIGHT</button>
-<button id="bTown" data-h="gotown">▼ TOWN</button>
+<div id="dock">
+<div id="dpills"><button id="bTown" data-h="gotown">▼ TOWN</button><button id="dtab" data-h="drawer">︽ COMMAND</button><button id="bTop" data-h="top">▲ BACK TO FIGHT</button></div>
+<div id="drawer" class="panel drawerp"><div id="dgrab" data-h="dclose"><i></i></div><div id="dtabs"></div><div id="dbody"></div></div>
+<div id="bar"></div>
+</div>
 <div id="tut"></div><div id="introcard"></div><div id="rankpop"></div>
 <div id="fpsbox"></div>
 <div id="screen" class="hide"><div class="panel" id="panel"></div></div>
@@ -378,7 +395,7 @@ body.lefty #bTop{right:auto;left:calc(12px + env(safe-area-inset-left))}body.lef
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var canvas=$('c'),ctx=canvas.getContext('2d',{alpha:false});
+var canvas=$('c'),ctx=canvas.getContext('2d');
 var PI=Math.PI,TAU=Math.PI*2;
 var rnd=function(a,b){return a+Math.random()*(b-a);};
 var clamp=function(v,a,b){return v<a?a:v>b?b:v;};
@@ -741,7 +758,7 @@ function ftCost(){return G.ftur<3?FT_COST[G.ftur]:0;}
 
 /* ================= LAYOUT / TERRAIN ================= */
 function layout(){
- var fe=$('fight');if(fe&&fe.style)fe.style.height=((window.innerHeight||600)+24)+'px';var aw=window.innerWidth||800,ah=(window.innerHeight||600)-74;
+ var fe=$('fight');if(fe&&fe.style)fe.style.height=Math.max(80,(window.innerHeight||600)-barH())+'px';var aw=window.innerWidth||800,ah=(window.innerHeight||600)-74;
  var dpr=Math.min(window.devicePixelRatio||1,2);
  var s=ah/1300,w=aw/s,h=1300;
  if(w<720){s=aw/720;w=720;h=ah/s;}else if(w>2400){s=aw/2400;w=2400;h=ah/s;}
@@ -756,7 +773,7 @@ function layout(){
   for(i=0;i<G.spawns.length;i++)G.spawns[i].x=clamp(G.spawns[i].x*sx,20,W-20);
  }else{G.gx=W/2;aim.x=W/2;aim.y=wallY-420;}
  gotLayout=true;G.gy=wallY+GUN_BACK;
- buildTerrain();
+ buildTerrain();worldGeom();
 }
 function circ(c,x,y,r){c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
 function buildTerrain(){
@@ -810,7 +827,7 @@ function buildTerrain(){
  else if(kind==='desert'){strokeP(P2,50,'#c2a263');strokeP(P1,90,'#b89858');strokeP(P1,80,'#c9ab6c');strokeP(P1,6,'rgba(120,90,40,.4)');}
  else{strokeP(P2,50,'#7b6a47');strokeP(P1,86,'#6e5e3e');strokeP(P1,76,'#8b7a55');}
  // courtyard + wall bricks
- c.fillStyle='#2a2b2f';c.fillRect(0,wallY+WALL_T,W,H);
+ c.clearRect(0,wallY+WALL_T,W,H);// the courtyard is see-through: the town canvas underneath is the ground behind the wall
  var g2=c.createLinearGradient(0,wallY-24,0,wallY);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=g2;c.fillRect(0,wallY-24,W,24);
  var rr2=mulberry(4242);
  paintWall(c,rr2);
@@ -983,7 +1000,7 @@ function waveClear(){
 }
 function levelRewards(L){P.stats.levels++;var first=!P.fc[L];addXP(200*L+(first?500*L:0)+((L===5||LEVELS[L-1].boss)?2000:0)+(L>=NLV?3000:0));addGold(first?60*L:5*L);if(first){P.fc[L]=true;queuePop('FIRST CLEAR!','Level '+L,['+'+(60*L)+' Gold','+'+(700*L)+' XP'],0);}p3Level(L);saveProfile();}
 function gameOver(){
- G.mode='dying';G.dieT=2.4;TV.breach=8;G.combo=0;firing=false;touchId=null;
+ G.mode='dying';G.dieT=2.4;townBreach(null);G.combo=0;firing=false;touchId=null;
  for(var i=0;i<6;i++)boomFx(rnd(60,W-60),wallY+rnd(0,40),rnd(80,150));
  addBanner('WALL BREACHED','Restarting level…','#ff5a4a',2.3);
 }
@@ -1483,9 +1500,11 @@ function drawText(c,t,x,y,size,col,alpha,align){
  c.globalAlpha=alpha==null?1:alpha;c.font='900 '+size+'px system-ui,Arial,sans-serif';c.textAlign=align||'center';c.textBaseline='middle';
  c.lineWidth=Math.max(3,size/7);c.strokeStyle='rgba(0,0,0,.85)';c.lineJoin='round';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);c.globalAlpha=1;
 }
+// the 'wall is down' red wash; the town canvas paints the same wash so the courtyard never shows a seam
+function dieWash(){return 'rgba(120,0,0,'+(.4*clamp(1-G.dieT/2.4,0,1))+')';}
 function render(){
  var c=ctx,T=theme(),i,e;
- c.setTransform(1,0,0,1,0,0);c.fillStyle='#000';c.fillRect(0,0,canvas.width,canvas.height);
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);
  var k=S*DPR;c.setTransform(k,0,0,k,0,0);
  var sx=0,sy=0;if(G.shake>.3){sx=rnd(-1,1)*G.shake;sy=rnd(-1,1)*G.shake;}
  c.save();c.translate(sx,sy);
@@ -1495,11 +1514,11 @@ function render(){
  drawWallDmg(c);
  if(G.frame%4===0)enemies.sort(function(a,b){return a.y-b.y;});
  for(i=0;i<enemies.length;i++){e=enemies[i];if(e.y>-e.r-20)drawEnemy(c,e);}
- drawTownStrip(c);drawTroops(c);drawTurrets(c);drawBots(c);drawMarks(c);drawAcid(c);drawSurv(c);drawGunner(c);
+ drawTroops(c);drawTurrets(c);drawBots(c);drawMarks(c);drawAcid(c);drawSurv(c);drawGunner(c);
  if(townOpen&&G.frame%3===0)drawTownCanvas();
- if(T.night){c.fillStyle='rgba(4,8,24,.42)';c.fillRect(-20,-20,W+40,H+40);}
+ c.globalCompositeOperation='source-atop';if(T.night){c.fillStyle='rgba(4,8,24,.42)';c.fillRect(-20,-20,W+40,H+40);}
  if(T.tint){c.fillStyle=T.tint;c.fillRect(-20,-20,W+40,H+40);}
- drawBiome(c,T);
+ c.globalCompositeOperation='source-over';drawBiome(c,T);
  drawParts(c,false);
  c.globalCompositeOperation='lighter';
  drawBullets(c);drawParts(c,true);
@@ -1522,7 +1541,7 @@ function render(){
   var sz=Math.min(72,W*.9/Math.max(6,bn.t.length)*1.65)*pop;
   drawText(c,bn.t,W/2,H*.26+i*0+ (banners.length-1-i)*0,sz,bn.col,al);
   if(bn.sub)drawText(c,bn.sub,W/2,H*.26+sz*.75,Math.min(28,sz*.45),'#ffffff',al);}
- if(G.mode==='dying'){c.fillStyle='rgba(120,0,0,'+(.4*clamp(1-G.dieT/2.4,0,1))+')';c.fillRect(0,0,W,H);}
+ if(G.mode==='dying'){c.globalCompositeOperation='source-atop';c.fillStyle=dieWash();c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';}
 }
 
 /* ================= UI ================= */
@@ -1751,7 +1770,7 @@ function fmtN(v){return v<10?v.toFixed(1):Math.round(v);}
 function gunStats(i){var w=WEAPONS[i],d=w.dmg*metaDmg(i)*(((w.base||w.id)==='rpg'||(w.base||w.id)==='gl')?1+pv('blast'):1);
  return 'DMG '+fmtN(d)+((w.pellets||1)>1?'×'+w.pellets:'')+(w.salvo?'×'+w.salvo:'')+' · '+fmtN(w.rate*metaRate(i))+'/s'+(w.radius?' · BLAST '+w.radius:'')+(w.pierce&&w.pierce<99?' · PIERCE '+w.pierce:'')+(w.pierce>=99?' · PIERCE ∞':'');}
 function showMainMenu(){townView=false;
- G.mode='menu';var sv=readSave(),h=profHeader()+'<h1 class="logo">WALL DEFENSE</h1>';
+ G.mode='menu';var sv=readSave(),h=profHeader()+'<h1 class="logo">HOLD THE LINE</h1>';
  if(sv)h+='<button class="big play" data-a="continue">▶ CONTINUE ('+saveLabel(sv)+')</button>';
  else h+='<button class="big play" data-a="start">▶ START MISSION</button>';
  var bd=menuBadges();if(bd.login)h+='<button class="loginb" data-a="missions">🎁 DAILY REWARD READY · DAY '+loginNext()+' <em>!</em></button>';
@@ -1764,7 +1783,7 @@ function showMainMenu(){townView=false;
   '<button class="tile" data-a="customize"><span>🎨</span>CUSTOMIZE</button><button class="tile" data-a="stats"><span>📊</span>STATS</button><button class="tile" data-a="settings"><span>⚙</span>SETTINGS</button></div>';
  if(sv)h+='<div class="mrow"><button class="big2" data-a="levels">CHOOSE LEVEL</button><button class="big2" data-a="newconfirm">NEW GAME</button></div>';
  h+='<div class="mrow"><button class="big2" data-a="import">IMPORT SAVE</button><button class="big2" data-a="export">EXPORT SAVE</button></div>';
- h+='<p class="small">Drag to aim, hold to fire. Scroll down for the Command Deck and your town. Keys: 1-4 guns, R repair, P pause, Space fire.<br>Everything is earned by playing: rank up for Gold and Perk Points.</p>';
+ h+='<p class="small">Drag to aim, hold to fire. Tap ︽ COMMAND for upgrades, or scroll down past the wall into your town. Keys: 1-4 guns, R repair, P pause, Space fire.<br>Everything is earned by playing: rank up for Gold and Perk Points.</p>';
  showScreen(h);updateHUD();
 }
 function showArsenal(){
@@ -1804,7 +1823,7 @@ function showPerks(){
 }
 function showPrestigeConfirm(){showScreen('<h2>PRESTIGE?</h2><p>Your rank goes back to Private I. You keep all perks, Gold, guns, mastery and your campaign.</p><button class="big" data-a="prestigego">YES, PRESTIGE</button><button class="big2" data-a="perks">CANCEL</button>');}
 function showTroopsInfo(){
- var h=profHeader()+'<h2>TROOPS &amp; BOTS</h2><p class="small">Hire troops in the Command Deck (scroll down below the fight) during a run. Command perks make them stronger forever.</p>';
+ var h=profHeader()+'<h2>TROOPS &amp; BOTS</h2><p class="small">Hire troops in the TROOPS tab of the ︽ COMMAND drawer during a run. Command perks make them stronger forever.</p>';
  TROOPS.forEach(function(T,t){h+='<div class="gcard"><div class="ginfo"><b>'+T.full+'</b><small>'+T.role+'</small><small>Base DMG '+fmtN(T.dmg*(1+pv('drill')))+' · '+fmtN(T.rate*(1+pv('reload')))+'/s · hire from $'+round5(T.costs[0]*(1-pv('deploy')))+'</small></div></div>';});
  h+='<div class="gcard"><div class="ginfo"><b>RALLY</b><small>Calls '+(4+pk('reinf'))+'+ riflemen for '+(15+pv('tour'))+'s · cooldown '+Math.round(45*(1-pv('radio')))+'s at Lv 0</small></div></div>';
  h+='<div class="sec">🤖 BOTS</div>';BOTS.forEach(function(b,k){var un=botUnlocked(k);h+='<div class="gcard'+(un?'':' locked')+'"><div class="ginfo"><b>'+b.ic+' '+b.n+'</b><small>'+b.d+'</small><small>$'+b.cost+' in battle · up to Lv '+BOT_MAX+'</small></div><div class="gact">'+(un?'<span class="eq">READY</span>':!botRankOk(k)?'<span class="req">🔒 RANK '+b.rank+'</span>':'<button class="goldb'+(P.gold>=b.gold?'':' dis')+'" data-a="botgold" data-b="'+k+'">🪙 '+b.gold+'</button>')+'</div></div>';});
@@ -2250,7 +2269,7 @@ function favGun(){var b=null,k=0;WEAPONS.forEach(function(w){if((P.mast[w.id]||0
 function fmtTime(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+'h '+m+'m';}
 function menuBadges(){return {town:townBadge(),missions:missionsClaimable(),crates:cratesOwned(),ach:P.achNew||0,login:loginNext()?1:0,perks:perksBuyable()};}
 /* tutorial (fresh players, first level only) */
-var TUT=[['🎯','AIM & FIRE','Drag anywhere to aim. Hold to fire. Zombies that reach the wall hurt it.'],['🔫','GUNS','Your 4 loadout guns are on the bottom bar. Tap one to buy or switch. Scroll down below the wall to the COMMAND DECK to upgrade, any time.'],['🪖','TROOPS, RALLY & REPAIR','Hire troops in the Command Deck under the fight, tap RALLY when it gets busy, and REPAIR the wall with cash. ❚❚ pauses.'],['🏘','BEHIND THE WALL','Your civilians farm, mine and forge. Every soldier needs a weapon from the Forge, so scroll all the way down to watch them work and manage the town.']];
+var TUT=[['🎯','AIM & FIRE','Drag anywhere to aim. Hold to fire. Zombies that reach the wall hurt it.'],['🔫','GUNS','Your 4 loadout guns are on the bottom bar. Tap one to buy or switch. Tap ︽ COMMAND at the bottom to upgrade, any time.'],['🪖','TROOPS, RALLY & REPAIR','Hire troops from the ︽ COMMAND drawer, tap RALLY when it gets busy, and REPAIR the wall with cash. ❚❚ pauses.'],['🏘','BEHIND THE WALL','Your civilians farm, mine and forge. Every soldier needs a weapon from the Forge, so scroll all the way down to watch them work and manage the town.']];
 function tutShow(){var el=$('tut');if(!el)return;var s=TUT[G.tutStep];el.innerHTML='<div class="tbox"><div class="ti">'+s[0]+'</div><b>'+s[1]+'</b><p>'+s[2]+'</p><div class="tdots">'+TUT.map(function(x,i){return '<i class="'+(i===G.tutStep?'on':'')+'"></i>';}).join('')+'</div><div class="tb"><button data-t="skip">SKIP</button><button data-t="next" class="go">'+(G.tutStep<TUT.length-1?'NEXT ▶':'LET\'S GO!')+'</button></div></div>';el.className='show';}
 function tutStart(){if(window.__noTut)return false;if(!P||P.tut||P.stats.kills>30||P.rank>2||P.prestige){if(P&&!P.tut){P.tut=true;profDirty=true;}return false;}G.tutOn=true;G.tutStep=0;tutShow();return true;}
 function tutAct(a){if(!G.tutOn)return;if(a==='next'&&G.tutStep<TUT.length-1){G.tutStep++;tutShow();sfx('click');return;}G.tutOn=false;P.tut=true;saveProfile();var el=$('tut');if(el)el.className='';sfx('click');}
@@ -2435,7 +2454,7 @@ var townTab='bld';
 function resChip(i,v,label){return '<span class="rchip"><b>'+i+'</b>'+Math.floor(v)+(label?'<small>'+label+'</small>':'')+'</span>';}
 function townHead(){var T=P.town,R=townRates(T);return '<canvas id="townc" class="townc" width="720" height="260"></canvas><div class="rrow">'+resChip('🌾',T.res.food,(R.food>=0?'+':'')+R.food.toFixed(1)+'/m')+resChip('🪵',T.res.wood,'+'+R.wood.toFixed(1)+'/m')+resChip('⛓',T.res.iron,'+'+R.iron.toFixed(1)+'/m')+resChip('🪙',P.gold,'+'+R.gold.toFixed(1)+'/m')+resChip('🔬',T.res.rp,'RP')+'</div>'+
  '<div class="rrow">'+resChip('👥',popOf(T),'/'+housing(T)+' · '+(T.civ.idle||0)+' idle')+RECIPES.map(function(r){return resChip(r.i,T.stock[r.id]||0,r.id);}).join('')+'</div>'+(T.fed?'':'<p class="warnp">⚠ NO FOOD: everyone works at half speed and nobody new arrives. Assign more Farmers!</p>');}
-function showTown(){var T=P.town;T.newC=0;townForce=true;if(G.mode==='menu'||G.mode==='victory'){townView=true;hideScreen();}pageTick(0);if(typeof setTimeout==='function')setTimeout(function(){goTown();},30);else goTown();}
+function showTown(){var T=P.town;T.newC=0;townForce=true;DR.tab='town';if(G.mode==='menu'||G.mode==='victory'){townView=true;hideScreen();DR.open=!T.tip;pageTick(0);var go=function(){scrollToY(wallView());};if(typeof setTimeout==='function')setTimeout(go,30);else go();}else openDrawer('town');}
 function drawTownCanvas(){var cv=$('townc');if(!cv||!cv.getContext)return;var c=cv.getContext('2d');if(!c)return;c.setTransform(2,0,0,2,0,0);drawTownScene(c,0,0,360,130,performance.now()/1000,true);}
 function sanitizeTown(o){var T=defTown();if(!o||typeof o!=='object')return null;
  T.t=num(o.t,0,0,CLOCK.now()+864e5);if(T.t>CLOCK.now())T.t=CLOCK.now();
@@ -2567,7 +2586,7 @@ function decodeCode(code){
  var c=code.replace(/\s+/g,'');
  if(!c)return {ok:false,err:'Please paste a save code first.'};
  var parts=c.split('.');
- if(parts.length!==3||(parts[0]!=='WD1'&&parts[0]!=='WD2'))return {ok:false,err:'That doesn\'t look like a Wall Defense save code. Make sure you copied the whole code.'};
+ if(parts.length!==3||(parts[0]!=='WD1'&&parts[0]!=='WD2'))return {ok:false,err:'That doesn\'t look like a Hold the Line save code. Make sure you copied the whole code.'};
  var json;
  try{json=b64dec(parts[1]);}catch(e){return {ok:false,err:'This save code is damaged or incomplete. Try copying it again.'};}
  if(checksum(json)!==parts[2])return {ok:false,err:'This save code is damaged or was changed. Try copying it again.'};
@@ -2578,7 +2597,7 @@ function decodeCode(code){
  return {ok:true,data:data,meta:meta};
 }
 var townOpen=false;
-function showScreen(h){townOpen=false;scrOpen=true;if(G.mode==='menu'){townView=false;scrollToY(0,false);}firing=false;touchId=null;var p=$('panel'),st=p.scrollTop;p.innerHTML=h;p.scrollTop=st;$('screen').classList.remove('hide');}
+function showScreen(h){townOpen=false;scrOpen=true;DR.open=false;if(G.mode==='menu'){townView=false;scrollToY(0,false);}firing=false;touchId=null;var p=$('panel'),st=p.scrollTop;p.innerHTML=h;p.scrollTop=st;$('screen').classList.remove('hide');}
 function hideScreen(){$('screen').classList.add('hide');scrOpen=false;deckForce=true;}
 function showMenu(){showMainMenu();}
 function showNewConfirm(){
@@ -2606,7 +2625,7 @@ function showReady(){
  if(G.readyMsg)h+='<div class="err">'+G.readyMsg+'</div><p class="note">Your cash, guns, upgrades and wall are back to how they were when the level began.</p>';
  h+='<div class="cash">CASH <b>$'+Math.floor(G.cash)+'</b> &nbsp;·&nbsp; WALL <b>'+Math.ceil(G.wallHp)+'/'+G.wallMax+'</b></div>';
  h+='<button class="big" data-a="startlevel">START LEVEL ▶</button>';
- h+='<button class="big2" data-a="deck">🛠 COMMAND DECK (GUNS, TROOPS &amp; UPGRADES) ▼</button>';
+ h+='<button class="big2" data-a="deck">🛠 COMMAND (GUNS, TROOPS &amp; UPGRADES) ︽</button>';
  h+='<button class="big2" data-a="levels">CHOOSE LEVEL</button>';
  h+='<button class="big2" data-a="settings">⚙ SETTINGS</button>';
  h+='<button class="big2" data-a="menu">MAIN MENU</button>';
@@ -2659,7 +2678,7 @@ function wallHtml(){var h='';
 function specialHtml(){var h='';
  h+='<div class="row"><div class="info"><b>Dual Wield — Hold &amp; fire 2 of any gun at once!</b><small>Two guns, double the bullets, pellets, .50 cal rounds, flames and rockets.</small></div><div class="btns">'+(G.dual?'<button class="eq">UNLOCKED</button>':'<button data-a="dual" class="'+(G.cash>=DUAL_COST?'':'dis')+'">$'+DUAL_COST+'</button>')+'</div></div>';
   return h;}
-// the old Armory popup is gone: everything lives in the Command Deck below the fight
+// the old Armory popup is gone: everything lives in the ︽ COMMAND drawer
 function showShop(){goDeck();}
 function openShop(){goDeck();}
 function toast(t){addBanner(t,'','#ffb0a0',1);sfx('deny');}
@@ -2691,11 +2710,13 @@ function act(a,b){
   case 'next':if(G.mode==='levelup')enterReady(G.level+1,false,0);break;
   case 'startlevel':beginPlay();if(G.mode==='play'&&G.level===1&&!G.endless&&G.wave===0)tutStart();break;
   case 'armory':case 'deck':goDeck();break;
+  case 'dtab':openDrawer(b||'battle');break;
+  case 'dclose':closeDrawer();break;
   case 'pause':togglePause();break;
   case 'nextwave':if(G.mode==='inter')startWave();break;
   case 'autofire':G.auto=!G.auto;updateHUD();break;
-  case 'gotown':goTown();break;
-  case 'top':if(townView&&G.mode==='menu')act('townback');else goFight();break;
+  case 'gotown':closeDrawer();goTown();break;
+  case 'top':if(townView&&G.mode==='menu')act('townback');else{closeDrawer();goFight();}break;
   case 'tsel':TV.sel=null;townSelHtml();break;
   case 'levels':showLevels();break;
   case 'levelsback':levelsBack();break;
@@ -2720,14 +2741,14 @@ function act(a,b){
    if(tt<0||tt>3||G.tr[tt]<1||ta[tt]>=TR_MAXUP){sfx('deny');}else{var tc=trUpCost(tt,ta[tt]);if(G.cash>=tc){G.cash-=tc;ta[tt]++;sfx('level');}else sfx('deny');}break;}
   case 'rallyup':if(G.ry<RALLY_MAX&&G.cash>=rallyCost()){G.cash-=rallyCost();G.ry++;sfx('level');}else sfx('deny');break;
   case 'town':showTown();break;
-  case 'townback':townView=false;TV.sel=null;scrollToY(0,false);showMenu();break;
-  case 'ttab':townTab=['bld','jobs','forge','lab'][i]||'bld';showTown();break;
+  case 'townback':townView=false;TV.sel=null;DR.open=false;townSelHtml();scrollToY(0,false);showMenu();break;
+  case 'ttab':townTab=['bld','jobs','forge','lab'][i]||'bld';if(P&&P.town)P.town.newC=0;openDrawer('town');break;
   case 'tbuild':upgradeB(b);showTown();break;
   case 'tjob':{var jp=String(b).split('_');assign(jp[0],parseInt(jp[1],10));showTown();break;}
   case 'tcraft':craft(b);showTown();break;
   case 'tres':research(b);showTown();break;
   case 'tauto':townAssignAuto();showTown();break;
-  case 'towntip':P.town.tip=1;saveProfile();showTown();break;
+  case 'towntip':P.town.tip=1;saveProfile();townForce=true;pageTick(0);break;
   case 'missions':showMissions();break;
   case 'mclaim':{claimMission(String(b).charAt(0),parseInt(String(b).slice(1),10));showMissions();break;}
   case 'mreroll':rerollMission(i);showMissions();break;
@@ -2773,7 +2794,7 @@ function toggleMute(){SET.mute=!SET.mute;muted=SET.mute;applyAudio();saveSetting
    (one per building) that reflow by width; static ground/buildings are cached, people/fx are drawn per frame,
    and only the band that is on screen is redrawn (nothing at all when the town is scrolled away). */
 var TV={t:0,frames:0,w:0,h:0,dpr:1,L:null,lots:{},bg:null,bgSig:'',agents:{},fx:[],pops:[],lights:[],smokers:[],sel:null,breach:0,alarm:0,acc:{},popT:0,
- crops:{},trees:null,amb:[],seed:7,lastCraft:-1,vis:false,smT:0,cv:null,c:null,lastStock:'',wind:0};
+ crops:{},trees:null,amb:[],seed:7,lastCraft:-1,vis:false,smT:0,cv:null,c:null,lastStock:'',wind:0,zs:[],hx:0,top:0,sy:1,fh:0,wallTop:0,yardH:120};
 var TW_SKIN=['#f1c9a5','#e0ac7e','#c68a5a','#8d5a3a','#f5d6b8','#b97a50'],TW_SHIRT=['#5a7a9a','#9a5a5a','#7a9a5a','#b08a4a','#7a5a9a','#4a8a8a','#c06a7a','#8a8a8a'],TW_HAIR=['#2a1d14','#5a3a1a','#8a5a2a','#d9b060','#1a1a1a','#a0a0a0'];
 var TW_LOOK={farmer:{sh:'#5d8a3a',pa:'#6b4a2a',hat:'straw',tool:'hoe'},wood:{sh:'#b8352a',pa:'#34466a',hat:'beanie',hc:'#2a5a8a',tool:'axe',plaid:1},miner:{sh:'#6d6a64',pa:'#4a3a2a',hat:'helmet',tool:'pick'},
  merchant:{sh:'#7a3a9a',pa:'#3a2a20',hat:'cap',hc:'#d9a030',vest:'#d9a030',tool:'bag'},smith:{sh:'#3a3030',pa:'#2a2420',hat:'bandana',hc:'#8a2a20',apron:'#7a5232',tool:'hammer'},
@@ -2782,27 +2803,33 @@ var TW_LOOK={farmer:{sh:'#5d8a3a',pa:'#6b4a2a',hat:'straw',tool:'hoe'},wood:{sh:
 function twR(){TV.seed=(TV.seed*16807)%2147483647;return TV.seed/2147483647;}
 function twRR(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();}
 function twLow(){return SET&&SET.fx==='low';}
-function twPal(){var T=theme(),k=T.kind,p={g1:'#5f8a3e',g2:'#527c35',tuft:'#47702d',dirt:'#8f7049',dirt2:'#7a5e3c',road:'#a08a66',road2:'#8a7454',leaf:'#2f6a2a',leaf2:'#41893a',trunk:'#5a3d22',night:0,tint:null,snow:0,stone:'#9a958a'};
- if(k==='desert'){p.g1='#d2b77c';p.g2='#c5a86c';p.tuft='#a89356';p.leaf='#5f7f33';p.leaf2='#7a9a42';p.road='#b89a6a';}
- else if(k==='road'){p.g1='#8f9a5c';p.g2='#808c50';p.tuft='#6e7a42';}
- else if(k==='snow'){p.g1='#e3ecf1';p.g2='#d2dee6';p.tuft='#b9ccd8';p.leaf='#2d5a3a';p.leaf2='#3b6e48';p.snow=1;p.road='#b5aa98';p.dirt='#a08a6c';}
- else if(k==='city'){p.g1='#6f7868';p.g2='#646d5e';p.tuft='#58614f';p.road='#8a8580';p.tint='rgba(255,90,20,.07)';}
- else if(k==='swamp'){p.g1='#4d5d38';p.g2='#435230';p.tuft='#3a4729';p.leaf='#2e4a26';p.tint='rgba(40,90,40,.10)';}
- else if(k==='ash'){p.g1='#5a4a40';p.g2='#4e3f36';p.tuft='#443830';p.leaf='#3a3a26';p.leaf2='#4a4a30';p.tint='rgba(255,60,20,.10)';}
- if(T.night)p.night=1;if(k==='base'){p.g1='#4f5a4a';p.g2='#465040';}return p;}
+function twPal(){var T=theme(),k=T.kind,p={g1:T.base,g2:T.alt[0],tuft:T.alt[2],dirt:'#8f7049',dirt2:'#7a5e3c',road:'#8b7a55',road2:'#6e5e3e',lot:'rgba(70,50,30,.24)',lot0:'rgba(70,50,30,.12)',plaza:'rgba(160,150,130,.55)',leaf:'#2f6a2a',leaf2:'#41893a',trunk:'#5a3d22',night:T.night?1:0,tint:T.tint||null,snow:0,stone:'#9a958a',kind:k,fog:T.fog?1:0};
+ // the town sits on the SAME ground as the battlefield: base colour, blotches and path colours come from the theme
+ if(k==='desert'){p.leaf='#5f7f33';p.leaf2='#7a9a42';p.road='#c9ab6c';p.road2='#b89858';p.plaza='rgba(230,210,160,.6)';}
+ else if(k==='road'){p.road='#37373c';p.road2='#2a2a2e';}
+ else if(k==='snow'){p.leaf='#2d5a3a';p.leaf2='#3b6e48';p.snow=1;p.road='#b8b0a2';p.road2='#9e958a';p.dirt='#a08a6c';p.lot='rgba(90,100,120,.16)';p.lot0='rgba(90,100,120,.08)';p.plaza='rgba(255,255,255,.6)';}
+ else if(k==='city'){p.road='#37373c';p.road2='#2a2a2e';p.leaf='#3a4a2a';p.leaf2='#4a5a32';p.plaza='rgba(120,115,110,.6)';}
+ else if(k==='swamp'){p.leaf='#2e4a26';p.road='#5e5236';p.road2='#4a4029';p.plaza='rgba(110,110,80,.5)';}
+ else if(k==='ash'){p.leaf='#3a3a26';p.leaf2='#4a4a30';p.road='#2a1f1c';p.road2='#1c1412';p.plaza='rgba(90,70,60,.6)';}
+ else if(k==='night'){p.road='#141d2e';p.road2='#0b111c';p.plaza='rgba(60,70,90,.6)';p.leaf='#1f3a2a';p.leaf2='#2a4a36';p.lot='rgba(0,0,0,.2)';}
+ else if(k==='base'){p.road='#3d444c';p.road2='#24292e';p.plaza='rgba(90,96,104,.6)';p.lot='rgba(0,0,0,.18)';}
+ return p;}
 // ---------- layout ----------
-var TW_ORDER=['forge','market','farm','lumber','mine','house','clinic','barracks','lab','workshop'];
-function twLayout(w){var lots=[],y=0,gateH=66,hallH=w<520?176:186;
- lots.push({id:'gate',x:0,y:0,w:w,h:gateH});y=gateH;lots.push({id:'hall',x:0,y:y,w:w,h:hallH});y+=hallH;
- var cols=w<520?2:w<900?3:4,lh=w<520?178:170,cw=w/cols,order=TW_ORDER.slice(),fill=['pond','grove','pond'];
- var rows=Math.ceil(order.length/cols);for(var f=0;order.length<rows*cols;f++)order.push(fill[f%3]);
- order.forEach(function(id,k){var c=k%cols,r=Math.floor(k/cols);lots.push({id:id,x:c*cw,y:y+r*lh,w:cw,h:lh,col:c,row:r});});
- var out={lots:lots,h:y+rows*lh+18,cols:cols,gy:y},R=mulberry(91);
+// barracks + forge right behind the wall, workshops and the market in the middle, houses / lumber / mines / farms at the back
+var TW_ORDER=['barracks','forge','workshop','clinic','market','lab','house','lumber','mine','farm'];
+function twLayout(w,yardH){yardH=Math.max(64,Math.round(yardH||120));var lots=[],y=0,hallH=w<520?176:186,cols=w<520?2:w<900?3:4,lh=w<520?178:170,cw=w/cols,order=TW_ORDER.slice(),fill=['pond','grove','pond','grove'];
+ lots.push({id:'gate',x:0,y:0,w:w,h:yardH});y=yardH;// 'gate' = the courtyard right under the wall (seen through the fight canvas)
+ order.splice(0,cols).forEach(function(id,c){lots.push({id:id,x:c*cw,y:y,w:cw,h:lh,col:c,row:0});});y+=lh;
+ var hy=y;lots.push({id:'hall',x:0,y:y,w:w,h:hallH});y+=hallH;var gy2=y;
+ var rows=Math.ceil(order.length/cols);for(var f=0;order.length<rows*cols;f++)order.push(fill[f%fill.length]);
+ order.forEach(function(id,k){var c=k%cols,r=Math.floor(k/cols);lots.push({id:id,x:c*cw,y:y+r*lh,w:cw,h:lh,col:c,row:r+1});});y+=rows*lh;
+ var edgeH=150;lots.push({id:'edge',x:0,y:y,w:w,h:edgeH});y+=edgeH;
+ var out={lots:lots,h:y,cols:cols,gy:yardH,hy:hy,hallH:hallH,gy2:gy2,lh:lh,rows:rows,yardH:yardH,ey:y-edgeH},R=mulberry(91);
  lots.forEach(function(l){l.ix=l.x+9;l.iy=l.y+9;l.iw=l.w-18;l.ih=l.h-18;
   if(l.id==='lumber'){l.trees=[];var nT=11;for(var i=0;i<nT;i++){var tx=l.ix+l.iw*(.46+.5*((i*.618)%1)),ty=l.iy+l.ih*(.12+.6*(((i*.381)+R()*.2)%1));l.trees.push({x:tx,y:ty,r:9+R()*5,s:0,hit:0});}l.trees.sort(function(a,b){return a.y-b.y;});}
   if(l.id==='farm')l.plots=null;});
  return out;}
-function twLv(id){var T=P.town;if(id==='gate')return 1;return T.b[id]||0;}
+function twLv(id){var T=P.town;if(id==='gate'||id==='edge')return 1;return T.b[id]||0;}
 function twTier(lv){return lv<=0?0:lv<=2?1:lv<=4?2:lv<=7?3:4;}
 // ---------- buildings (cached in the static layer) ----------
 function twBuilding(c,x,by,w,h,o){var tier=o.tier||1,pal=TV.pal;
@@ -2826,32 +2853,71 @@ function twBuilding(c,x,by,w,h,o){var tier=o.tier||1,pal=TV.pal;
   TV.lights.push({x:wx+3.5,y:wy+3.5,r:14,col:'255,200,110',a:.5});if(tier>=3&&h>34){var wy2=by-h*.36;c.fillStyle='#ffe9a0';c.fillRect(wx,wy2,7,6);TV.lights.push({x:wx+3.5,y:wy2+3,r:12,col:'255,200,110',a:.4});}}
  if(tier>=4&&!o.noFlag)TV.flags.push({x:x+w/2,y:by-h-rh,col:o.flag||'#ffd54a'});
 }
-function twGround(c,w,h){var pal=TV.pal,R=mulberry(themeIdx()*131+7),g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,pal.g1);g.addColorStop(1,pal.g2);c.fillStyle=g;c.fillRect(0,0,w,h);
- for(var i=0;i<w*h/900;i++){c.fillStyle=R()<.5?pal.tuft:pal.g2;c.globalAlpha=.55;c.fillRect(R()*w,R()*h,2,3+R()*2);}c.globalAlpha=1;
- // roads: main road from the gate down the middle, and lanes between lots
- var L=TV.L;c.fillStyle=pal.road;var mx=w/2;c.fillRect(mx-12,40,24,L.gy+6-40);
- for(var r=0;r<=Math.ceil((L.lots.length-2)/L.cols);r++){var ry=L.gy+r*(L.lots[2]?L.lots[2].h:170);c.fillRect(0,ry-5,w,10);}
- for(var col=1;col<L.cols;col++){c.fillRect(col*w/L.cols-6,L.gy,12,h-L.gy-18);}
- c.fillStyle=pal.road2;c.globalAlpha=.35;for(var j=0;j<w*h/500;j++){var px=R()*w,py=R()*h;c.fillRect(px,py,2,1.5);}c.globalAlpha=1;}
-function twLotBase(c,l){var pal=TV.pal,lv=twLv(l.id);if(l.id==='gate'||l.id==='hall'||l.id==='pond'||l.id==='grove')return;
- c.fillStyle=lv>0?'rgba(120,95,60,.28)':'rgba(90,70,50,.18)';twRR(c,l.ix-2,l.iy-2,l.iw+4,l.ih+4,10);c.fill();
+function twGround(c,w,h){var pal=TV.pal,T=theme(),s=Math.max(.25,S||.5),R=mulberry(themeIdx()*131+7),L=TV.L,i,x,y,u=w*h/(s*s);
+ // same recipe as buildTerrain(): base colour, big soft blotches, speckles, all at the battlefield's scale
+ c.fillStyle=T.base;c.fillRect(0,0,w,h);
+ var nb=Math.round(80*u/Math.max(1,W*H));for(i=0;i<nb;i++){c.globalAlpha=.35;c.fillStyle=T.alt[(R()*T.alt.length)|0];c.beginPath();c.ellipse(R()*w,R()*h,(60+R()*160)*s,(40+R()*110)*s,R()*3,0,TAU);c.fill();}
+ c.globalAlpha=.45;var nsp=Math.floor(u/330);for(i=0;i<nsp;i++){c.fillStyle=T.alt[(R()*T.alt.length)|0];c.fillRect(R()*w,R()*h,(2+R()*3)*s,(2+R()*3)*s);}c.globalAlpha=1;
+ var k=pal.kind;
+ if(k==='snow'){for(i=0;i<Math.round(h/40);i++){x=R()*w;y=R()*h;c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.ellipse(x,y,20+R()*40,5+R()*6,0,0,TAU);c.fill();c.fillStyle='rgba(150,175,200,.25)';c.beginPath();c.ellipse(x+4,y+4,18+R()*30,2.5,0,0,TAU);c.fill();}}
+ else if(k==='city'||k==='ash'){c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=1.2;for(i=0;i<Math.round(h/60);i++){x=R()*w;y=R()*h;c.beginPath();c.moveTo(x,y);for(var q=0;q<4;q++){x+=(R()-.5)*30;y+=R()*16;c.lineTo(x,y);}c.stroke();}
+  for(i=0;i<Math.round(h/50);i++){x=R()*w;y=R()*h;c.fillStyle=k==='ash'?'rgba(20,14,12,.5)':'rgba(30,30,32,.45)';circ(c,x,y,4+R()*7);if(k==='ash'&&R()<.4){c.fillStyle='rgba(255,90,20,.35)';circ(c,x,y,1.5+R()*2);}}}
+ else if(k==='swamp'){for(i=0;i<Math.round(h/70);i++){x=R()*w;y=R()*h;c.fillStyle='rgba(40,60,30,.55)';c.beginPath();c.ellipse(x,y,14+R()*26,6+R()*9,0,0,TAU);c.fill();c.fillStyle='rgba(120,170,80,.18)';c.beginPath();c.ellipse(x-3,y-2,8+R()*10,2+R()*3,0,0,TAU);c.fill();}}
+ else if(k==='base'||k==='night'){c.strokeStyle='rgba(255,255,255,.035)';c.lineWidth=1;for(y=0;y<h;y+=46){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}}
+ else{for(i=0;i<w*h/1400;i++){c.fillStyle=R()<.5?pal.tuft:pal.g2;c.globalAlpha=.4;c.fillRect(R()*w,R()*h,1.6,2.5+R()*2);}c.globalAlpha=1;}
+ if(!L)return;
+ // roads: one road out of the courtyard, lanes between every row and column, down to the back gate
+ function road(x0,y0,ww,hh){c.fillStyle=pal.road2;c.fillRect(x0-2,y0-2,ww+4,hh+4);c.fillStyle=pal.road;c.fillRect(x0,y0,ww,hh);}
+ var mx=w/2,cw=w/L.cols,rw=k==='road'||k==='city'?14:12;
+ road(mx-rw,Math.round(L.yardH*.55),rw*2,L.gy-Math.round(L.yardH*.55)+4);
+ var hl=[L.gy,L.hy,L.gy2];for(var r=1;r<=L.rows;r++)hl.push(L.gy2+r*L.lh);hl.forEach(function(yy){road(0,yy-5,w,10);});
+ for(var col=1;col<L.cols;col++){road(col*cw-6,L.gy,12,L.lh);road(col*cw-6,L.gy2,12,L.rows*L.lh);}
+ if(L.cols%2)road(mx-rw,L.ey,rw*2,40);else road(mx-6,L.ey,12,40);
+ if(k==='road'||k==='city'){c.strokeStyle='rgba(229,210,122,.6)';c.lineWidth=1.5;c.setLineDash&&c.setLineDash([8,9]);c.beginPath();c.moveTo(mx,L.yardH*.55);c.lineTo(mx,L.gy);c.stroke();c.setLineDash&&c.setLineDash([]);}
+ c.fillStyle='rgba(0,0,0,.12)';for(i=0;i<w*h/900;i++){x=R()*w;y=R()*h;c.fillRect(x,y,1.5,1.2);}
+}
+function twLotBase(c,l){var pal=TV.pal,lv=twLv(l.id);if(l.id==='gate'||l.id==='edge'||l.id==='hall'||l.id==='pond'||l.id==='grove')return;
+ c.fillStyle=lv>0?pal.lot:pal.lot0;twRR(c,l.ix-2,l.iy-2,l.iw+4,l.ih+4,10);c.fill();
  if(lv<=0){c.strokeStyle='rgba(240,230,200,.35)';c.setLineDash&&c.setLineDash([5,4]);c.lineWidth=1.5;twRR(c,l.ix+4,l.iy+4,l.iw-8,l.ih-8,8);c.stroke();c.setLineDash&&c.setLineDash([]);
   // fence posts + signpost
   c.fillStyle='#6b4a2a';for(var fx=l.ix+6;fx<l.ix+l.iw-4;fx+=14){c.fillRect(fx,l.iy+l.ih-12,3,9);}c.fillRect(l.ix+4,l.iy+l.ih-9,l.iw-8,2);
   c.fillRect(l.x+l.w/2-1.5,l.y+l.h/2-4,3,22);c.fillStyle='#c9a46a';twRR(c,l.x+l.w/2-30,l.y+l.h/2-18,60,18,3);c.fill();return;}
 }
+// the courtyard right under the wall: it shows through the battlefield canvas, so it must look like the same ground
+function twYard(c,l){var w=l.w,h=l.h,pal=TV.pal,i;
+ var g=c.createLinearGradient(0,0,0,24);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,w,24);
+ [w*.06,w*.94].forEach(function(x){c.fillStyle='rgba(0,0,0,.22)';c.fillRect(x-5,6,15,22);c.strokeStyle='#7a5532';c.lineWidth=2;c.beginPath();c.moveTo(x-5,0);c.lineTo(x-6,26);c.moveTo(x+5,0);c.lineTo(x+6,26);c.stroke();c.lineWidth=1.4;for(var r=4;r<26;r+=5){c.beginPath();c.moveTo(x-5.5,r);c.lineTo(x+5.5,r);c.stroke();}});
+ [w*.25,w*.75].forEach(function(x){c.fillStyle='#3a2616';c.fillRect(x-1,1,3,11);TV.torches.push({x:x+.5,y:2});});
+ var by=Math.min(h-10,52);
+ for(i=0;i<4;i++){c.fillStyle=i%2?'#a89466':'#b8a476';c.beginPath();c.ellipse(w*.06+14+i*8,by,5.5,3.3,0,0,TAU);c.fill();}for(i=0;i<3;i++){c.fillStyle='#9a875a';c.beginPath();c.ellipse(w*.06+18+i*8,by-4.5,5.5,3.3,0,0,TAU);c.fill();}
+ var cx=w*.94-46;for(i=0;i<3;i++){var bx=cx+(i%2)*13+(i>1?6:0),bty=by-(i>1?9:0);c.fillStyle='#5a6a3a';c.fillRect(bx,bty-9,12,9);c.strokeStyle='#3a4626';c.lineWidth=1;c.strokeRect(bx+.5,bty-8.5,11,8);c.fillStyle='#d8c870';c.fillRect(bx+3,bty-6,6,1.5);}
+ for(i=0;i<2;i++){var bx3=w*.06+50+i*9;c.fillStyle='#4a5a6a';c.fillRect(bx3-3.5,by-11,7,11);c.fillStyle='#2e3a46';c.fillRect(bx3-3.5,by-8,7,1.2);c.fillRect(bx3-3.5,by-4,7,1.2);}
+ var bp=w*.94-62,bpy=by+2;c.fillStyle='#5a3d22';c.fillRect(bp-8,bpy-24,2.5,24);c.fillRect(bp+6,bpy-24,2.5,24);c.fillRect(bp-10,bpy-26,20,3);TV.bell={x:bp+.5,y:bpy-22};
+ if(pal.snow){c.fillStyle='rgba(255,255,255,.85)';c.fillRect(bp-10,bpy-28,20,2);c.fillRect(w*.94-46,by-20,26,2);}
+}
+// the back of the settlement: fields, a palisade with the back gate, a watchtower, then the wild tree line
+function twEdge(c,l){var w=l.w,y0=l.y,h=l.h,pal=TV.pal,i,R=mulberry(33),fy=y0+12,fh=48,k=pal.kind,soil=pal.snow?'rgba(255,255,255,.4)':k==='ash'||k==='city'?'rgba(40,30,26,.5)':k==='swamp'?'rgba(50,60,30,.55)':'rgba(110,80,45,.45)';
+ c.fillStyle=soil;twRR(c,8,fy,w/2-28,fh,6);c.fill();twRR(c,w/2+20,fy,w/2-28,fh,6);c.fill();
+ for(var r=0;r<5;r++){var yy=fy+6+r*9;c.strokeStyle=pal.snow?'rgba(140,130,115,.5)':'rgba(60,42,22,.55)';c.lineWidth=2;c.beginPath();c.moveTo(12,yy);c.lineTo(w/2-24,yy);c.moveTo(w/2+24,yy);c.lineTo(w-12,yy);c.stroke();
+  if(!pal.snow&&k!=='ash'&&k!=='city'){for(var x=16;x<w-14;x+=6){if(Math.abs(x-w/2)<26)continue;c.fillStyle=(x/6+r)%2?'#6aa040':'#86b84e';c.fillRect(x,yy-3.5,1.6,3.5);}}}
+ var py=y0+h-50;c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,py+1,w,5);
+ for(var px=0;px<w;px+=7){if(Math.abs(px+3-w/2)<24)continue;var ph=22+((px*7)%5);c.fillStyle=(px/7)%2?'#7a5532':'#6b4a2a';c.fillRect(px,py-ph,6,ph);c.beginPath();c.moveTo(px,py-ph);c.lineTo(px+3,py-ph-5);c.lineTo(px+6,py-ph);c.fill();if(pal.snow){c.fillStyle='rgba(255,255,255,.85)';c.fillRect(px,py-ph-1,6,2);}}
+ c.fillStyle='#6b4a2a';c.fillRect(0,py-12,w/2-24,3);c.fillRect(w/2+24,py-12,w/2-24,3);
+ c.fillStyle='#4a3420';c.fillRect(w/2-26,py-36,6,36);c.fillRect(w/2+20,py-36,6,36);c.fillRect(w/2-28,py-40,56,6);
+ c.fillStyle='#6b4a2a';c.fillRect(w/2-20,py-30,19,30);c.fillRect(w/2+1,py-30,19,30);c.fillStyle='#3a2616';for(i=0;i<3;i++)c.fillRect(w/2-20,py-26+i*9,40,2);c.fillStyle='#2a2a2a';circ(c,w/2-4,py-15,1.4);circ(c,w/2+4,py-15,1.4);
+ c.font='800 8px system-ui';c.textAlign='center';c.fillStyle='rgba(16,20,28,.72)';twRR(c,w/2-30,py-52,60,11,5.5);c.fill();c.fillStyle='#f2ead8';c.fillText('BACK GATE',w/2,py-43.5);
+ [w/2-32,w/2+32].forEach(function(tx){c.fillStyle='#3a2616';c.fillRect(tx-1,py-30,3,14);TV.torches.push({x:tx+.5,y:py-31});});
+ var tx2=w-40;c.fillStyle='#5a3d22';c.fillRect(tx2,py-58,3,58);c.fillRect(tx2+20,py-58,3,58);c.strokeStyle='#5a3d22';c.lineWidth=1.5;c.beginPath();c.moveTo(tx2,py-10);c.lineTo(tx2+23,py-40);c.moveTo(tx2+23,py-10);c.lineTo(tx2,py-40);c.stroke();
+ c.fillStyle='#7a5532';c.fillRect(tx2-4,py-62,31,6);c.fillStyle='#8a3a2a';c.beginPath();c.moveTo(tx2-6,py-74);c.lineTo(tx2+11.5,py-88);c.lineTo(tx2+29,py-74);c.closePath();c.fill();c.fillStyle='#5a3d22';c.fillRect(tx2-2,py-74,2,12);c.fillRect(tx2+23,py-74,2,12);
+ c.fillStyle='#ffe9a0';c.fillRect(tx2+9,py-71,5,5);TV.lights.push({x:tx2+11.5,y:py-68,r:32,col:'255,200,110',a:.55});
+ for(i=0;i<Math.ceil(w/20)+1;i++){twTree(c,i*20+R()*8-4,y0+h-12+R()*6,10+R()*5,0);}
+ var g=c.createLinearGradient(0,y0+h-34,0,y0+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=g;c.fillRect(0,y0+h-34,w,34);
+}
 function twStatic(c,l){var T=P.town,lv=twLv(l.id),tier=twTier(lv),b=TBD[l.id],pal=TV.pal,ix=l.ix,iy=l.iy,iw=l.iw,ih=l.ih,i;
- if(l.id==='gate'){// inner face of the wall + gate
-  var wy=0,wb=40;c.fillStyle='#7d786c';c.fillRect(0,wy,l.w,wb);c.fillStyle='rgba(0,0,0,.16)';for(var y=2;y<wb;y+=8)for(var x=(y/8%2?0:9);x<l.w;x+=18)c.fillRect(x,y,17,7);
-  c.fillStyle='#5a4a36';c.fillRect(0,wb-10,l.w,5);for(var px=6;px<l.w;px+=26)c.fillRect(px,wb-10,3,12);
-  var gx=l.w/2;c.fillStyle='#4a3420';twRR(c,gx-30,6,60,wb,14);c.fill();c.fillStyle='#6b4a2a';c.fillRect(gx-26,12,24,wb-12);c.fillRect(gx+2,12,24,wb-12);c.fillStyle='#3a2616';for(var k=0;k<3;k++){c.fillRect(gx-26,16+k*8,52,2);}
-  c.fillStyle='#2a2a2a';circ(c,gx-6,28,1.5);circ(c,gx+6,28,1.5);
-  [gx-44,gx+44].forEach(function(tx){c.fillStyle='#3a2616';c.fillRect(tx-1,10,3,14);TV.torches.push({x:tx,y:9});});
-  var tw=l.w-50;c.fillStyle='#6d685d';c.fillRect(tw,-2,30,wb+6);c.fillStyle='#5a3d22';c.beginPath();c.moveTo(tw-4,0);c.lineTo(tw+15,-10);c.lineTo(tw+34,0);c.closePath();c.fill();TV.bell={x:tw+15,y:6};
-  c.fillStyle='#8a7a5a';for(i=0;i<4;i++){c.fillRect(12+i*14,wb+8,11,9);}c.fillStyle='#b5a27a';for(i=0;i<3;i++){c.beginPath();c.ellipse(l.w*.7+i*12,wb+15,7,4,0,0,TAU);c.fill();}
-  return;}
+ if(l.id==='gate'){twYard(c,l);return;}
+ if(l.id==='edge'){twEdge(c,l);return;}
  if(l.id==='hall'){var hl=Math.max(1,T.b.hall||1),bw=Math.min(l.w*.44,70+hl*15),bh=32+hl*7,bx=l.w/2-bw/2,by=l.y+l.h-58;l.bb={x:bx,y:by-bh*1.6,w:bw,h:bh*1.6+4};
-  c.fillStyle='rgba(160,150,130,.55)';c.beginPath();c.ellipse(l.w/2,l.y+l.h-30,Math.min(l.w*.42,170),24,0,0,TAU);c.fill();c.strokeStyle='rgba(0,0,0,.12)';for(i=1;i<4;i++){c.beginPath();c.ellipse(l.w/2,l.y+l.h-30,Math.min(l.w*.42,170)*i/4,24*i/4,0,0,TAU);c.stroke();}
+  c.fillStyle=pal.plaza;c.beginPath();c.ellipse(l.w/2,l.y+l.h-30,Math.min(l.w*.42,170),24,0,0,TAU);c.fill();c.strokeStyle='rgba(0,0,0,.12)';for(i=1;i<4;i++){c.beginPath();c.ellipse(l.w/2,l.y+l.h-30,Math.min(l.w*.42,170)*i/4,24*i/4,0,0,TAU);c.stroke();}
   twBuilding(c,bx,by,bw,bh,{tier:twTier(hl*1.6|0),roof:'#9a2a22',wall:'#e2d2ae',chim:1,flag:'#ffd54a',noFlag:true});
   if(hl>=5){c.fillStyle='#a8a296';c.fillRect(l.w/2-9,by-bh-bh*.62-26,18,30);c.fillStyle='#fff8e0';circ(c,l.w/2,by-bh-bh*.62-14,6);c.strokeStyle='#333';c.lineWidth=1.2;c.beginPath();c.moveTo(l.w/2,by-bh-bh*.62-14);c.lineTo(l.w/2,by-bh-bh*.62-18);c.moveTo(l.w/2,by-bh-bh*.62-14);c.lineTo(l.w/2+3,by-bh-bh*.62-14);c.stroke();c.fillStyle='#5a2a22';c.beginPath();c.moveTo(l.w/2-11,by-bh-bh*.62-26);c.lineTo(l.w/2,by-bh-bh*.62-38);c.lineTo(l.w/2+11,by-bh-bh*.62-26);c.fill();}
   TV.flags.push({x:bx+bw-6,y:by-bh-4,col:'#ffd54a',pole:20});
@@ -3020,7 +3086,7 @@ function twState(a,n,t){var T=P.town,j=a.j,i=a.i,tt=t+a.sd*17,L=TW_LOOK[j]||TW_L
   var hl2=TV.lots.hall,fr=hl2.fire||{x:hl2.w*.2,y:hl2.y+hl2.h-40};if(i<8){var ang=(i/8)*TAU+.4;s.x=fr.x+Math.cos(ang)*24;s.y=fr.y+Math.sin(ang)*14+4;s.pose='sit';s.flip=Math.cos(ang)>0;s.gest=(tt%6)<1;}
   else{var cx=hl2.w*.5,rx=Math.min(hl2.w*.38,150),pp4=twPing(tt*.9+i*5,9);s.x=cx-rx+2*rx*pp4;s.y=hl2.y+hl2.h-20-(i%3)*8;s.pose=(tt%7)<1.2?'stand':'walk';s.flip=((tt*.9+i*5)/9)%2>=1;}}
  // newcomers walk in through the gate
- var age=TV.t-a.born;if(age<4){var gx=TV.w/2,gy=46,k3=age/4;s.x=gx+(s.x-gx)*k3;s.y=gy+(s.y-gy)*k3;s.pose='walk';s.flip=s.x<gx;}
+ var age=TV.t-a.born;if(age<4){var gx=TV.w/2,gy=Math.min(40,((TV.lots.gate&&TV.lots.gate.h)||80)*.4),k3=age/4;s.x=gx+(s.x-gx)*k3;s.y=gy+(s.y-gy)*k3;s.pose='walk';s.flip=s.x<gx;}
  // breach: everyone drops what they are doing and runs for the houses
  if(TV.breach>0){var hs=TV.lots.house||TV.lots.hall,hk=TV.breach>6.5?(8-TV.breach)/1.5:TV.breach<1.5?TV.breach/1.5:1;hk=clamp(hk,0,1);var tx2=hs.x+hs.w*(.2+.6*a.sd),ty3=hs.y+hs.h*(.3+.5*((a.sd*7)%1));s.x+= (tx2-s.x)*hk;s.y+=(ty3-s.y)*hk;if(hk>.05){s.pose='flee';s.ph=tt*16;s.flip=tx2<s.x;}}
  return s;}
@@ -3044,9 +3110,19 @@ function townFeed(sec){if(!P||!P.town||!TV.vis)return;var T=P.town,R=townRates(T
  TV.popT+=sec;if(TV.popT<3)return;TV.popT=0;if(!TV.vis||!TV.L){TV.acc={};return;}
  var M=[['food','farm','🌾','#d8f0a0'],['wood','lumber','🪵','#f0d8a8'],['iron','mine','⛓','#d8e0ea'],['gold','market','🪙','#ffe27a'],['rp','lab','🔬','#bfe6ff']];
  M.forEach(function(m){var v=A[m[0]]||0;if(v>=1){var l=TV.lots[m[1]];if(l&&twLv(m[1])>0)twPop(l.x+l.w*.5,l.y+l.h*.45,'+'+Math.floor(v)+' '+m[2],m[3]);A[m[0]]=v-Math.floor(v);}});}
-function townBreach(hit){TV.breach=8;TV.hit=hit||null;}
+// breach: zombies pour through the wall and shamble DOWN into the town towards the building that got hit
+// (own RNG, never Math.random, so a breach can't change the battle's random stream)
+var TZR=mulberry(777);
+function townBreach(hit){TV.breach=8;TV.hit=hit||null;var n=twLow()?4:7,xs=[],w=TV.w||Math.round((W||720)*(S||.5)),i;
+ for(i=0;i<enemies.length&&xs.length<n;i++){var e=enemies[i];if(e&&!e.dead&&e.y>wallY-220)xs.push(e.x*S);}
+ TV.zs=[];for(var q=0;q<n;q++){var x=xs.length?xs[q%xs.length]+(TZR()-.5)*30:w*(.15+.7*TZR());TV.zs.push({x:clamp(x,14,w-14),y:8+TZR()*6,d:q*.4+TZR()*.3,sp:52+TZR()*22,ph:TZR()*6,tx:0,ty:0,walk:1,fl:false});}
+ TV.hx=TV.zs.length?TV.zs[0].x:w*.3;twAimZs();}
+function twAimZs(){var l=(TV.hit&&TV.lots[TV.hit])||TV.lots.hall;if(!l)return;(TV.zs||[]).forEach(function(z,i){var r=((i*.618)+.13)%1;z.tx=l.x+l.w*(.18+.64*r);z.ty=l.y+l.h*(.55+.25*((i*.37)%1));});}
+function twZombies(dt){var Z=TV.zs;if(!Z||!Z.length)return;if(!(TV.breach>0)){TV.zs=[];return;}if(!Z[0].tx&&!Z[0].ty)twAimZs();
+ for(var i=0;i<Z.length;i++){var z=Z[i];if(z.d>0){z.d-=dt;continue;}var dx=z.tx-z.x,dy=z.ty-z.y,dd=Math.sqrt(dx*dx+dy*dy);
+  if(dd>5){var v=Math.min(dd,z.sp*dt);z.x+=dx/dd*v;z.y+=dy/dd*v;z.walk=1;z.ph+=dt*7;z.fl=dx<0;}else{z.walk=0;z.ph+=dt*8;}}}
 // ---------- static cache ----------
-function twSig(){var T=P.town,s=[TV.w,TV.h,TV.dpr,themeIdx(),SET&&SET.fx];TW_ORDER.concat(['hall']).forEach(function(id){s.push(T.b[id]||0,T.dmg[id]>0?1:0);});return s.join(',');}
+function twSig(){var T=P.town,s=[TV.w,TV.h,TV.dpr,themeIdx(),SET&&SET.fx,TV.L&&TV.L.yardH,Math.round((S||0)*1000)];TW_ORDER.concat(['hall']).forEach(function(id){s.push(T.b[id]||0,T.dmg[id]>0?1:0);});return s.join(',');}
 function twBuildBg(){var w=TV.w,h=TV.h,k=TV.dpr;TV.bg=mkCanvas(Math.ceil(w*k),Math.ceil(h*k));var c=TV.bg.getContext('2d');if(!c)return;c.setTransform(k,0,0,k,0,0);
  TV.pal=twPal();TV.lights=[];TV.smokers=[];TV.flags=[];TV.torches=[];TV.lanterns=[];twGround(c,w,h);TV.L.lots.forEach(function(l){twStatic(c,l);});}
 // ---------- per-frame drawing ----------
@@ -3095,7 +3171,7 @@ function twDyn(c,l,v0,v1){var T=P.town,lv=twLv(l.id),i,t=TV.t;if(l.y>v1||l.y+l.h
  if(T.bq&&T.bq.b===l.id&&l.id!=='hall')twScaffold(c,l);
  if(T.dmg[l.id]>0&&lv>0){var bb=l.bb||{x:l.ix,y:l.iy,w:l.iw,h:l.ih};for(i=0;i<2;i++){var fx3=bb.x+bb.w*(.3+.4*i),fy3=bb.y+bb.h*.5;if(Math.random()<.5)twBurst(fx3,fy3,'flame',1);if(Math.random()<.12)twBurst(fx3,fy3-6,'dsmoke',1);TV.dl.push({x:fx3,y:fy3,r:24,col:'255,110,30',a:.45});}}
  // name plate + level
- if(l.id!=='gate'&&l.id!=='pond'&&l.id!=='grove'){var nm=l.id==='hall'?'Town Hall':TBD[l.id].n,lb=lv>0?nm+' · Lv '+lv:(TBD[l.id].need&&T.b.hall<TBD[l.id].need?'🔒 '+nm+' (Hall '+TBD[l.id].need+')':'＋ Build '+nm),bx=l.id==='hall'?l.w/2:l.x+l.w/2,by=l.id==='hall'?l.y+l.h-8:(lv>0?l.y+l.h-6:l.y+l.h/2-6);
+ if(l.id!=='gate'&&l.id!=='edge'&&l.id!=='pond'&&l.id!=='grove'){var nm=l.id==='hall'?'Town Hall':TBD[l.id].n,lb=lv>0?nm+' · Lv '+lv:(TBD[l.id].need&&T.b.hall<TBD[l.id].need?'🔒 '+nm+' (Hall '+TBD[l.id].need+')':'＋ Build '+nm),bx=l.id==='hall'?l.w/2:l.x+l.w/2,by=l.id==='hall'?l.y+l.h-8:(lv>0?l.y+l.h-6:l.y+l.h/2-6);
   c.font='800 9px system-ui';c.textAlign='center';var tw=(c.measureText?c.measureText(lb).width:60)+12;c.fillStyle=lv>0?'rgba(16,20,28,.72)':'rgba(60,44,24,.85)';twRR(c,bx-tw/2,by-10,tw,13,6.5);c.fill();c.fillStyle=lv>0?'#ffe7a0':'#f2ead8';c.fillText(lb,bx,by);}
  if(TV.sel===l.id){c.strokeStyle='rgba(255,213,74,'+(.6+.4*Math.sin(t*5))+')';c.lineWidth=2.5;twRR(c,l.x+3,l.y+3,l.w-6,l.h-6,12);c.stroke();}}
 function twGun(c,id,x,y){
@@ -3107,18 +3183,22 @@ function twGun(c,id,x,y){
 function twScaffold(c,l){var T=P.town,bb=l.bb||{x:l.ix,y:l.iy,w:l.iw,h:l.ih},pc=T.bq?1-T.bq.t/T.bq.tot:0;c.strokeStyle='rgba(150,110,60,.95)';c.lineWidth=1.6;
  for(var x=bb.x-2;x<=bb.x+bb.w+2;x+=bb.w/3){c.beginPath();c.moveTo(x,bb.y+bb.h);c.lineTo(x,bb.y-4);c.stroke();}for(var y=bb.y+bb.h-12;y>bb.y-4;y-=12){c.beginPath();c.moveTo(bb.x-4,y);c.lineTo(bb.x+bb.w+4,y);c.stroke();}
  c.fillStyle='rgba(16,20,28,.8)';twRR(c,bb.x+bb.w/2-28,bb.y-16,56,12,6);c.fill();c.fillStyle='#ffd54a';c.fillRect(bb.x+bb.w/2-24,bb.y-12,48*pc,4);c.font='800 7px system-ui';c.textAlign='center';c.fillStyle='#fff';c.fillText('BUILDING '+Math.floor(pc*100)+'%',bb.x+bb.w/2,bb.y-18);}
-function twGate(c,l){var t=TV.t,T=P.town;if(TV.torches)TV.torches.forEach(function(tc){var fl=.7+.3*Math.sin(t*12+tc.x);c.fillStyle='rgba(255,150,40,.95)';c.beginPath();c.ellipse(tc.x+.5,tc.y-2,2.6,4.5*fl,0,0,TAU);c.fill();TV.dl.push({x:tc.x,y:tc.y,r:28,col:'255,150,50',a:.5});});
+function twGate(c,l){var t=TV.t;if(TV.torches)TV.torches.forEach(function(tc){var fl=.7+.3*Math.sin(t*12+tc.x);c.fillStyle='rgba(255,150,40,.95)';c.beginPath();c.ellipse(tc.x+.5,tc.y-2,2.6,4.5*fl,0,0,TAU);c.fill();c.fillStyle='rgba(255,236,160,.9)';c.beginPath();c.ellipse(tc.x+.5,tc.y-1,1.2,2.2*fl,0,0,TAU);c.fill();TV.dl.push({x:tc.x,y:tc.y,r:28,col:'255,150,50',a:.5});});
  if(TV.bell){var sw=(TV.breach>0||TV.alarm>0)?Math.sin(t*14)*.6:0;c.save();c.translate(TV.bell.x,TV.bell.y);c.rotate(sw);c.fillStyle='#d9a030';c.beginPath();c.moveTo(-4,6);c.quadraticCurveTo(-4,-2,0,-2);c.quadraticCurveTo(4,-2,4,6);c.closePath();c.fill();c.restore();}
- if(TV.breach>0||(G.wallHp<G.wallMax*.3&&(G.mode==='play'||G.mode==='inter'))){var hx=l.w*.28,k=TV.breach>0?1:.4;c.strokeStyle='rgba(30,20,15,.85)';c.lineWidth=1.4;c.beginPath();c.moveTo(hx-20,4);c.lineTo(hx-8,14);c.lineTo(hx-14,24);c.moveTo(hx+10,2);c.lineTo(hx+4,16);c.lineTo(hx+16,30);c.stroke();
-  if(TV.breach>0){c.fillStyle='#2a1c14';twRR(c,hx-14,12,28,30,8);c.fill();c.fillStyle='#8a857a';for(var i=0;i<9;i++)circ(c,hx-16+i*4,44+(i%3)*2,3);if(Math.random()<.5)twBurst(hx+rnd(-10,10),20,'flame',1);if(Math.random()<.2)twBurst(hx,14,'dsmoke',1);TV.dl.push({x:hx,y:24,r:40,col:'255,110,30',a:.55});
-   // a few zombies stumble through the gap (guards drop them)
-   for(var z=0;z<3;z++){var zt=(8-TV.breach)-z*.8;if(zt<0||zt>5)continue;var zx=hx+(z-1)*10+Math.sin(zt*3+z)*3,zy=30+zt*12;c.globalAlpha=zt>4.2?Math.max(0,(5-zt)/.8):1;twPerson(c,zx,zy,{look:{sh:'#5a7a4a',pa:'#3a3a2a'},skin:'#8ab06a',hair:'#2a3a1a',pose:'walk',ph:zt*7,s:1.05});c.globalAlpha=1;}}}}
-function twNight(c,w,v0,v1){var pal=TV.pal;if(pal.tint){c.fillStyle=pal.tint;c.fillRect(0,v0,w,v1-v0);}
- if(!pal.night){if(pal.snow){c.fillStyle='rgba(255,255,255,.85)';for(var i=0;i<(twLow()?20:60);i++){var sx=(i*97+TV.t*12*(1+i%3))%w,sy=v0+((i*53+TV.t*28*(1+i%2))%(v1-v0));circ(c,sx,sy,1+(i%2)*.6);}}return;}
- c.fillStyle='rgba(8,14,40,.52)';c.fillRect(0,v0,w,v1-v0);c.save();c.globalCompositeOperation='lighter';
+ if(TV.breach>0){var hx=TV.hx||l.w*.3,i;c.fillStyle='rgba(30,22,16,.85)';c.beginPath();c.ellipse(hx,4,20,9,0,0,TAU);c.fill();c.fillStyle='#8a857a';for(i=0;i<9;i++)circ(c,hx-17+i*4.2,10+(i%3)*2.5,2.8);
+  if(Math.random()<.5)twBurst(hx+rnd(-10,10),8,'flame',1);if(Math.random()<.2)twBurst(hx,6,'dsmoke',1);TV.dl.push({x:hx,y:8,r:40,col:'255,110,30',a:.55});}}
+function twNight(c,w,v0,v1){var pal=TV.pal;
+ // exactly the battlefield's night + tint so the two canvases read as one picture
+ if(pal.night){c.fillStyle='rgba(4,8,24,.42)';c.fillRect(0,v0,w,v1-v0);}
+ if(pal.tint){c.fillStyle=pal.tint;c.fillRect(0,v0,w,v1-v0);}
+ if(!pal.night)return;c.save();c.globalCompositeOperation='lighter';
  var L=TV.lights.concat(TV.dl);for(var j=0;j<L.length;j++){var li=L[j];if(li.y<v0-60||li.y>v1+60)continue;var g=c.createRadialGradient(li.x,li.y,0,li.x,li.y,li.r);g.addColorStop(0,'rgba('+li.col+','+li.a+')');g.addColorStop(1,'rgba('+li.col+',0)');c.fillStyle=g;c.fillRect(li.x-li.r,li.y-li.r,li.r*2,li.r*2);}
  if(!twLow())for(var f=0;f<14;f++){var fx=(f*131+Math.sin(TV.t*.6+f)*30)%w,fy=v0+((f*71+Math.cos(TV.t*.5+f)*20)%(v1-v0));c.fillStyle='rgba(220,255,140,'+(.4+.4*Math.sin(TV.t*3+f))+')';circ(c,fx,fy,1.3);}
  c.restore();}
+function twWeather(c,w,v0,v1){var pal=TV.pal,t=TV.t,i,n,hh=v1-v0;if(!(hh>0))return;
+ if(pal.snow){c.fillStyle='rgba(255,255,255,.88)';n=twLow()?24:Math.max(20,Math.round(80*hh/800));for(i=0;i<n;i++){var sx=((i*97.3+t*(10+(i%3)*6))%(w+20))-10,sy=v0+((i*53.7+t*(30+(i%2)*14))%hh);circ(c,sx+Math.sin(t*1.3+i)*3,sy,1+(i%2)*.7);}}
+ if(pal.kind==='ash'||pal.kind==='city'){n=twLow()?10:Math.max(10,Math.round(30*hh/800));for(i=0;i<n;i++){var ex=((i*131.7+t*(8+(i%4)*3))%(w+20))-10,ey=v1-((i*71.3+t*(26+(i%3)*10))%hh);c.fillStyle='rgba(255,'+(130+(i%3)*30)+',40,'+(.5+.4*Math.sin(t*4+i))+')';c.fillRect(ex,ey,2,2);}}
+ if(pal.fog){for(var k=0;k*380<TV.h+380;k++){var fy=140+k*380+Math.sin(t*.3+k)*20;if(fy<v0-90||fy>v1+90)continue;var g=c.createLinearGradient(0,fy-80,0,fy+80);g.addColorStop(0,'rgba(170,200,160,0)');g.addColorStop(.5,'rgba(170,200,160,.30)');g.addColorStop(1,'rgba(170,200,160,0)');c.fillStyle=g;c.fillRect(0,fy-80,w,160);}}}
 function twAmbient(c,w,v0,v1,dt){var t=TV.t;if(!TV.amb.length){for(var i=0;i<3;i++)TV.amb.push({x:Math.random()*w,y:Math.random()*TV.h,v:20+Math.random()*16});}
  if(!TV.pal.night){c.strokeStyle='rgba(30,30,30,.7)';c.lineWidth=1.1;TV.amb.forEach(function(b,i){b.x+=b.v*dt;if(b.x>w+20){b.x=-20;b.y=Math.random()*TV.h;}if(b.y<v0-10||b.y>v1+10)return;var f=Math.sin(t*9+i)*2.4;c.beginPath();c.moveTo(b.x-4,b.y-f);c.lineTo(b.x,b.y);c.lineTo(b.x+4,b.y-f);c.stroke();});
   // drifting cloud shadows
@@ -3133,52 +3213,72 @@ function twSmoke(dt){TV.smT+=dt;var every=twLow()?.9:.32;if(TV.smT<every)return;
 function twFlags(c){var t=TV.t;TV.flags.forEach(function(f,i){var px=f.x,py=f.y,pl=f.pole||14;c.fillStyle='#4a3a2a';c.fillRect(px-.8,py-pl,1.6,pl);c.fillStyle=f.col;c.beginPath();c.moveTo(px+.8,py-pl);for(var k=0;k<=6;k++){c.lineTo(px+.8+k*2,py-pl+Math.sin(t*5+k*.8+i)*1.2);}for(var k2=6;k2>=0;k2--){c.lineTo(px+.8+k2*2,py-pl+7+Math.sin(t*5+k2*.8+i)*1.2);}c.fill();});}
 // ---------- the frame ----------
 function townCanvas(){return $('tcv');}
-function townVisible(){var sc=$('tscene');if(!sc||!sc.getBoundingClientRect)return false;var tw=$('town');if(tw&&tw.classList&&tw.classList.contains('off'))return false;var r=sc.getBoundingClientRect(),vh=window.innerHeight||800;return r.top<vh+40&&r.top+r.height>-40;}
-function townResize(){var cv=townCanvas(),sc=$('tscene');if(!cv||!sc)return;var w=Math.round(sc.clientWidth||window.innerWidth||390);if(!(w>0))return;var L=twLayout(w),dpr=Math.min(window.devicePixelRatio||1,2.5);
- if(w===TV.w&&L.h===TV.h&&dpr===TV.dpr&&TV.L)return;TV.w=w;TV.h=L.h;TV.dpr=dpr;TV.L=L;TV.lots={};L.lots.forEach(function(l){TV.lots[l.id]=l;});TV.bgSig='';TV.crops={};
- cv.width=Math.ceil(w*dpr);cv.height=Math.ceil(L.h*dpr);if(cv.style){cv.style.height=L.h+'px';}}
-function townRender(dt){TV.vis=townVisible();if(!TV.vis||!P||!P.town)return false;townResize();var cv=townCanvas();if(!cv||!cv.getContext||!TV.L)return false;var c=TV.c&&TV.cv===cv?TV.c:(TV.c=cv.getContext('2d'));TV.cv=cv;if(!c)return false;
+function townVisible(){var cv=townCanvas();if(!cv||!cv.getBoundingClientRect)return false;var r=cv.getBoundingClientRect(),vh=window.innerHeight||800;return r.height>0&&r.top<vh+40&&r.top+r.height>-40;}
+function townResize(){var cv=townCanvas(),wl=$('world'),tl=$('tlayer');if(!cv)return;var w=Math.round((wl&&wl.clientWidth)||window.innerWidth||390);if(!(w>0))return;
+ var yh=TV.yardH||120,L=twLayout(w,yh),dpr=Math.min(window.devicePixelRatio||1,2),top=TV.top||0;
+ if(tl&&tl.style&&tl._top!==top){tl._top=top;tl.style.top=top+'px';}
+ var wh=top+L.h+56;if(wl&&wl.style&&wl._h!==wh){wl._h=wh;wl.style.height=wh+'px';}
+ if(w===TV.w&&L.h===TV.h&&dpr===TV.dpr&&TV.L&&TV.L.yardH===L.yardH)return;var sel=TV.sel;TV.w=w;TV.h=L.h;TV.dpr=dpr;TV.L=L;TV.lots={};L.lots.forEach(function(l){TV.lots[l.id]=l;});TV.bgSig='';TV.crops={};
+ cv.width=Math.ceil(w*dpr);cv.height=Math.ceil(L.h*dpr);if(cv.style){cv.style.height=L.h+'px';}if(TV.zs&&TV.zs.length)twAimZs();if(sel)townSelHtml();}
+function townRender(dt){dt=Math.min(.05,dt||.016);if(TV.breach>0)TV.breach=Math.max(0,TV.breach-dt);twZombies(dt);
+ TV.vis=townVisible();if(!TV.vis||!P||!P.town)return false;townResize();var cv=townCanvas();if(!cv||!cv.getContext||!TV.L)return false;var c=TV.c&&TV.cv===cv?TV.c:(TV.c=cv.getContext('2d'));TV.cv=cv;if(!c)return false;
  var sig=twSig();if(sig!==TV.bgSig){TV.bgSig=sig;twBuildBg();}
- dt=Math.min(.05,dt||.016);TV.t+=dt;TV.dtv=dt*60;TV.wind=Math.sin(TV.t*.1)*6;if(TV.breach>0)TV.breach=Math.max(0,TV.breach-dt);TV.dl=[];townSync();twSmoke(dt);
- var r=cv.getBoundingClientRect?cv.getBoundingClientRect():{top:0},vh=window.innerHeight||800,v0=clamp(-r.top,0,TV.h),v1=clamp(vh-r.top,0,TV.h);if(!(v1>v0)){v0=0;v1=TV.h;}
+ TV.t+=dt;TV.dtv=dt*60;TV.wind=Math.sin(TV.t*.1)*6;TV.dl=[];townSync();twSmoke(dt);
+ var r=cv.getBoundingClientRect?cv.getBoundingClientRect():{top:0},vh=window.innerHeight||800,v0=clamp(Math.floor(-r.top),0,TV.h),v1=clamp(Math.ceil(vh-r.top),0,TV.h);if(!(v1>v0)){v0=0;v1=TV.h;}
  var k=TV.dpr,w=TV.w;c.setTransform(k,0,0,k,0,0);c.save();c.beginPath();c.rect(0,v0,w,v1-v0);c.clip();
  if(TV.bg)c.drawImage(TV.bg,0,Math.floor(v0*k),Math.ceil(w*k),Math.ceil((v1-v0)*k),0,Math.floor(v0*k)/k,w,Math.ceil((v1-v0)*k)/k);
  twFlags(c);var lots=TV.L.lots;for(var i=0;i<lots.length;i++)twDyn(c,lots[i],v0-30,v1+30);twGate(c,TV.lots.gate);
- // people, sorted by y so they overlap correctly
+ // people (and breach zombies), sorted by y so they overlap correctly
  var T=P.town,list=[];Object.keys(TV.agents).forEach(function(j){var A=TV.agents[j],n=A.length;for(var q=0;q<n;q++){var a=A[q];a.st=twState(a,n,TV.t);list.push(a);}});
+ var Z=TV.zs||[];for(var zi=0;zi<Z.length;zi++){var z=Z[zi];if(z.d>0)continue;list.push({j:'zombie',zz:1,st:{x:z.x,y:z.y,pose:z.walk?'walk':'work',ph:z.ph,a:z.walk?0:Math.sin(z.ph)*.9,flip:z.fl}});}
  list.sort(function(a,b){return a.st.y-b.st.y;});
- for(var m=0;m<list.length;m++){var a=list[m],s=a.st;if(s.y<v0-30||s.y>v1+30)continue;twPerson(c,s.x,s.y,{look:TW_LOOK[a.j]||TW_LOOK.idle,shirt:a.shirt,pants:a.pants,skin:a.skin,hair:a.hair,pose:s.pose,ph:s.ph,a:s.a,flip:s.flip,carry:s.carry,gest:s.gest,fl:s.fl,s:1.15});
+ for(var m=0;m<list.length;m++){var a=list[m],s=a.st;if(s.y<v0-30||s.y>v1+30)continue;
+  if(a.zz){c.globalAlpha=TV.breach<1.2?Math.max(0,TV.breach/1.2):1;twPerson(c,s.x,s.y,{look:{sh:'#5a7a4a',pa:'#3a3a2a'},skin:'#8ab06a',hair:'#2a3a1a',pose:s.pose,ph:s.ph,a:s.a,flip:s.flip,s:1.15});c.globalAlpha=1;continue;}
+  twPerson(c,s.x,s.y,{look:TW_LOOK[a.j]||TW_LOOK.idle,shirt:a.shirt,pants:a.pants,skin:a.skin,hair:a.hair,pose:s.pose,ph:s.ph,a:s.a,flip:s.flip,carry:s.carry,gest:s.gest,fl:s.fl,s:1.15});
   if(a.j==='miner'&&TV.pal&&TV.pal.night)TV.dl.push({x:s.x+2,y:s.y-22,r:16,col:'255,240,180',a:.45});}
- twAmbient(c,w,v0,v1,dt);twFx(c,dt,v0,v1);twNight(c,w,v0,v1);
+ twAmbient(c,w,v0,v1,dt);twFx(c,dt,v0,v1);twNight(c,w,v0,v1);twWeather(c,w,v0,v1);
+ if(G.mode==='dying'){c.fillStyle=dieWash();c.fillRect(0,v0,w,v1-v0);}
  c.restore();TV.frames++;return true;}
-function townTapAt(x,y){if(!TV.L)return null;var hit=null;TV.L.lots.forEach(function(l){if(x>=l.x&&x<l.x+l.w&&y>=l.y&&y<l.y+l.h)hit=l.id;});if(hit==='gate'||hit==='pond'||hit==='grove')hit=null;TV.sel=hit===TV.sel?null:hit;townSelHtml();return TV.sel;}
+function townTapAt(x,y){if(!TV.L)return null;var hit=null;TV.L.lots.forEach(function(l){if(x>=l.x&&x<l.x+l.w&&y>=l.y&&y<l.y+l.h)hit=l.id;});if(hit==='gate'||hit==='edge'||hit==='pond'||hit==='grove')hit=null;TV.sel=hit===TV.sel?null:hit;townSelHtml();return TV.sel;}
 
-/* ================= ONE TALL PAGE: fight on top, command deck in the middle, the living town below =================
-   The page is a native scroll container (#scroller). The battlefield canvas keeps touch-action:none (aim/fire never
-   scrolls); the deck, the town and the drag handle use pan-y so a finger swipe scrolls with momentum. Taps are only
-   honoured when the finger did not move and the page was not flinging, so a swipe never buys anything. */
-var scrOpen=false,townView=false,deckForce=true,townForce=true,pgT=0,pgTown=0,lastScrollT=-1e9,offState={},clsState={};
-var TG={x:0,y:0,moved:false,st:0,fling:false,down:false};
+/* ================= ONE SEAMLESS WORLD: the fight on top, the wall, then the whole town below =================
+   The battlefield (#c) and the town (#tcv) are two canvases stacked in one scrolling world (#world). The fight canvas is
+   see-through below the wall, and the town canvas starts right under the wall's bottom edge (TV.top), painted with the
+   same ground, light, weather and theme, so the two read as one picture. Every control lives in the bottom drawer
+   (#dock). The fight canvas keeps touch-action:none (aiming never scrolls); the courtyard grip, the town and the drawer
+   use pan-y. Taps only fire when the finger stayed put and nothing was scrolling, so a swipe never buys anything. */
+var scrOpen=false,townView=false,deckForce=true,townForce=true,pgT=0,pgS=0,lastScrollT=-1e9,clsState={},BH=74;
+var DR={open:false,tab:'battle'};
+var TG={x:0,y:0,moved:false,st:0,sc:null,fling:false,down:false};
 function scroller(){return $('scroller');}
 function pageY(){var s=scroller();return (s&&s.scrollTop)||0;}
-function fightH(){var f=$('fight');return (f&&f.offsetHeight)||window.innerHeight||800;}
-function elTop(id){var e=$(id);if(e&&typeof e.offsetTop==='number'&&e.offsetParent)return e.offsetTop;return id==='deck'?fightH():fightH()*2;}
-function setOff(id,off){if(offState[id]===off)return;offState[id]=off;var e=$(id);if(e&&e.classList)e.classList[off?'add':'remove']('off');}
+function barH(){var b=$('bar'),h=b&&b.offsetHeight;if(h>0)BH=h;return BH||74;}
+function fightH(){var f=$('fight');return (f&&f.offsetHeight)||Math.max(80,(window.innerHeight||800)-barH());}
+function worldGeom(){var ih=window.innerHeight||600,fh=Math.max(80,ih-barH()),ah=ih-74,sy=ah>0?fh/ah:1;
+ TV.sy=sy;TV.fh=fh;TV.wallTop=Math.round(wallY*S*sy);TV.top=Math.max(0,Math.floor((wallY+WALL_T-6)*S*sy));TV.yardH=Math.max(64,Math.round(fh-TV.top+40));
+ var g=$('grip');if(g&&g.style){g.style.top=Math.round((wallY+WALL_T*.45)*S*sy)+'px';}
+ townResize();}
+function elTop(id){if(id==='town')return TV.top||fightH();if(id==='wall'||id==='deck')return Math.max(0,TV.wallTop||fightH()-200);return 0;}
+function wallView(){return Math.max(0,(TV.wallTop||0)-Math.round(48*(TV.sy||1)));}
 function setCls(id,c,on){var k=id+'.'+c;if(clsState[k]===on)return;clsState[k]=on;var e=$(id);if(e&&e.classList)e.classList[on?'add':'remove'](c);}
 function scrollToY(y,smooth){var s=scroller();if(!s)return;y=Math.max(0,y);if(smooth!==false&&s.scrollTo){try{s.scrollTo({top:y,behavior:'smooth'});return;}catch(e){}}s.scrollTop=y;}
-function nearView(id){var e=$(id);if(!e||!e.getBoundingClientRect)return true;var r=e.getBoundingClientRect(),vh=window.innerHeight||800;if(!(r.height>=0))return true;return r.top<vh+300&&r.top+r.height>-300;}
 function deckOn(){return G.mode==='play'||G.mode==='inter'||G.mode==='ready'||G.mode==='levelup'||G.mode==='dying'||(G.mode==='settings'&&/^(play|inter|ready|levelup)$/.test(setReturn));}
-function fightVisible(){if(townView&&G.mode==='menu')return false;return pageY()<fightH()-2;}
-function goDeck(){if(scrOpen&&(G.mode==='ready'||G.mode==='levelup'))hideScreen();deckForce=true;firing=false;touchId=null;pageTick(0);scrollToY(elTop('deck')-46);}
+function fightVisible(){return pageY()<fightH()-2;}
+// ---------- the drawer ----------
+function openDrawer(tab){if(tab)DR.tab=tab;if(scrOpen&&(G.mode==='ready'||G.mode==='levelup'))hideScreen();if(scrOpen)return;DR.open=true;firing=false;touchId=null;deckForce=true;townForce=true;pageTick(0);}
+function closeDrawer(){if(!DR.open)return;DR.open=false;pageTick(0);}
+function toggleDrawer(){if(DR.open)closeDrawer();else openDrawer();}
+function goDeck(){openDrawer('guns');}
 function goFight(){scrollToY(0);}
-function goTown(){townForce=true;pageTick(0);scrollToY(elTop('town')-46);}
+function goTown(){townForce=true;pageTick(0);scrollToY(wallView());}
 function togglePause(force){if(G.mode!=='play'&&G.mode!=='inter'){G.paused=false;return;}G.paused=force===undefined?!G.paused:!!force;firing=false;touchId=null;if(G.paused)pauseTown();sfx('click');deckForce=true;updateHUD();}
-// tap guard: a deck/town button only fires if the finger stayed put and the page wasn't scrolling
-function tgStart(e){var t=(e.touches&&e.touches[0])||e;TG.x=t.clientX||0;TG.y=t.clientY||0;TG.moved=false;TG.st=pageY();TG.fling=Date.now()-lastScrollT<110;TG.down=true;}
+// tap guard: a drawer/town button only fires if the finger stayed put and nothing (page or drawer) was scrolling
+function scTop(el){return (el&&el.scrollTop)||0;}
+function tgStart(e){var t=(e.touches&&e.touches[0])||e,tg=e.target,d=tg&&tg.closest?tg.closest('#dbody'):null;TG.x=t.clientX||0;TG.y=t.clientY||0;TG.moved=false;TG.sc=d||scroller();TG.st=scTop(TG.sc);TG.fling=Date.now()-lastScrollT<110;TG.down=true;}
 function tgMove(e){if(!TG.down)return;var t=(e.touches&&e.touches[0])||e;if(Math.abs((t.clientX||0)-TG.x)>10||Math.abs((t.clientY||0)-TG.y)>10)TG.moved=true;}
 function tgEnd(){TG.down=false;}
-function tapOk(){return !TG.moved&&!TG.fling&&Math.abs(pageY()-TG.st)<6;}
-function onScroll(){lastScrollT=Date.now();if(TG.down&&Math.abs(pageY()-TG.st)>=6)TG.moved=true;pageUI();}
+function tapOk(){return !TG.moved&&!TG.fling&&Math.abs(scTop(TG.sc||scroller())-TG.st)<6;}
+function onScroll(){lastScrollT=Date.now();if(TG.down&&Math.abs(scTop(TG.sc||scroller())-TG.st)>=6)TG.moved=true;pageUI();}
 // keep live buttons alive across refreshes: only changed nodes are touched
 function patchNode(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.parentNode.replaceChild(b.cloneNode(true),a);return;}
  if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return;}if(a.nodeType!==1)return;if(a.outerHTML===b.outerHTML)return;
@@ -3187,7 +3287,7 @@ function patchNode(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.p
 function patchHTML(el,html){if(!el||el._last===html)return false;el._last=html;var tmp=null;try{tmp=document.createElement('div');tmp.innerHTML=html;}catch(e){tmp=null;}
  if(!tmp||!tmp.childNodes||!el.childNodes||typeof el.replaceChild!=='function'||el.childNodes.length!==tmp.childNodes.length||!el.childNodes.length){el.innerHTML=html;return true;}
  try{for(var i=0;i<tmp.childNodes.length;i++)patchNode(el.childNodes[i],tmp.childNodes[i]);}catch(e2){el.innerHTML=html;}return true;}
-// ---------- command deck ----------
+// ---------- drawer content ----------
 function deckCard(id,icon,title,body,extra){return '<div class="dcard'+(extra?' '+extra:'')+'" data-k="'+id+'"><h3><i>'+icon+'</i>'+title+'</h3>'+body+'</div>';}
 function deckStatus(){var nW=G.endless?0:LEVELS[G.level-1].waves,run=G.mode==='play'||G.mode==='inter',pc=Math.round(clamp(G.wallHp/G.wallMax,0,1)*100);
  var lv=G.endless?'ENDLESS · WAVE '+(G.wave+1):'LEVEL '+G.level+(G.mode==='ready'||G.mode==='levelup'?'':' · WAVE '+Math.min(G.wave+1,nW)+'/'+nW);
@@ -3201,14 +3301,24 @@ function deckStatus(){var nW=G.endless?0:LEVELS[G.level-1].waves,run=G.mode==='p
  var rc=repairCost(),rr=G.rallyCd>0?Math.ceil(G.rallyCd)+'s':'READY',tro=G.tr[0]+G.tr[1]+G.tr[2]+G.tr[3];
  h+='<div class="dabil"><button data-a="rally" class="'+(run&&tro>0&&!(G.rallyCd>0)?'':'dis')+'">📣 RALLY<small>'+(tro?rr:'no troops')+'</small></button><button data-a="bomb" class="'+(run?'':'dis')+'">💣 BOMB<small>'+(run?'tap':'in battle')+'</small></button><button data-a="repair" class="'+(rc>0&&G.cash>=1?'':'dis')+'">🔧 REPAIR<small>'+(rc>0?'$'+Math.min(rc,Math.floor(G.cash)):'full')+'</small></button></div>';
  return '<div class="dcard dstat" data-k="st">'+h+'</div>';}
-function deckHtml(){var h='<div class="dhead"><span>︽</span><b>COMMAND DECK</b><small>'+(G.mode==='play'?'the fight keeps going while you shop':G.mode==='inter'?'between waves':G.mode==='ready'?'get ready, then start the level':G.mode==='levelup'?'level complete: spend your cash':'')+'</small></div>';
- h+='<div class="dgrid">'+deckStatus()+deckCard('guns','🔫','GUNS',gunsHtml())+deckCard('troops','🪖','TROOPS',troopsHtml())+deckCard('bots','🤖','BOTS',botsHtml())+deckCard('wall','🧱','WALL &amp; DEFENSE',wallHtml())+deckCard('spec','⚡','SPECIAL',specialHtml()+'<button class="big2" data-a="export">💾 EXPORT SAVE CODE</button>')+'</div>';
- h+='<button class="tdown" data-a="gotown">▼ BEHIND THE WALL · '+popOf(P.town)+' civilians ▼</button>';return h;}
+function specCard(){return deckCard('spec','⚡','SPECIAL',specialHtml()+'<button class="big2" data-a="export">💾 EXPORT SAVE CODE</button>');}
+// everything the old Command Deck held, in one string (kept for tests / tools)
+function deckHtml(){return '<div class="dgrid">'+deckStatus()+deckCard('guns','🔫','GUNS',gunsHtml())+deckCard('troops','🪖','TROOPS',troopsHtml())+deckCard('bots','🤖','BOTS',botsHtml())+deckCard('wall','🧱','WALL &amp; DEFENSE',wallHtml())+specCard()+'</div>';}
+var DTABS=[['battle','⚔','BATTLE'],['guns','🔫','GUNS'],['troops','🪖','TROOPS'],['bots','🤖','BOTS'],['wall','🧱','WALL'],['town','🏘','TOWN']];
+function drawerTabs(){var tvw=townView&&G.mode==='menu',L=tvw?[DTABS[5]]:DTABS,tb=P&&P.town?townBadge():0;
+ return L.map(function(t){return '<button class="'+(DR.tab===t[0]?'on':'')+'" data-dt="'+t[0]+'"><i>'+t[1]+'</i>'+t[2]+(t[0]==='town'&&tb&&!tvw?'<em>'+tb+'</em>':'')+'</button>';}).join('');}
+function drawerBody(){var t=DR.tab;
+ if(t==='town'&&P&&P.town)return '<div class="dcard tcard" data-k="town">'+townHeadHtml()+townPanelHtml()+'</div>';
+ if(t==='guns')return deckCard('guns','🔫','GUNS',gunsHtml());
+ if(t==='troops')return deckCard('troops','🪖','TROOPS',troopsHtml());
+ if(t==='bots')return deckCard('bots','🤖','BOTS',botsHtml());
+ if(t==='wall')return deckCard('wall','🧱','WALL &amp; DEFENSE',wallHtml());
+ return '<div class="dgrid">'+deckStatus()+specCard()+'</div>';}
 // ---------- town panels (header chips, management tabs, tap-a-building card) ----------
-function townHeadHtml(){var T=P.town,R=townRates(T);return '<div class="thd"><h3><i>🏘</i>BEHIND THE WALL<small>Town Lv '+(T.b.hall||1)+' · '+popOf(T)+'/'+housing(T)+' civilians'+(T.civ.idle?' · '+T.civ.idle+' idle':'')+'</small></h3>'+(townView&&G.mode==='menu'?'<button class="b2 tback" data-a="townback">◀ MENU</button>':'<button class="b2 tback" data-a="top">▲ FIGHT</button>')+'</div>'+
+function townHeadHtml(){var T=P.town,R=townRates(T);return '<div class="thd"><h3><i>🏘</i>BEHIND THE WALL<small>Town Lv '+(T.b.hall||1)+' · '+popOf(T)+'/'+housing(T)+' civilians'+(T.civ.idle?' · '+T.civ.idle+' idle':'')+'</small></h3>'+(townView&&G.mode==='menu'?'<button class="b2 tback" data-a="townback">◀ MENU</button>':'<button class="b2 tback" data-a="gotown">👁 LOOK</button>')+'</div>'+
  '<div class="rrow">'+resChip('🌾',T.res.food,(R.food>=0?'+':'')+R.food.toFixed(1)+'/m')+resChip('🪵',T.res.wood,'+'+R.wood.toFixed(1)+'/m')+resChip('⛓',T.res.iron,'+'+R.iron.toFixed(1)+'/m')+resChip('🪙',P.gold,'+'+R.gold.toFixed(1)+'/m')+resChip('🔬',T.res.rp,'RP')+'</div>'+
  '<div class="rrow">'+RECIPES.map(function(r){return resChip(r.i,T.stock[r.id]||0,r.id);}).join('')+'</div>'+(T.fed?'':'<p class="warnp">⚠ NO FOOD: everyone works at half speed and nobody new arrives. Assign more Farmers!</p>')+
- '<p class="small thint">Tap a building in the town to manage it.</p>';}
+ '<p class="small thint">Tap any building in the town to manage it. Scroll down past the wall to watch everyone work.</p>';}
 function townSelHtml(){var el=$('tsel');if(!el)return;var id=TV.sel,T=P&&P.town;if(!id||!T||!TV.lots[id]){if(el._last!==''){el._last='';el.innerHTML='';}if(el.style)el.style.display='none';return;}
  var l=TV.lots[id],b=TBD[id],lv=T.b[id]||0,mx=bMaxLv(T,id),c=bCost(id,lv),lock=b.need&&T.b.hall<b.need,j=b.job,h='<button class="x" data-a="tsel">✕</button><b>'+(j?TJOBS[j].i+' ':'')+b.n+' · Lv '+lv+(T.dmg[id]>0?' <span class="bad">DAMAGED</span>':'')+'</b><small>'+b.d+'</small>';
  if(j&&lv>0){var sl=slots(T,j);h+='<div class="trow"><span>'+TJOBS[j].n+'s <b>'+(T.civ[j]||0)+'/'+sl+'</b> · idle '+(T.civ.idle||0)+'</span><button class="'+(T.civ[j]>0?'':'dis')+'" data-a="tjob" data-b="'+j+'_-1">−</button><button class="'+(T.civ.idle>0&&(T.civ[j]||0)<sl?'':'dis')+'" data-a="tjob" data-b="'+j+'_1">+</button></div>';}
@@ -3218,7 +3328,7 @@ function townSelHtml(){var el=$('tsel');if(!el)return;var id=TV.sel,T=P&&P.town;
  if(id==='lab'&&lv>0)h+='<button data-a="ttab" data-b="3">🔬 RESEARCH</button>';h+='</div>';
  patchHTML(el,'<div class="tsc">'+h+'</div>');if(el.style){el.style.display='block';var w=TV.w||360,cw=Math.min(330,w-16),left=clamp(l.x+l.w/2-cw/2,8,w-cw-8),top=l.y+l.h-10;if(top+170>TV.h)top=Math.max(0,l.y-150);el.style.left=left+'px';el.style.top=top+'px';el.style.width=cw+'px';}}
 function townPanelHtml(){var T=P.town,h='';
- if(!T.tip)h+='<div class="tip"><b>HOW THE TOWN WORKS</b><p>Civilians work jobs → Farms feed them, Lumber & Mines bring wood and iron, Merchants earn Gold → the <b>Forge</b> turns iron, wood &amp; Gold into weapons → <b>every soldier you hire needs a weapon</b> from this stockpile. Scroll up to the Command Deck to hire them.</p><button data-a="towntip">GOT IT</button></div>';
+ if(!T.tip)h+='<div class="tip"><b>HOW THE TOWN WORKS</b><p>Civilians work jobs → Farms feed them, Lumber & Mines bring wood and iron, Merchants earn Gold → the <b>Forge</b> turns iron, wood &amp; Gold into weapons → <b>every soldier you hire needs a weapon</b> from this stockpile. Hire them in the TROOPS tab of this drawer.</p><button data-a="towntip">GOT IT</button></div>';
  h+='<div class="tabs"><button class="'+(townTab==='bld'?'eq':'')+'" data-a="ttab" data-b="0">🏗 BUILD</button><button class="'+(townTab==='jobs'?'eq':'')+'" data-a="ttab" data-b="1">👷 JOBS</button><button class="'+(townTab==='forge'?'eq':'')+'" data-a="ttab" data-b="2">🔨 FORGE</button><button class="'+(townTab==='lab'?'eq':'')+'" data-a="ttab" data-b="3">🔬 LAB</button></div>';
  if(townTab==='bld'){if(T.bq){var pc=Math.floor((1-T.bq.t/T.bq.tot)*100);h+='<div class="mcard ready"><div class="mi"><b>🏗 Building '+TBD[T.bq.b].n+' → Lv '+((T.b[T.bq.b]||0)+1)+'</b><div class="xpbar sm"><i style="width:'+pc+'%"></i><span>'+Math.ceil(T.bq.t)+'s left</span></div></div></div>';}
   TBLD.forEach(function(b){var l=T.b[b.id]||0,mx=bMaxLv(T,b.id),c=bCost(b.id,l),lock=b.need&&T.b.hall<b.need;
@@ -3232,16 +3342,21 @@ function townPanelHtml(){var T=P.town,h='';
  if(townView&&G.mode==='menu')h+='<button class="big2" data-a="townback">◀ MAIN MENU</button>';else h+='<button class="big2" data-a="top">▲ BACK TO THE FIGHT</button>';
  return h;}
 function showLevelDone(){var h='<h2>LEVEL '+G.level+' COMPLETE</h2><div class="cash">CASH <b>$'+Math.floor(G.cash)+'</b> &nbsp;·&nbsp; WALL <b>'+Math.ceil(G.wallHp)+'/'+G.wallMax+'</b></div>';
- h+='<p class="note">Spend your cash in the Command Deck below the wall, or march straight on.</p><button class="big" data-a="next">NEXT LEVEL ▶</button><button class="big2" data-a="deck">🛠 UPGRADE FIRST ▼</button><button class="big2" data-a="levels">CHOOSE LEVEL</button><button class="big2" data-a="export">EXPORT SAVE CODE</button>';showScreen(h);}
+ h+='<p class="note">Spend your cash in the ︽ COMMAND drawer, or march straight on.</p><button class="big" data-a="next">NEXT LEVEL ▶</button><button class="big2" data-a="deck">🛠 UPGRADE FIRST ︽</button><button class="big2" data-a="levels">CHOOSE LEVEL</button><button class="big2" data-a="export">EXPORT SAVE CODE</button>';showScreen(h);}
 // ---------- per-frame page housekeeping ----------
 function miniHtml(){var nW=G.endless?0:LEVELS[G.level-1].waves,pc=Math.round(clamp(G.wallHp/G.wallMax,0,1)*100);return '<span class="ml">'+(G.endless?'E'+(G.wave+1):'L'+G.level+(nW?' W'+Math.min(G.wave+1,nW)+'/'+nW:''))+'</span><span class="mw'+(pc<30?' low':'')+'"><i style="width:'+pc+'%"></i><em>'+Math.ceil(G.wallHp)+'</em></span><b>$'+Math.floor(G.cash)+'</b>'+((G.mode==='play'||G.mode==='inter')?'<button data-h="pause">'+(G.paused?'▶':'❚❚')+'</button>':'')+'<button data-h="top">▲</button>';}
-function pageUI(){var y=pageY(),fh=fightH(),run=deckOn(),vh=window.innerHeight||800;
- var tvw=townView&&G.mode==='menu',down=y>fh*.5&&!scrOpen;setCls('bTop','show',(run||tvw)&&down);var bt=$('bTop');if(bt){var tx=tvw?'◀ MAIN MENU':'▲ BACK TO FIGHT';if(bt._t!==tx){bt._t=tx;bt.textContent=tx;}}
+function pageUI(){var y=pageY(),fh=fightH(),run=deckOn(),tvw=townView&&G.mode==='menu',live=(run||tvw)&&!scrOpen;
+ setCls('dock','live',live);setCls('dock','open',live&&DR.open);setCls('dock','tv',tvw);setCls('dock','nobar',tvw||y>fh*.55);
+ setCls('bTop','show',live&&!DR.open&&(tvw||y>fh*.5));var bt=$('bTop');if(bt){var tx=tvw?'◀ MAIN MENU':'▲ BACK TO FIGHT';if(bt._t!==tx){bt._t=tx;bt.textContent=tx;}}
+ setCls('bTown','show',live&&run&&!DR.open&&y<fh*.35);
+ setCls('dtab','show',live);var dt=$('dtab');if(dt){var t2=DR.open?'︾ CLOSE':tvw?'︽ MANAGE TOWN':'︽ COMMAND';if(dt._t!==t2){dt._t=t2;dt.textContent=t2;}}
  var mh=run&&y>fh*.72&&!scrOpen;setCls('minihud','show',mh);if(mh)patchHTML($('minihud'),miniHtml());
- var tt=elTop('town');setCls('bTown','show',run&&!scrOpen&&y>fh*.35&&tt-y>vh*.85);setCls('scroller','lock',scrOpen);}
-function pageTick(dt){pgT-=dt;pgTown-=dt;var fe=$('fight'),fwant=(townView&&G.mode==='menu')?'none':'';if(fe&&fe.style&&(fe.style.display||'')!==fwant){fe.style.display=fwant;if(!fwant){layout();}}var run=deckOn();setOff('deck',!run);setOff('town',!(run||townView));
- if(run&&(deckForce||(pgT<=0&&nearView('deck')))){pgT=.25;patchHTML($('deck'),deckHtml());deckForce=false;}
- if((run||townView)&&P&&P.town&&(townForce||(pgTown<=0&&nearView('town')))){pgTown=.5;patchHTML($('thead'),townHeadHtml());patchHTML($('tpanel'),townPanelHtml());townSelHtml();townForce=false;}
+ setCls('scroller','lock',scrOpen);}
+function pageTick(dt){pgT-=dt;pgS-=dt;var run=deckOn(),tvw=townView&&G.mode==='menu';
+ if(DR.open&&(scrOpen||!(run||tvw)))DR.open=false;
+ if(tvw&&DR.tab!=='town')DR.tab='town';
+ if(DR.open&&P&&P.town&&(deckForce||townForce||pgT<=0)){pgT=.25;patchHTML($('dtabs'),drawerTabs());patchHTML($('dbody'),drawerBody());deckForce=false;townForce=false;}
+ if(TV.sel&&P&&P.town&&(pgS<=0||townForce)){pgS=.5;townSelHtml();}
  pageUI();}
 
 /* ================= INPUT ================= */
@@ -3303,14 +3418,16 @@ $('screen').addEventListener('click',function(e){
  var b=e.target.closest?e.target.closest('[data-a]'):null;if(!b)return;initAudio();
  act(b.dataset.a,b.dataset.b);
 });
-(function(){var sc=$('scroller');sc.addEventListener('touchstart',tgStart,{passive:true});sc.addEventListener('touchmove',tgMove,{passive:true});sc.addEventListener('touchend',tgEnd,{passive:true});sc.addEventListener('touchcancel',tgEnd,{passive:true});
- sc.addEventListener('mousedown',tgStart);sc.addEventListener('mousemove',tgMove);window.addEventListener('mouseup',tgEnd);sc.addEventListener('scroll',onScroll,{passive:true});
+(function(){var sc=$('scroller'),dk=$('dock'),db=$('dbody');[sc,dk].forEach(function(el){el.addEventListener('touchstart',tgStart,{passive:true});el.addEventListener('touchmove',tgMove,{passive:true});el.addEventListener('touchend',tgEnd,{passive:true});el.addEventListener('touchcancel',tgEnd,{passive:true});el.addEventListener('mousedown',tgStart);el.addEventListener('mousemove',tgMove);});
+ window.addEventListener('mouseup',tgEnd);sc.addEventListener('scroll',onScroll,{passive:true});db.addEventListener('scroll',onScroll,{passive:true});
  function actTap(e){var b=e.target&&e.target.closest?e.target.closest('[data-a]'):null;if(!b)return;if(!tapOk())return;if(G.mode==='dying'&&b.dataset.a!=='top'&&b.dataset.a!=='gotown')return;initAudio();act(b.dataset.a,b.dataset.b);deckForce=true;townForce=true;pageTick(0);}
- $('deck').addEventListener('click',actTap);$('town').addEventListener('click',actTap);
+ db.addEventListener('click',actTap);$('tsel').addEventListener('click',actTap);
+ $('dtabs').addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-dt]'):null;if(!b||!tapOk())return;initAudio();sfx('click');openDrawer(b.dataset.dt);if(db)db.scrollTop=0;});
  $('tcv').addEventListener('click',function(e){if(!tapOk())return;var r=this.getBoundingClientRect?this.getBoundingClientRect():{left:0,top:0};initAudio();if(townTapAt((e.clientX||0)-r.left,(e.clientY||0)-r.top))sfx('click');});
- function hTap(e){var b=e.target&&e.target.closest?e.target.closest('[data-h]'):null;if(!b)return;initAudio();var h=b.dataset.h;if(h==='deck')goDeck();else if(h==='top')act('top');else if(h==='gotown')goTown();else if(h==='pause')togglePause();}
- $('handle').addEventListener('click',hTap);$('bTop').addEventListener('click',hTap);$('bTown').addEventListener('click',hTap);$('minihud').addEventListener('click',hTap);})();
-window.addEventListener('resize',function(){layout();townResize();deckForce=true;});
+ function hTap(e){var b=e.target&&e.target.closest?e.target.closest('[data-h]'):null;if(!b)return;initAudio();var h=b.dataset.h;if(h==='deck')goDeck();else if(h==='drawer'){sfx('click');toggleDrawer();}else if(h==='dclose')closeDrawer();else if(h==='top')act('top');else if(h==='gotown')act('gotown');else if(h==='pause')togglePause();}
+ $('dpills').addEventListener('click',hTap);$('dgrab').addEventListener('click',hTap);$('minihud').addEventListener('click',hTap);
+ var gy0=null;[$('dgrab'),$('dtab')].forEach(function(gr){gr.addEventListener('touchstart',function(e){gy0=e.touches&&e.touches[0]?e.touches[0].clientY:null;},{passive:true});gr.addEventListener('touchend',function(e){var t=e.changedTouches&&e.changedTouches[0];if(DR.open&&gy0!==null&&t&&t.clientY-gy0>30){closeDrawer();TG.moved=true;}gy0=null;},{passive:true});});})();
+window.addEventListener('resize',function(){layout();deckForce=true;});
 function flushAll(){try{if(P)saveProfile();if(G&&(G.mode==='play'||G.mode==='inter'||G.mode==='ready'))saveGame();}catch(e){}}
 window.addEventListener('pagehide',flushAll);if(document.addEventListener)document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushAll();else if(document.visibilityState==='visible'&&P){townCatchUp();}});
 
@@ -3322,9 +3439,9 @@ function loop(ts){
  requestAnimationFrame(loop);
 }
 layout();loadSettings();loadProfile();resetRun();showMenu();
-window.__wd={elTop:elTop,onScroll:onScroll,TV:TV,townSync:townSync,townRender:townRender,townVisible:townVisible,townResize:townResize,townTapAt:townTapAt,townBreach:townBreach,townFeed:townFeed,pageTick:pageTick,deckHtml:deckHtml,togglePause:togglePause,tapOk:tapOk,goDeck:goDeck,fightVisible:fightVisible,showLevelDone:showLevelDone,patchHTML:patchHTML,townView:function(){return townView;},scrOpen:function(){return scrOpen;},battlePaused:battlePaused,kbAmt:kbAmt,KB:KB,openShop:openShop,defTown:defTown,TBLD:TBLD,TJOBS:TJOBS,RECIPES:RECIPES,RESEARCH:RESEARCH,TROOP_W:TROOP_W,townStep:townStep,townRun:townRun,townTick:townTick,townCatchUp:townCatchUp,townRates:townRates,popOf:popOf,housing:housing,slots:slots,upgradeB:upgradeB,assign:assign,craft:craft,research:research,townAuto:townAuto,townAssignAuto:townAssignAuto,craftSpeed:craftSpeed,weaponOk:weaponOk,syncDep:syncDep,lossOnBreach:lossOnBreach,trainerBonus:trainerBonus,engDiscount:engDiscount,partsFor:partsFor,townBadge:townBadge,survSpawn:survSpawn,showTown:showTown,sanitizeTown:sanitizeTown,migrateTown:migrateTown,restartLevel:restartLevel,trDmg:trDmg,botCost:botCost,buyGunGold:buyGunGold,clearSave:clearSave,TOWN_CAP_S:TOWN_CAP_S,surv:function(){return G.surv;},perksBuyable:perksBuyable,PERKS:PERKS,flushAll:function(){flushAll();},CLOCK:CLOCK,dayN:dayN,weekN:weekN,today:today,MPOOL:MPOOL,MDEF:MDEF,missionsRefresh:missionsRefresh,track:track,claimMission:claimMission,rerollMission:rerollMission,missionsClaimable:missionsClaimable,mNeed:mNeed,mReward:mReward,mText:mText,LOGIN_R:LOGIN_R,loginNext:loginNext,claimLogin:claimLogin,COS:COS,cosOwned:cosOwned,cosSelect:cosSelect,cosBuy:cosBuy,cosCount:cosCount,CRATE_T:CRATE_T,rollLoot:rollLoot,openCrate:openCrate,addCrate:addCrate,cratesOwned:cratesOwned,ACH:ACH,achCheck:achCheck,achTotal:achTotal,achDone:achDone,menuBadges:menuBadges,tutStart:tutStart,tutAct:tutAct,boostOn:boostOn,favGun:favGun,showMissions:showMissions,showAch:showAch,showCrates:showCrates,showCustomize:showCustomize,showStats:showStats,crateAnim:crateAnim,fixCur:fixCur,renderBar:renderBar,quickRepair:quickRepair,sanitizeP3:sanitizeP3,lastCrate:function(){return lastCrate;},wallSkin:function(){return wallSkinDirty;},theme:theme,dmgEnemy:dmgEnemy,makeWave:makeWave,LEVELS:LEVELS,DIFF:DIFF,NLV:NLV,CHAPTERS:CHAPTERS,NEWE:NEWE,BOSS_INFO:BOSS_INFO,BOTS:BOTS,buyBot:buyBot,buyBotGold:buyBotGold,botUnlocked:botUnlocked,botStat:botStat,botCost:botCost,doBomb:doBomb,updBots:updBots,introQ:function(){return introQ;},acids:function(){return acids;},wallHit:wallHit,lvE:lvE,newTypesFor:newTypesFor,showChapters:showChapters,chapterOf:chapterOf,P:function(){return P;},setP:function(p){P=p;},defProfile:defProfile,validateProfile:validateProfile,loadProfile:loadProfile,saveProfile:saveProfile,PROF_KEY:PROF_KEY,addXP:addXP,xpNeed:xpNeed,xpTotalTo:xpTotalTo,rankName:rankName,RANK_MAX:RANK_MAX,PRESTIGE_MAX:PRESTIGE_MAX,doPrestige:doPrestige,PERKS:PERKS,buyPerk:buyPerk,perkCost:perkCost,pv:pv,pk:pk,mastLevel:mastLevel,mastNeed:mastNeed,mastKill:mastKill,CAMOS:CAMOS,SKINS:SKINS,gunUnlocked:gunUnlocked,buyGunGold:buyGunGold,setLoadout:setLoadout,loIdx:loIdx,wIdx:wIdx,wDmg:wDmg,wRate:wRate,wPrice:wPrice,upCost:upCost,repairCost:repairCost,wallMaxFor:wallMaxFor,levelRewards:levelRewards,popQ:function(){return popQ;},showArsenal:showArsenal,showPerks:showPerks,careerRank:careerRank,rankGold:rankGold,XP_KILL:XP_KILL,metaDmg:metaDmg,NW:NW,buildSave:buildSave,validateSave:validateSave,updFps:updFps,SET:function(){return SET;},SET_KEY:SET_KEY,buses:function(){return buses;},masterGain:function(){return master;},settingsOpen:function(){return settingsOpen;},openSettings:openSettings,closeSettings:closeSettings,loadSettings:loadSettings,G:G,enemies:enemies,bullets:bullets,act:act,update:update,render:render,setAim:setAim,aim:aim,
+window.__wd={openDrawer:openDrawer,closeDrawer:closeDrawer,toggleDrawer:toggleDrawer,DR:DR,worldGeom:worldGeom,drawerBody:drawerBody,drawerTabs:drawerTabs,goTown:goTown,goFight:goFight,wallView:wallView,townHeadHtml:townHeadHtml,townPanelHtml:townPanelHtml,pageUI:pageUI,twLayout:twLayout,elTop:elTop,onScroll:onScroll,TV:TV,townSync:townSync,townRender:townRender,townVisible:townVisible,townResize:townResize,townTapAt:townTapAt,townBreach:townBreach,townFeed:townFeed,pageTick:pageTick,deckHtml:deckHtml,togglePause:togglePause,tapOk:tapOk,goDeck:goDeck,fightVisible:fightVisible,showLevelDone:showLevelDone,patchHTML:patchHTML,townView:function(){return townView;},scrOpen:function(){return scrOpen;},battlePaused:battlePaused,kbAmt:kbAmt,KB:KB,openShop:openShop,defTown:defTown,TBLD:TBLD,TJOBS:TJOBS,RECIPES:RECIPES,RESEARCH:RESEARCH,TROOP_W:TROOP_W,townStep:townStep,townRun:townRun,townTick:townTick,townCatchUp:townCatchUp,townRates:townRates,popOf:popOf,housing:housing,slots:slots,upgradeB:upgradeB,assign:assign,craft:craft,research:research,townAuto:townAuto,townAssignAuto:townAssignAuto,craftSpeed:craftSpeed,weaponOk:weaponOk,syncDep:syncDep,lossOnBreach:lossOnBreach,trainerBonus:trainerBonus,engDiscount:engDiscount,partsFor:partsFor,townBadge:townBadge,survSpawn:survSpawn,showTown:showTown,sanitizeTown:sanitizeTown,migrateTown:migrateTown,restartLevel:restartLevel,trDmg:trDmg,botCost:botCost,buyGunGold:buyGunGold,clearSave:clearSave,TOWN_CAP_S:TOWN_CAP_S,surv:function(){return G.surv;},perksBuyable:perksBuyable,PERKS:PERKS,flushAll:function(){flushAll();},CLOCK:CLOCK,dayN:dayN,weekN:weekN,today:today,MPOOL:MPOOL,MDEF:MDEF,missionsRefresh:missionsRefresh,track:track,claimMission:claimMission,rerollMission:rerollMission,missionsClaimable:missionsClaimable,mNeed:mNeed,mReward:mReward,mText:mText,LOGIN_R:LOGIN_R,loginNext:loginNext,claimLogin:claimLogin,COS:COS,cosOwned:cosOwned,cosSelect:cosSelect,cosBuy:cosBuy,cosCount:cosCount,CRATE_T:CRATE_T,rollLoot:rollLoot,openCrate:openCrate,addCrate:addCrate,cratesOwned:cratesOwned,ACH:ACH,achCheck:achCheck,achTotal:achTotal,achDone:achDone,menuBadges:menuBadges,tutStart:tutStart,tutAct:tutAct,boostOn:boostOn,favGun:favGun,showMissions:showMissions,showAch:showAch,showCrates:showCrates,showCustomize:showCustomize,showStats:showStats,crateAnim:crateAnim,fixCur:fixCur,renderBar:renderBar,quickRepair:quickRepair,sanitizeP3:sanitizeP3,lastCrate:function(){return lastCrate;},wallSkin:function(){return wallSkinDirty;},theme:theme,dmgEnemy:dmgEnemy,makeWave:makeWave,LEVELS:LEVELS,DIFF:DIFF,NLV:NLV,CHAPTERS:CHAPTERS,NEWE:NEWE,BOSS_INFO:BOSS_INFO,BOTS:BOTS,buyBot:buyBot,buyBotGold:buyBotGold,botUnlocked:botUnlocked,botStat:botStat,botCost:botCost,doBomb:doBomb,updBots:updBots,introQ:function(){return introQ;},acids:function(){return acids;},wallHit:wallHit,lvE:lvE,newTypesFor:newTypesFor,showChapters:showChapters,chapterOf:chapterOf,P:function(){return P;},setP:function(p){P=p;},defProfile:defProfile,validateProfile:validateProfile,loadProfile:loadProfile,saveProfile:saveProfile,PROF_KEY:PROF_KEY,addXP:addXP,xpNeed:xpNeed,xpTotalTo:xpTotalTo,rankName:rankName,RANK_MAX:RANK_MAX,PRESTIGE_MAX:PRESTIGE_MAX,doPrestige:doPrestige,PERKS:PERKS,buyPerk:buyPerk,perkCost:perkCost,pv:pv,pk:pk,mastLevel:mastLevel,mastNeed:mastNeed,mastKill:mastKill,CAMOS:CAMOS,SKINS:SKINS,gunUnlocked:gunUnlocked,buyGunGold:buyGunGold,setLoadout:setLoadout,loIdx:loIdx,wIdx:wIdx,wDmg:wDmg,wRate:wRate,wPrice:wPrice,upCost:upCost,repairCost:repairCost,wallMaxFor:wallMaxFor,levelRewards:levelRewards,popQ:function(){return popQ;},showArsenal:showArsenal,showPerks:showPerks,careerRank:careerRank,rankGold:rankGold,XP_KILL:XP_KILL,metaDmg:metaDmg,NW:NW,buildSave:buildSave,validateSave:validateSave,updFps:updFps,SET:function(){return SET;},SET_KEY:SET_KEY,buses:function(){return buses;},masterGain:function(){return master;},settingsOpen:function(){return settingsOpen;},openSettings:openSettings,closeSettings:closeSettings,loadSettings:loadSettings,G:G,enemies:enemies,bullets:bullets,act:act,update:update,render:render,setAim:setAim,aim:aim,
  setFiring:function(v){firing=v;},isFiring:function(){return firing;},hideScreen:hideScreen,layout:layout,parts:parts,marks:marks,ET:ET,spawnEnemy:spawnEnemy,makeWave:makeWave,startWave:startWave,sfx:sfx,
- W:function(){return W;},H:function(){return H;},wallY:function(){return wallY;},buyWeapon:buyWeapon,THEMES:THEMES,LEVELS:LEVELS,WEAPONS:WEAPONS,readSave:readSave,exportCode:exportCode,decodeCode:decodeCode,saveGame:saveGame,SAVE_KEY:SAVE_KEY,toggleMute:toggleMute,openShop:openShop,quickRepair:quickRepair,restartLevel:restartLevel,levelUnlocked:levelUnlocked,TROOPS:TROOPS,TR_FRAC:TR_FRAC,pickTarget:pickTarget,troopX:troopX,rallyX:rallyX,doRally:doRally,trCost:trCost,trDmg:trDmg,trRate:trRate,trUpCost:trUpCost,rallyCost:rallyCost,rallyCd:rallyCd,rallySize:rallySize,rallyDur:rallyDur,rallyDmg:rallyDmg,TR_Y:TR_Y,RALLY_Y:RALLY_Y,DIFF:DIFF,TR_LEN:TR_LEN};
+ S:function(){return S;},WALL_T:function(){return WALL_T;},themeIdx:themeIdx,W:function(){return W;},H:function(){return H;},wallY:function(){return wallY;},buyWeapon:buyWeapon,THEMES:THEMES,LEVELS:LEVELS,WEAPONS:WEAPONS,readSave:readSave,exportCode:exportCode,decodeCode:decodeCode,saveGame:saveGame,SAVE_KEY:SAVE_KEY,toggleMute:toggleMute,openShop:openShop,quickRepair:quickRepair,restartLevel:restartLevel,levelUnlocked:levelUnlocked,TROOPS:TROOPS,TR_FRAC:TR_FRAC,pickTarget:pickTarget,troopX:troopX,rallyX:rallyX,doRally:doRally,trCost:trCost,trDmg:trDmg,trRate:trRate,trUpCost:trUpCost,rallyCost:rallyCost,rallyCd:rallyCd,rallySize:rallySize,rallyDur:rallyDur,rallyDmg:rallyDmg,TR_Y:TR_Y,RALLY_Y:RALLY_Y,DIFF:DIFF,TR_LEN:TR_LEN};
 requestAnimationFrame(loop);
 })();
 </script>
